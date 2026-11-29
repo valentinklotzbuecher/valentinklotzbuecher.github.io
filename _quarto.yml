@@ -33,6 +33,15 @@ website:
     type: overlay
   open-graph: true
   sidebar: false
+  # A strip under the navbar on every page while the site is being built here
+  # (the Quarto Pub site is still the one linked elsewhere). Remove the block
+  # when this site takes over.
+  announcement:
+    content: "**Under construction:** this site is still being built, and its pages may change."
+    type: primary
+    position: below-navbar
+    dismissable: false
+    icon: cone-striped
   navbar:
      title: "Valentin Klotzb&uuml;cher"
      background: light

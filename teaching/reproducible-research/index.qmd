@@ -30,6 +30,15 @@ slides or a whole paper. An AI agent can do much of the typing, as long as you
 read and check what it hands back. Two short tours show how, and the details
 are left to the sources that cover them best.
 
+::: {.ledger}
+
+* [AI summary]{.ledger-label} An AI coding agent wrote the two tours and the
+  text around them. The first tour is built from the examples of my 2024/25
+  seminar, linked [below](#examples); the second shows the workflow this
+  website is built with, on a made-up task.
+
+:::
+
 ::: {.ledger-links}
 [One file, many outputs](#quarto) | [Let an agent do the typing](#agents) | [What stays with you](#judgement) | [Examples](#examples) | [Where to learn more](#reading)
 :::
