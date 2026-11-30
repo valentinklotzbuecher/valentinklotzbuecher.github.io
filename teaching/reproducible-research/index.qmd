@@ -189,10 +189,6 @@ adapt](https://github.com/valentinklotzbuecher/ufr_thesis/blob/master/AGENTS.md)
   data, such as patient data, out of its reach, and follow your institution's
   rules, including those on declaring the use of AI.
 
-In a study I co-authored, [AI-assisted teams assessed the reproducibility of
-published research better than AI-led teams, but not better than human-only
-teams](https://doi.org/10.1073/pnas.2524747123).
-
 ## Examples {#examples}
 
 The files behind the pictures at the top of this page, from a seminar I
@@ -258,6 +254,6 @@ The source bundles come without data; each says where to download it.
 
 * On coding agents, the Claude Code documentation on [instruction files](https://code.claude.com/docs/en/memory) and [best practices](https://code.claude.com/docs/en/best-practices)
 
-* On research design, [The Effect](https://theeffectbook.net/) by N. Huntington-Klein and [Causal Inference: The Mixtape](https://mixtape.scunning.com/) by S. Cunningham
+* On research design, [The Effect](https://theeffectbook.net/) by N. Huntington-Klein
 
 * The [Big Book of R](https://www.bigbookofr.com/), for nearly everything else
