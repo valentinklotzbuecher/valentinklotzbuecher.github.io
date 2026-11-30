@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Reproducible Research Pipelines with R and Quarto – Valentin Klotzbücher</title>
+<title>Reproducible research with R, Quarto and coding agents – Valentin Klotzbücher</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-929a5957382106242a87d5a76ad936bf.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f68ac931dda6bd68bb3fbcb733fe4dba.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-2b6fd709e6ca3c0f23d8b950c8f3b720.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-f68ac931dda6bd68bb3fbcb733fe4dba.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-fd0d1b941ff5887403b4dd64463fa5ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-f688d7abd4bfaac98d9ef6474b0ae9a1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-fd0d1b941ff5887403b4dd64463fa5ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/intersection-observer-polyfill-1.0.0/intersection-observer.js"></script>
 <script src="../../site_libs/quarto-contrib/scrollama-3.2.0/scrollama.min.js"></script>
 <script src="../../site_libs/quarto-contrib/closeread-0.1.0/closeread.js"></script>
@@ -120,8 +120,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <link rel="stylesheet" href="../../site_libs/quarto-contrib/quarto-project/qmd-lab/closeread/closeread.css">
-<meta property="og:title" content="Reproducible Research Pipelines with R and Quarto – Valentin Klotzbücher">
-<meta property="og:description" content="One text file, one command: a web page, a PDF, slides, maps or a whole paper. A short tour of what a little R and Quarto can produce, with the files behind it.">
+<meta property="og:title" content="Reproducible research with R, Quarto and coding agents – Valentin Klotzbücher">
+<meta property="og:description" content="One text file, one command: a web page, a PDF, slides or a whole paper, and an AI agent that does the typing while you review. A short tour, with examples and the best places to learn more.">
 <meta property="og:image" content="https://valentinklotzbuecher.github.io/teaching/reproducible-research/tour/web.png">
 <meta property="og:site_name" content="Valentin Klotzbücher">
 <meta property="og:image:alt" content="A report as a web page: title, text with computed numbers, and a numbered summary table.">
@@ -360,6 +360,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <div id="quarto-announcement" data-announcement-id="87ce157809ad4639687b55033b66026f" class="alert alert-primary hidden"><i class="bi bi-cone-striped quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>Under construction:</strong> this site is still being built, and its pages may change.</p>
+</div></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -372,8 +375,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Reproducible Research Pipelines with R and Quarto</h1>
-<p class="subtitle lead">Master’s seminar · University of Freiburg · Winter term 2024/25</p>
+<h1 class="title">Reproducible research with R, Quarto and coding agents</h1>
+<p class="subtitle lead">A short tour · AI summary of my seminar materials</p>
 </div>
 
 
@@ -390,7 +393,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>One text file and one command, and out comes a web page, a PDF, a set of slides or a whole paper. Scroll on to see how.</p>
+<p>One text file and one command, and out comes a web page, a PDF, a set of slides or a whole paper. An AI agent can do much of the typing, as long as you read and check what it hands back. Scroll on to see how.</p>
 <div class="cr-section cr-column-screen sidebar-left">
 <div class="narrative-col">
 <div class="trigger new-trigger" data-focus-on="cr-source">
@@ -398,17 +401,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>A report starts as one plain text file: a few settings, then text, then code.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-focus-on="cr-source" data-highlight="1-4">
+<div class="trigger new-trigger" data-highlight="1-4" data-focus-on="cr-source">
 <div class="narrative">
 <p>The settings say what to make. Here, a web page.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-focus-on="cr-source" data-highlight="6">
+<div class="trigger new-trigger" data-highlight="6" data-focus-on="cr-source">
 <div class="narrative">
 <p>Numbers in the text are computed, not typed. Change the data and they change with it.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-focus-on="cr-source" data-highlight="8-14">
+<div class="trigger new-trigger" data-highlight="8-14" data-focus-on="cr-source">
 <div class="narrative">
 <p>The code that draws a figure sits where the figure will appear.</p>
 </div>
@@ -482,9 +485,86 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>New to this? Start with the guide <a href="../../resources/r-quarto.html">R and Quarto: a short start</a>. The files behind the pictures are below; they come from a seminar I taught at the University of Freiburg.</p>
+<p>Quarto does one thing: it runs the code in a text file and puts the results where they belong. Every number, table and figure then comes from code, and one command rebuilds the whole document from the raw data. When the data are updated, or a referee asks for another specification, you rerun instead of redo.</p>
+<p>To try it, install R, RStudio and <a href="https://quarto.org/docs/get-started/">Quarto</a>, work through Quarto’s own first tutorial, <a href="https://quarto.org/docs/get-started/hello/rstudio.html">Hello, Quarto</a>, and then take apart <em>A first report</em> among the <a href="#examples">examples</a>.</p>
+<section id="agents" class="level2">
+<h2 data-anchor-id="agents">Let an agent do the typing</h2>
+<div class="cr-section cr-column-screen sidebar-left">
+<div class="narrative-col">
+<div class="trigger new-trigger" data-focus-on="cr-ask">
+<div class="narrative">
+<p>A coding agent is an AI assistant that works inside your project folder: it reads the files, runs the code and changes them. You ask for one thing, in plain words.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-diff">
+<div class="narrative">
+<p>It works on a copy of the project and comes back with the changed lines. Here, a new table and a sentence that points to it.</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-highlight="9" data-focus-on="cr-diff">
+<div class="narrative">
+<p>Read them before you accept them. This line quietly leaves out countries without data. Is that what you want?</p>
+</div>
+</div>
+<div class="trigger new-trigger" data-focus-on="cr-reply">
+<div class="narrative">
+<p>So answer, as you would a colleague. When the change is right, it joins your version.</p>
+</div>
+</div>
+</div>
+<div class="sticky-col">
+<div class="sticky-col-stack">
+<div id="cr-ask" class="sticky">
+<div class="tour-slip">
+<p><span class="tour-slip-label">You ask</span></p>
+<p>Add a table of the mean birth rate in each decade to <code>report.qmd</code> and refer to it in the text. Render the report and fix any errors.</p>
+</div>
+</div>
+<div id="cr-diff" class="sticky">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>report.qmd</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="report.qmd"><pre class="sourceCode diff code-with-copy"><code class="sourceCode diff"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a> @fig-births shows how they are spread.</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="va">+```{r}</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="va">+#| label: tbl-decade</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="va">+#| tbl-cap: "Mean birth rate by decade"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="va">+countries |&gt;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="va">+  group_by(decade) |&gt;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="va">+  summarise(</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="va">+    mean = mean(birth_rate, na.rm = TRUE)</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="va">+  ) |&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="va">+  kable(digits = 1)</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="va">+```</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="va">+</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="va">+@tbl-decade gives the mean by decade.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div id="cr-reply" class="sticky">
+<div class="tour-slip">
+<p><span class="tour-slip-label">You answer</span></p>
+<p>How many countries does each mean leave out? Say so in a note under the table.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>This website is built that way; the task shown here is made up. To try it, put your project in a GitHub repository, which keeps every version and lets you review each change (<a href="https://happygitwithr.com/">Happy Git and GitHub for the useR</a> explains the setup), and give an agent one small task. I use <a href="https://code.claude.com/docs/en/overview">Claude Code</a>, which also runs in the browser; OpenAI’s <a href="https://developers.openai.com/codex">Codex</a> and GitHub’s <a href="https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent">Copilot coding agent</a> work along the same lines. These tools generally need a paid plan.</p>
+<p>Describe the project once, in a short file of notes that the agent reads every time it starts: how to build and check the work, and what to ask about first. My thesis template has <a href="https://github.com/valentinklotzbuecher/ufr_thesis/blob/master/AGENTS.md">one to adapt</a>.</p>
+</section>
+<section id="judgement" class="level2">
+<h2 data-anchor-id="judgement">What stays with you</h2>
+<ul>
+<li><strong>The decisions.</strong> The question, the sample, the model and what the results mean. An agent will propose answers to all of them; they are yours to make and to defend.</li>
+<li><strong>The checking.</strong> Read every change and rerun the analysis yourself. Agents are fast, and they sound sure of themselves when they are wrong.</li>
+<li><strong>The data.</strong> What an agent reads is sent to its provider. Keep personal data, such as patient data, out of its reach, and follow your institution’s rules, including those on declaring the use of AI.</li>
+</ul>
+<p>In a study I co-authored, <a href="https://doi.org/10.1073/pnas.2524747123">AI-assisted teams assessed the reproducibility of published research better than AI-led teams, but not better than human-only teams</a>.</p>
+</section>
 <section id="examples" class="level2">
-<h2 data-anchor-id="examples"><span class="h-icon"><i class="bi bi-easel2"></i></span> Examples</h2>
+<h2 data-anchor-id="examples">Examples</h2>
+<p>The files behind the pictures at the top of this page, from a seminar I taught at the University of Freiburg in the winter term 2024/25, <em>Reproducible Research Pipelines with R and Quarto</em>.</p>
 <div class="ledger">
 <ul>
 <li><p><span class="ledger-label">Report</span> <strong>A first report</strong></p>
@@ -517,10 +597,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The source bundles come without data; each says where to download it.</p>
 </section>
 <section id="reading" class="level2">
-<h2 data-anchor-id="reading"><span class="h-icon"><i class="bi bi-bookmarks"></i></span> Where to learn more</h2>
+<h2 data-anchor-id="reading">Where to learn more</h2>
 <ul>
 <li><p><a href="https://r4ds.hadley.nz/">R for Data Science</a> by H. Wickham, M. Çetinkaya-Rundel and G. Grolemund, and the <a href="https://quarto.org/docs/guide/">Quarto guide</a></p></li>
 <li><p>Grant McDermott’s <a href="https://github.com/uo-ec607/lectures">Data science for economists</a> and Frank Harrell’s <a href="https://hbiostat.org/rflow/">R Workflow</a></p></li>
+<li><p>On coding agents, the Claude Code documentation on <a href="https://code.claude.com/docs/en/memory">instruction files</a> and <a href="https://code.claude.com/docs/en/best-practices">best practices</a></p></li>
 <li><p>On research design, <a href="https://theeffectbook.net/">The Effect</a> by N. Huntington-Klein and <a href="https://mixtape.scunning.com/">Causal Inference: The Mixtape</a> by S. Cunningham</p></li>
 <li><p>The <a href="https://www.bigbookofr.com/">Big Book of R</a>, for nearly everything else</p></li>
 </ul>
