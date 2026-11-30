@@ -58,13 +58,8 @@ website:
       - text: "Contact"
         icon: balloon-fill
         href: index.qmd#contact
-     right:
-      - icon: github
-        href: https://github.com/valentinklotzbuecher
-      - icon: twitter
-        href: https://x.com/ValentinKlotzb
-      - icon: linkedin
-        href: https://www.linkedin.com/in/valentinklotzbuecher
+     # No profile links here: they are in "Get in touch" on the home page,
+     # which Contact above reaches from every page
      # left:
       # - text: "Research"
       #   icon: hypnotize

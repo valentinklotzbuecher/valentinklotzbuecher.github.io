@@ -602,6 +602,73 @@ div.callout .callout-title {
   }
 }
 
+/* A figure that belongs to one paper. It sits under that paper's entry in a
+   publication list, set in like the entry's text and close beneath it, and
+   its toggle is a quiet line in the furniture's mono, without the rules of
+   an ordinary callout, so that it reads as part of the paper above. Opened,
+   the figure takes the width of the page body; its caption keeps to the
+   measure. */
+div.callout.paper-figure {
+  border-top: none !important;
+  border-bottom: none !important;
+  margin: -0.7rem 0 1.15rem 2rem;
+  padding: 0;
+
+  /* Only as wide as its label, so that the chevron follows the words. Quarto
+     dims a callout's header; here the label's own soft ink is quiet enough. */
+  .callout-header {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 0;
+    cursor: pointer;
+    opacity: 1;
+  }
+
+  .callout-icon-container {
+    display: none;
+  }
+
+  .callout-title-container {
+    flex: 0 1 auto !important;
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  .callout-btn-toggle {
+    float: none !important;
+    padding: 0 0 0 0.4rem !important;
+    font-size: 0.7rem;
+    opacity: 0.55;
+  }
+
+  .callout-header:hover {
+    .callout-title-container {
+      color: $primary;
+    }
+
+    .callout-btn-toggle {
+      opacity: 0.95;
+    }
+  }
+
+  .callout-body-container {
+    padding: 0.5rem 0 0.2rem;
+  }
+
+  .callout-body > p {
+    max-width: $measure;
+  }
+}
+
+/* On a narrow screen the opened figure needs the whole width */
+@media (max-width: 575.98px) {
+  div.callout.paper-figure .callout-collapse {
+    margin-left: -2rem;
+  }
+}
+
 /* Horizontal rule - fleuron */
 hr {
   border: none;
@@ -747,8 +814,9 @@ pre:not(.sourceCode) {
 }
 
 /* Figures - printed plates: charts keep a light parchment ground so
-   their dark ink labels stay readable on the dark page */
-.js-plotly-plot {
+   their dark ink labels stay readable on the dark page. The plate is on the
+   holder, not on the plot itself; see the note in theme-light.scss. */
+.cell-output-display:has(.js-plotly-plot) {
   border: 1px solid rgba(231, 227, 210, 0.25);
   border-radius: 0;
   background: #E7E3D2;

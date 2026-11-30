@@ -28,35 +28,37 @@ COLORS = {
     'text': '#2C3A2F',
 }
 
-# --- Conversation topics, as each helpline records them -------------------
-# The paper's published figure source data (zenodo.7090520). Sheets S3 and S4
-# hold the two helplines' own topic taxonomies rather than a harmonised set:
-# S3 is Nummer gegen Kummer (its youth line dominates the under-20 sample,
-# its parent line the 20+ one), S4 is TelefonSeelsorge, whose 20+ sample is
-# an order of magnitude larger than anyone else's.
-_COLS = {"Category": "category", "Topic": "topictitle", "Week": "wdate",
-         "Observations": "Number of observations", "Age group": "agegroup"}
-_s3 = pd.read_excel("data/SI_Data.xlsx", sheet_name="Fig S3").rename(columns=_COLS)
-_s4 = pd.read_excel("data/SI_Data.xlsx", sheet_name="Fig S4").rename(columns=_COLS)
-for _d in (_s3, _s4):
-    _d["agegroup"] = _d["agegroup"].astype(str).str.strip()
+# --- Conversation topics in German helpline calls -------------------------
+# Fig. 2 of the Scientific Reports paper, read from its published source data
+# (zenodo.7090520): for each week from January 2020, how far a topic's share
+# of conversations lies from its 2019 baseline, in percentage points. The
+# twenty topics are one harmonised set for both helplines, Nummer gegen
+# Kummer and TelefonSeelsorge, estimated separately for three age groups.
+# The sheet does not name the age group; the number of observations does:
+# about 152,000 calls from under-15s, 237,000 from 15- to 19-year-olds and
+# 2.3 million from adults.
+_fig2 = pd.read_excel("data/SI_Data.xlsx", sheet_name="Fig 2").rename(
+    columns={"Topic": "topic", "Week": "wdate", "Observations": "n"})
+_fig2["agegroup"] = pd.cut(_fig2["n"], [0, 200_000, 1_000_000, float("inf")],
+                           labels=["children", "teenagers", "adults"])
 
-# S3 lists nine category totals alongside the sub-topics they aggregate, under
-# the category's own name; plotting both would draw each conversation twice.
-# Drop the totals and keep the category as hover context instead.
-CATEGORY_NAMES = {
-    "add": "Addiction/self-harm", "fam": "Problems in family",
-    "livsit": "Living situation", "love": "Relationship/love",
-    "peer": "Friends/peer group", "psysoc": "Psycho-social/health",
-    "school": "School/education", "sex": "Sexuality", "viol": "Violence, abuse",
-}
-_s3 = _s3[~_s3.topictitle.isin(CATEGORY_NAMES.values())].copy()
-_s3["group"] = _s3.category.map(CATEGORY_NAMES)
+
+# Topic labels arrive as "Fears/anxiety [14.5]", where the bracketed number
+# is that age group's own 2019 share of conversations.
+def split_topic(label):
+    m = re.match(r"^\s*(.*?)\s*\[([\d.]*)\]\s*$", str(label))
+    if not m:
+        return str(label).strip(), None
+    name, share = m.group(1).strip(), m.group(2)
+    return (name or "Other"), (float(share) if share not in ("", ".") else None)
+
+
+DEFAULT_TOPIC = "Love/romance"
 
 
 # Plotly writes datetimes as 31-character ISO strings, once per point per
-# series; with a few hundred series that dominates the page. Plain dates cost
-# a third of that, and float32 halves the binary payload for the values.
+# series. Plain dates cost a third of that, and float32 halves the binary
+# payload for the values.
 def _dates(col):
     return col.dt.strftime("%Y-%m-%d")
 
@@ -65,19 +67,18 @@ def _vals(col):
     return col.round(2).astype("float32")
 
 
-def create_spaghetti_plot(data, default_topic, group_col=None):
+def create_spaghetti_plot(data):
     """Spaghetti plot of every topic, one highlighted, the rest as context."""
     fig = go.Figure()
 
-    for topic, d in data.groupby("topictitle", sort=True):
+    for label, d in data.groupby("topic", sort=True):
         d = d.sort_values("wdate")
-        name = str(topic).strip()
-        is_default = name == default_topic
-        group = d[group_col].iloc[0] if group_col else None
+        name, share = split_topic(label)
 
-        # 217 series across the three tabs, so keep the payload lean: no
-        # per-point customdata, and coefficients rounded to what is displayed.
-        tail = f"<br><i>{group}</i>" if group else ""
+        # One topic is highlighted on load; the click handler changes it
+        is_default = name == DEFAULT_TOPIC
+        baseline = (f"{share:g}% of conversations in 2019" if share is not None
+                    else "2019 share not reported")
 
         fig.add_trace(go.Scatter(
             x=_dates(d["wdate"]), y=_vals(d["Coefficient"]),
@@ -85,10 +86,13 @@ def create_spaghetti_plot(data, default_topic, group_col=None):
             line=dict(color=COLORS['primary'] if is_default else COLORS['muted'],
                       width=2.5 if is_default else 1.2),
             opacity=1.0 if is_default else 0.4,
-            showlegend=False,   # far too many series for a legend
+            showlegend=False,   # twenty series; identity comes from hover
+            # Plotly drops the "+" sign flag in hovertemplate number formats,
+            # so the signed deviation is formatted here and passed along.
+            customdata=[f"{v:+.2f}" for v in d["Coefficient"]],
             hovertemplate=(f"<b>{name}</b><br>%{{x|%b %d, %Y}}<br>"
-                           "Deviation: %{y:.2f} p.p." + tail +
-                           "<extra></extra>"),
+                           "Deviation: %{customdata} p.p.<br>"
+                           f"<i>{baseline}</i><extra></extra>"),
             meta=dict(topic=name)))
 
     fig.add_hline(y=0, line_dash="dash", line_color="rgba(44,58,47,0.25)",
@@ -99,7 +103,7 @@ def create_spaghetti_plot(data, default_topic, group_col=None):
     fig.add_annotation(
         name="highlight-label",
         x=0, y=1.06, xref="paper", yref="paper", xanchor="left",
-        yanchor="bottom", text=default_topic, showarrow=False,
+        yanchor="bottom", text=DEFAULT_TOPIC, showarrow=False,
         font=dict(size=12, color=COLORS['primary']))
 
     fig.update_layout(
@@ -116,12 +120,9 @@ def create_spaghetti_plot(data, default_topic, group_col=None):
     return fig
 
 
-spaghetti_ts = create_spaghetti_plot(
-    _s4[_s4.agegroup == "Age > 19"], "Loneliness/isolation")
-spaghetti_ngk_young = create_spaghetti_plot(
-    _s3[_s3.agegroup == "Age < 20"], "Boredom", group_col="group")
-spaghetti_ngk_adult = create_spaghetti_plot(
-    _s3[_s3.agegroup == "Age > 19"], "Mental health prob.", group_col="group")
+spaghetti_adults = create_spaghetti_plot(_fig2[_fig2.agegroup == "adults"])
+spaghetti_teens = create_spaghetti_plot(_fig2[_fig2.agegroup == "teenagers"])
+spaghetti_children = create_spaghetti_plot(_fig2[_fig2.agegroup == "children"])
 ```
 
 ```{python}
@@ -339,49 +340,53 @@ with my clinical work in Basel and a full, current list of publications on
 
 ### Helpline research
 
-::: {#helpline-figure .callout-note collapse="true" title="Interactive Figure: Conversation Topics in German Helpline Calls"}
+* "Young people's mental and social distress in times of international crisis: evidence from helpline calls, 2019-2022", with M. Br&uuml;lhart and R. Lalive. [*Scientific Reports*](https://doi.org/10.1038/s41598-023-39064-y) 13, 11858 (2023).
+  [Stata code](https://doi.org/10.5281/zenodo.7090520) | [PNAS News Feature](https://doi.org/10.1073/pnas.2214564119)
+
+::: {#helpline-figure .callout-note .paper-figure collapse="true" title="Interactive figure: conversation topics in German helpline calls"}
 
 ::: {.panel-tabset}
 
-### TelefonSeelsorge
+### Adults (> 19)
 
 ```{python}
 #| echo: false
-spaghetti_ts.show()
+spaghetti_adults.show()
 ```
 
-### Nummer gegen Kummer &middot; youth
+### Teenagers (15-19)
 
 ```{python}
 #| echo: false
-spaghetti_ngk_young.show()
+spaghetti_teens.show()
 ```
 
-### Nummer gegen Kummer &middot; parents
+### Children (< 15)
 
 ```{python}
 #| echo: false
-spaghetti_ngk_adult.show()
+spaghetti_children.show()
 ```
 
 :::
 
-Deviation of conversation topics from their 2019 baseline, in percentage
-points, for calls to Germany's two nationwide helplines for young people.
-Each tab uses that helpline's **own** topic taxonomy rather than a harmonised
-one, so the categories differ between them: **TelefonSeelsorge**, the
-country's largest helpline, records 41 topics for its adult callers, while
-**Nummer gegen Kummer** records 88 finer-grained ones, split here into its
-youth line (callers under 20) and its parent line (callers 20 and over).
+Deviation of conversation topics from their 2019 baseline, in percentage points,
+for calls to Germany's two nationwide helplines for young people:
+**Nummer gegen Kummer**, aimed at children, adolescents and their parents, and
+**TelefonSeelsorge**, the country's largest helpline, open to all. The three
+age groups share one set of twenty topics. Based on some three million calls
+between January 2019 and May 2022.
 
-Hover any line for the topic, the deviation that week and, for Nummer gegen
-Kummer, the broader category it belongs to; click a line to highlight it and
-name it above the plot. Based on some three million calls between January
-2019 and May 2022.
+Hover any line for the topic, the deviation that week and the topic's 2019 share
+of conversations; click a line to highlight it and name it above the plot. Source
+data for Fig. 2 of the paper.
 
 :::
 
-::: {#us-states-figure .callout-note collapse="true" title="Interactive Figure: US Helpline Calls by State"}
+* "Mental health concerns during the COVID-19 pandemic as revealed by helpline calls", with M. Br&uuml;lhart, R. Lalive and S. Reich. [*Nature*](https://doi.org/10.1038/s41586-021-04099-6) 600: 121-126 (2021).
+  [PDF](https://rdcu.be/cEdwR) | [Stata code](https://doi.org/10.5281/zenodo.5495829) | [Behind the paper](https://communities.springernature.com/posts/mental-health-concerns-during-the-pandemic-as-revealed-by-helpline-calls) | [Coronapod](https://www.nature.com/articles/d41586-021-03649-2) | [Nature News&Views](https://www.nature.com/articles/d41586-021-03038-9)
+
+::: {#us-states-figure .callout-note .paper-figure collapse="true" title="Interactive figure: US helpline calls by state"}
 
 ```{python}
 #| echo: false
@@ -393,8 +398,47 @@ Calls are shown as deviations from each state's own average over the period, so
 states of very different size can share one scale, and the two helplines get
 their own panel because they swing by very different amounts. Hover any line to
 identify the state, or click it to highlight that state in **both** panels and
-name it above the plot. Source data for Fig. 4 and Extended Data Fig. 6,
-covering January 2020 to March 2021.
+name it above the plot. Source data for Fig. 4 and Extended Data Fig. 6 of the
+paper, covering January 2020 to March 2021.
+
+:::
+
+* "Lost in Lockdown? COVID-19, Social Distancing, and Mental Health in Germany", with S. Reich. *Covid Economics* 22: 117-153 (2020)
+
+
+### Political economy
+
+* "Chapter 20: Tourism", with G. Schulze. In [*The Cambridge Handbook on the Economics of Terrorism*](https://www.cambridge.org/core/books/cambridge-handbook-on-the-economics-of-terrorism/15D5BA8B0089979A45B2D0196741E16A) (eds. Basuchoudary & Schulze): 442-456 (2026)
+
+* "Class warfare: Political exclusion of the poor and the roots of social-revolutionary terrorism, 1860-1950", with T. Krieger and D. Meierrieks. [*Defence and Peace Economics*](https://doi.org/10.1080/10242694.2021.1940456) 32(6): 681-697 (2021). Also in: *On Terrorist Groups* (Routledge, 2023).
+  [Replication files](https://data.mendeley.com/datasets/rsvkv43b5r/1)
+
+::: {#terror-map-figure .callout-note .paper-figure collapse="true" title="Interactive figure: terror groups, 1860-1950"}
+
+```{python}
+#| echo: false
+terror_map.show(config={
+    "responsive": True,
+    "displayModeBar": True, "displaylogo": False,
+    # Drag pans, the buttons zoom. Scroll zoom stays off so that scrolling
+    # past the map does not hijack the page.
+    "scrollZoom": False,
+    "modeBarButtons": [["zoomInGeo", "zoomOutGeo", "resetGeo"]],
+})
+```
+
+Each marker is one terror group, placed at the city where it formed; hover for
+its name, ideology and years of activity. The two social-revolutionary
+ideologies the paper is about &mdash; anarchist and leftist &mdash; are drawn in
+colour; the remaining ideologies recede into greys but are all still shown and
+named on hover. Drag to pan and use the buttons at the top right to zoom
+&mdash; useful for the dense European cluster. Groups from the same city are
+fanned out slightly so they stay distinguishable, and present-day borders are
+drawn for orientation only.
+
+Group data are from J. Tschantret, ["The old terrorism: a dataset,
+1860&ndash;1969"](https://doi.org/10.1080/03050629.2019.1649259), *International
+Interactions* 45(5): 933&ndash;948 (2019), as used in the paper.
 
 :::
 
@@ -563,51 +607,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 ```
 
-* "Young people's mental and social distress in times of international crisis: evidence from helpline calls, 2019-2022", with M. Br&uuml;lhart and R. Lalive. [*Scientific Reports*](https://doi.org/10.1038/s41598-023-39064-y) 13, 11858 (2023).
-  [Stata code](https://doi.org/10.5281/zenodo.7090520) | [PNAS News Feature](https://doi.org/10.1073/pnas.2214564119)
-
-* "Mental health concerns during the COVID-19 pandemic as revealed by helpline calls", with M. Br&uuml;lhart, R. Lalive and S. Reich. [*Nature*](https://doi.org/10.1038/s41586-021-04099-6) 600: 121-126 (2021).
-  [PDF](https://rdcu.be/cEdwR) | [Stata code](https://doi.org/10.5281/zenodo.5495829) | [Behind the paper](https://communities.springernature.com/posts/mental-health-concerns-during-the-pandemic-as-revealed-by-helpline-calls) | [Coronapod](https://www.nature.com/articles/d41586-021-03649-2) | [Nature News&Views](https://www.nature.com/articles/d41586-021-03038-9)
-
-* "Lost in Lockdown? COVID-19, Social Distancing, and Mental Health in Germany", with S. Reich. *Covid Economics* 22: 117-153 (2020)
-
-
-### Political economy
-
-::: {#terror-map-figure .callout-note collapse="true" title="Interactive Figure: Terror Groups, 1860-1950"}
-
-```{python}
-#| echo: false
-terror_map.show(config={
-    "responsive": True,
-    "displayModeBar": True, "displaylogo": False,
-    # Drag pans, the buttons zoom. Scroll zoom stays off so that scrolling
-    # past the map does not hijack the page.
-    "scrollZoom": False,
-    "modeBarButtons": [["zoomInGeo", "zoomOutGeo", "resetGeo"]],
-})
-```
-
-Each marker is one terror group, placed at the city where it formed; hover for
-its name, ideology and years of activity. The two social-revolutionary
-ideologies the paper is about &mdash; anarchist and leftist &mdash; are drawn in
-colour; the remaining ideologies recede into greys but are all still shown and
-named on hover. Drag to pan and use the buttons at the top right to zoom
-&mdash; useful for the dense European cluster. Groups from the same city are
-fanned out slightly so they stay distinguishable, and present-day borders are
-drawn for orientation only.
-
-Group data are from J. Tschantret, ["The old terrorism: a dataset,
-1860&ndash;1969"](https://doi.org/10.1080/03050629.2019.1649259), *International
-Interactions* 45(5): 933&ndash;948 (2019), as used in "Class warfare" below.
-
-:::
-
-* "Chapter 20: Tourism", with G. Schulze. In [*The Cambridge Handbook on the Economics of Terrorism*](https://www.cambridge.org/core/books/cambridge-handbook-on-the-economics-of-terrorism/15D5BA8B0089979A45B2D0196741E16A) (eds. Basuchoudary & Schulze): 442-456 (2026)
-
-* "Class warfare: Political exclusion of the poor and the roots of social-revolutionary terrorism, 1860-1950", with T. Krieger and D. Meierrieks. [*Defence and Peace Economics*](https://doi.org/10.1080/10242694.2021.1940456) 32(6): 681-697 (2021). Also in: *On Terrorist Groups* (Routledge, 2023).
-  [Replication files](https://data.mendeley.com/datasets/rsvkv43b5r/1)
-
 
 ## [<i class="bi bi-balloon-fill"></i>]{.h-icon} Get in touch {#contact}
 
@@ -627,11 +626,9 @@ University of Basel | University Hospital Basel
 
 ::: {.column width="40%"}
 
-{{< ai google-scholar size=large >}} [Google Scholar](https://scholar.google.de/citations?user=QBEPqH8AAAAJ&hl=en)
-
-{{< ai orcid size=large >}} [ORCID](https://orcid.org/0000-0001-9382-6757)
-
 <i class="bi bi-github"></i> [GitHub](https://github.com/valentinklotzbuecher)
+
+{{< ai google-scholar size=large >}} [Google Scholar](https://scholar.google.de/citations?user=QBEPqH8AAAAJ&hl=en)
 
 <i class="bi bi-twitter"></i> [Twitter](https://x.com/ValentinKlotzb)
 
