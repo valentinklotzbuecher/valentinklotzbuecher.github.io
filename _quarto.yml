@@ -37,7 +37,7 @@ website:
   # (the Quarto Pub site is still the one linked elsewhere). Remove the block
   # when this site takes over.
   announcement:
-    content: "**Under construction:** this site is still being built, and its pages may change."
+    content: "**Under construction:** this site is still being built."
     type: primary
     position: below-navbar
     dismissable: false

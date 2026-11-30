@@ -10,5 +10,5 @@ Source of my website, <https://valentinklotzbuecher.github.io>, built with
   *Reproducible Research Pipelines with R and Quarto*
 - `theme-light.scss`, `theme-dark.scss`: the design
 
-`quarto render` builds the site into `_site/`, and `quarto publish gh-pages`
+`quarto render` builds the site into `_site/`; `quarto publish gh-pages`
 publishes it. The home page needs Python with pandas and plotly.

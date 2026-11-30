@@ -14,10 +14,9 @@ Quarto and coding agents.
 
 * [Tour]{.ledger-label} **[Reproducible research with R, Quarto and coding agents](teaching/reproducible-research/index.qmd)**
 
-  How one text file becomes a web page, a PDF, slides or a paper, and how an
-  AI agent can do the typing while you review, shown step by step as you
-  scroll. With the examples from my 2024/25 seminar at the University of
-  Freiburg.
+  One text file becomes a web page, a PDF, slides or a paper. An AI agent does
+  the typing while you review. Shown step by step as you scroll, with the
+  examples from my 2024/25 seminar at the University of Freiburg.
 
   ::: {.ledger-links}
   [Take the tour](teaching/reproducible-research/index.qmd)
@@ -30,8 +29,8 @@ Quarto and coding agents.
 * [Template]{.ledger-label} **Quarto thesis template**
 
   For Bachelor's and Master's theses in economics, set up for the University
-  of Freiburg and easy to adapt. Text and R code sit in the same files, and one
-  command turns them into a formatted PDF, and a web version, with numbered
+  of Freiburg and easy to adapt. Text and R code sit in the same files. One
+  command turns them into a formatted PDF and a web version, with numbered
   figures, tables and equations, cross-references and a bibliography. A short
   worked chapter shows how each piece is written.
 

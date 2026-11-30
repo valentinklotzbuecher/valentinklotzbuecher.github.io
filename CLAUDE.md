@@ -33,6 +33,7 @@ quarto publish gh-pages
 - The site is marked as under construction while it is being built here: `website.announcement` in `_quarto.yml` puts a strip under the navbar on every page, styled as `#quarto-announcement` in both theme files. The Quarto Pub site is still the one linked elsewhere. Remove the block, and the line in `README.md`, when this site takes over.
 - Theme: Journal base theme with custom `theme-light.scss` and `theme-dark.scss` ("Old Print": ivory paper, spruce ink, mauve `#5A317E`). Keep the two files in step.
 - Bibliography: `VKpublications.bib` with Nature citation style (`nature.csl`)
+- Wording: the site's text is in Valentin's voice. Do not join two statements with ", and …"; write two sentences, or leave the second one out. Lists keep their commas.
 
 ## Key Files
 

@@ -395,7 +395,7 @@ us_states_fig.show(config={"displayModeBar": False, "responsive": True})
 
 Each grey line is one US state; the mauve line is the nationwide weekly average.
 Calls are shown as deviations from each state's own average over the period, so
-states of very different size can share one scale, and the two helplines get
+states of very different size can share one scale. The two helplines get
 their own panel because they swing by very different amounts. Hover any line to
 identify the state, or click it to highlight that state in **both** panels and
 name it above the plot. Source data for Fig. 4 and Extended Data Fig. 6 of the
@@ -433,7 +433,7 @@ ideologies the paper is about &mdash; anarchist and leftist &mdash; are drawn in
 colour; the remaining ideologies recede into greys but are all still shown and
 named on hover. Drag to pan and use the buttons at the top right to zoom
 &mdash; useful for the dense European cluster. Groups from the same city are
-fanned out slightly so they stay distinguishable, and present-day borders are
+fanned out slightly so they stay distinguishable. Present-day borders are
 drawn for orientation only.
 
 Group data are from J. Tschantret, ["The old terrorism: a dataset,
