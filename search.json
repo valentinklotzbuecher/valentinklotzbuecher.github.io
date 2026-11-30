@@ -18,7 +18,7 @@
     "href": "teaching/reproducible-research/index.html#judgement",
     "title": "Reproducible research with R, Quarto and coding agents",
     "section": "What stays with you",
-    "text": "What stays with you\n\nThe decisions. The question, the sample, the model and what the results mean. An agent will propose answers to all of them; they are yours to make and to defend.\nThe checking. Read every change and rerun the analysis yourself. Agents are fast, and they sound sure of themselves when they are wrong.\nThe data. What an agent reads is sent to its provider. Keep personal data, such as patient data, out of its reach, and follow your institution’s rules, including those on declaring the use of AI.\n\nIn a study I co-authored, AI-assisted teams assessed the reproducibility of published research better than AI-led teams, but not better than human-only teams."
+    "text": "What stays with you\n\nThe decisions. The question, the sample, the model and what the results mean. An agent will propose answers to all of them; they are yours to make and to defend.\nThe checking. Read every change and rerun the analysis yourself. Agents are fast, and they sound sure of themselves when they are wrong.\nThe data. What an agent reads is sent to its provider. Keep personal data, such as patient data, out of its reach, and follow your institution’s rules, including those on declaring the use of AI."
   },
   {
     "objectID": "teaching/reproducible-research/index.html#examples",
@@ -32,7 +32,7 @@
     "href": "teaching/reproducible-research/index.html#reading",
     "title": "Reproducible research with R, Quarto and coding agents",
     "section": "Where to learn more",
-    "text": "Where to learn more\n\nR for Data Science by H. Wickham, M. Çetinkaya-Rundel and G. Grolemund, and the Quarto guide\nGrant McDermott’s Data science for economists and Frank Harrell’s R Workflow\nOn coding agents, the Claude Code documentation on instruction files and best practices\nOn research design, The Effect by N. Huntington-Klein and Causal Inference: The Mixtape by S. Cunningham\nThe Big Book of R, for nearly everything else"
+    "text": "Where to learn more\n\nR for Data Science by H. Wickham, M. Çetinkaya-Rundel and G. Grolemund, and the Quarto guide\nGrant McDermott’s Data science for economists and Frank Harrell’s R Workflow\nOn coding agents, the Claude Code documentation on instruction files and best practices\nOn research design, The Effect by N. Huntington-Klein\nThe Big Book of R, for nearly everything else"
   },
   {
     "objectID": "index.html",
