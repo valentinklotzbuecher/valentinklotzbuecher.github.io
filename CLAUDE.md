@@ -26,7 +26,7 @@ quarto publish gh-pages
 ## Architecture
 
 - **Quarto website project** configured in `_quarto.yml`
-- Renders `index.qmd`, `resources.qmd` and the course page `teaching/reproducible-research/index.qmd` (cv.qmd and teaching.qmd are kept but commented out)
+- Renders `index.qmd`, `resources.qmd` and the tour page `teaching/reproducible-research/index.qmd` (cv.qmd and teaching.qmd are kept but commented out)
 - Code execution: only `index.qmd` runs code, Python in the Jupyter kernel `homepage`. No page runs R, and freeze and cache are off.
 - `_site/` is the build output and is not tracked. `quarto publish gh-pages` renders it on this machine and pushes it to the `gh-pages` branch, which GitHub Pages serves; `main` holds only the sources.
 - The CV is not in the repository: `VK_CV_onlinelong.tex` and its class files stay in the local folder and are ignored. If `VK_CV_onlinelong.pdf` is present when the site is rendered, it is published as a resource.
@@ -38,19 +38,19 @@ quarto publish gh-pages
 
 - `_quarto.yml` - Main site configuration (navbar, theme, rendering options, static resources)
 - `index.qmd` - Home page: bio plus the News, Research and Contact sections, which the navbar links to as anchors
-- `resources.qmd` - Resources page: a `.ledger` list (label in the left gutter, then title, description and a `.ledger-links` row). The course comes first, then the review skills, the thesis template and the talks. Entries that are only a linked title (the review skills, the two talks) are meant to stay that bare until their descriptions have been reviewed
-- `teaching/reproducible-research/` - The course "Reproducible research with R, Quarto and coding agents": `index.qmd` is its page; `slides/`, `handouts/`, `source/` and `template/` hold the examples, finished files from the 2024/25 Freiburg seminar "Reproducible Research Pipelines with R and Quarto" that are copied to the site as they are
-- `theme-light.scss`, `theme-dark.scss` - SCSS theme overrides, including the `.ledger` list, code blocks and their file-name labels, the `.pipeline` row and the tours ("Scrollytelling" block). The rules for printed R output, chunk tables and R figure plates are left from the guides the course replaced and style nothing at present
+- `resources.qmd` - Resources page: a `.ledger` list (label in the left gutter, then title, description and a `.ledger-links` row). The tour comes first, then the review skills, the thesis template and the talks. Entries that are only a linked title (the review skills, the two talks) are meant to stay that bare until their descriptions have been reviewed
+- `teaching/reproducible-research/` - The short tour "Reproducible research with R, Quarto and coding agents": `index.qmd` is its page; `slides/`, `handouts/`, `source/` and `template/` hold the examples, finished files from the 2024/25 Freiburg seminar "Reproducible Research Pipelines with R and Quarto" that are copied to the site as they are
+- `theme-light.scss`, `theme-dark.scss` - SCSS theme overrides, including the `.ledger` list, code blocks and their file-name labels and the tours ("Scrollytelling" block). Everything read as text shares one width, `$measure` (38em, about 75 characters a line): paragraphs and plain lists directly under a section, the News list and the labelled lists; rules under headings, figures, code and the tours use the full body width. The rules for printed R output, chunk tables and R figure plates are left from the guides the tour replaced and style nothing at present
 - `VKpublications.bib` - BibTeX bibliography for academic publications
 
-## Course page and seminar materials
+## Tour page and seminar materials
 
-- The course page replaced three pages in November 2026: the seminar's page of examples and the guides "R and Quarto: a short start" and "Coding agents with GitHub" (all three last in commit `917bd66`). Its front matter lists the guides' addresses under `aliases`, so `/resources/r-quarto.html` and `/resources/coding-agents.html` redirect to it.
-- It is for a broad audience and kept short on purpose: it shows what R, Quarto and a coding agent do and leaves the details to the sources it links (Quarto's first tutorial and guide, R for Data Science, Happy Git, the Claude Code documentation). Do not add back an R walk-through, installation steps, a table of formats or a description of the seminar (sessions, dates, assignments, grading).
-- It has two scrollytelling tours, closeread sections (`:::{.cr-section}`): the text scrolls, the panel beside it stays. The first switches from a source file to its outputs. The second follows one task given to a coding agent: the notes file, the request, the branch, the changed lines, the review and the merge; its panels are text and two inline SVG diagrams (`.tour-diagram`), with no pictures. The second tour changes the `report.qmd` of the first, and its notes file says to ask before leaving out observations, which the changed lines then do: keep the three in step.
+- The tour page replaced three pages in November 2026: the seminar's page of examples and the guides "R and Quarto: a short start" and "Coding agents with GitHub" (all three last in commit `917bd66`). Its front matter lists the guides' addresses under `aliases`, so `/resources/r-quarto.html` and `/resources/coding-agents.html` redirect to it.
+- It is for a broad audience and short on purpose: it shows what R, Quarto and a coding agent do and leaves the details to the sources it links. A first merged version was nearly twice as long and was cut on 30 November 2026 because it was too much (that version is in commit `925c58d`). Do not add back an R walk-through, installation steps, a table of formats, an instruction file or a list of prompts, a contents row, icons on its headings, or a description of the seminar (sessions, dates, assignments, grading). The example instruction file for agents lives in the thesis template instead, as `AGENTS.md` in `valentinklotzbuecher/ufr_thesis`, and the page links to it.
+- It has two scrollytelling tours, closeread sections (`:::{.cr-section}`): the text scrolls, the panel beside it stays. The first switches from a source file to its outputs. The second follows one task given to a coding agent in four steps: the request, the changed lines, the one line to question and the reply; its panels are text, with no pictures. It changes the `report.qmd` of the first tour: keep the two in step.
 - For the tours the page's format is `closeread-html`, which does not inherit the site's `format: html` settings, so theme, page layout and body width are repeated in its front matter. The pictures in `tour/` are screenshots of the posted examples (headless Chrome for the HTML files, `pdftoppm` for the PDF pages); retake them if an example changes. The styles are the "Scrollytelling" block in both theme files; on a narrow screen the panel is pinned to the top so that a step's text arrives below it.
-- Under its opening paragraph the page says that an AI coding agent wrote the tours and the text around them, and what each tour is built from (the `AI summary` row). Keep that row true when the page changes.
-- Facts about the tools (Claude Code, Codex, Copilot coding agent, `CLAUDE.md` and `AGENTS.md`) come from code.claude.com, agents.md and docs.github.com (checked November 2026); recheck before changing them.
+- The subtitle says that the page is an AI summary of the seminar materials, and the sentence after the second tour that its task is made up. Keep both true when the page changes.
+- Facts about the tools (Claude Code, Codex, Copilot coding agent, instruction files such as `AGENTS.md`) come from code.claude.com, agents.md and docs.github.com (checked November 2026); recheck before changing them.
 - Only the curated set in `teaching/reproducible-research/` is in the repository and published. Nothing there is rendered by the site: the slide decks and handouts are the HTML and PDF files produced in 2024, and each zip in `source/` is one session's project folder without data.
 - The seminar's original working folder, `seminar_2024/` (raw data, knitr caches, RStudio state, every draft), was removed in November 2026. Its `.gitignore` rule stays as a guard: the folder was half a gigabyte, held files over GitHub's 100 MB limit, and contained material that must not be published.
 - The decks were slimmed after the fact: about 17 MB of embedded fonts were taken out of each, and a MathJax setting asks for MathJax's own web fonts.
@@ -60,7 +60,8 @@ quarto publish gh-pages
 ## Traps
 
 - Quarto resolves navbar links through `index.qmd`, so rendering even one page needs the Jupyter kernel `homepage` (pandas, plotly, openpyxl, numpy). In a fresh container, create it with `python -m ipykernel install --user --name homepage`.
-- No page runs R. The code panels of the course page show `{{r}}` chunks and inline R as text; if a page there ever gets the knitr engine, knitr will evaluate that inline R, even inside code spans.
+- closeread's stylesheet loads after the theme's. A theme rule with the same specificity as one of closeread's loses without a sign: the tour's step spacing and text alignment were ignored until the selectors named `.cr-column-screen` as well. Check the computed style after changing a tour rule.
+- No page runs R. The code panels of the tour page show `{{r}}` chunks and inline R as text; if a page there ever gets the knitr engine, knitr will evaluate that inline R, even inside code spans.
 
 ## Extensions
 
