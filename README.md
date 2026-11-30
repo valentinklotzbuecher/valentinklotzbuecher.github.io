@@ -5,7 +5,7 @@ Source of my website, <https://valentinklotzbuecher.github.io>, built with
 
 - `index.qmd`: home page, with the interactive figures
 - `resources.qmd`: the Resources page
-- `teaching/reproducible-research/`: the short course *Reproducible research
+- `teaching/reproducible-research/`: the short tour *Reproducible research
   with R, Quarto and coding agents*, with the examples from the seminar
   *Reproducible Research Pipelines with R and Quarto*
 - `theme-light.scss`, `theme-dark.scss`: the design

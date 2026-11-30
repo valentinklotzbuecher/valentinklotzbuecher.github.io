@@ -276,8 +276,13 @@ a {
    whitespace between the date and the text. */
 $news-date-col: 7rem;
 
+/* Measure - the width of a block of text, for a line of about 75 characters
+   in running text. The News list and the labelled lists share it, so that
+   everything read as text ends on one right-hand edge. */
+$measure: 38em;
+
 .news {
-  max-width: 50em;
+  max-width: $measure;
 
   ul {
     list-style: none;
@@ -327,7 +332,7 @@ $news-date-col: 7rem;
    the left gutter, but each entry holds a title, a description and a row of
    links rather than a single line. */
 .ledger {
-  max-width: 50em;
+  max-width: $measure;
 
   ul {
     list-style: none;
@@ -446,20 +451,22 @@ $news-date-col: 7rem;
   font-size: clamp(0.78rem, 1.25vw + 0.3rem, 1.15rem);
 }
 
-/* Beside the pictures: steps closer together, text ranged left with the page */
+/* Beside the pictures: steps closer together, text ranged left with the page.
+   closeread's own stylesheet loads after the theme and sets the same
+   properties, so these selectors name .cr-column-screen as well to outrank
+   it; without that they are silently ignored. */
 @media (min-width: 576px) {
-  .cr-section .narrative-col .trigger {
+  .cr-section.cr-column-screen .narrative-col .trigger {
     padding-block: 32svh;
     padding-inline: 0 1.5rem;
   }
 
-  .cr-section .narrative-col .narrative {
+  .cr-section.cr-column-screen .narrative-col .trigger .narrative {
     padding-left: 0;
   }
 
-  /* A tour that starts under a heading begins at once, not after a screen
-     of blank paper */
-  .cr-section .narrative-col .trigger:first-child {
+  /* A tour begins at once, not after a screen of blank paper */
+  .cr-section.cr-column-screen .narrative-col .trigger:first-child {
     padding-top: 14svh;
   }
 }
@@ -515,46 +522,6 @@ $news-date-col: 7rem;
   }
 }
 
-/* The branch diagrams: your version in ink, the agent's branch in the accent */
-.tour-diagram {
-  display: block;
-  width: 30rem;
-  max-width: 100%;
-  height: auto;
-
-  .line {
-    fill: none;
-    stroke: $ink;
-    stroke-width: 2;
-  }
-
-  .node {
-    fill: $paper;
-    stroke: $ink;
-    stroke-width: 2;
-  }
-
-  .line.agent {
-    stroke: $primary;
-  }
-
-  .node.agent {
-    fill: $primary;
-    stroke: $primary;
-  }
-
-  text {
-    font-family: $font-family-monospace;
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    fill: $ink-soft;
-  }
-
-  text.agent {
-    fill: $primary;
-  }
-}
-
 /* Portrait - mounted like a plate photograph */
 .quarto-about-solana img.about-image {
   max-width: 210px !important;
@@ -573,6 +540,18 @@ img.about-image,
 /* Layout */
 #quarto-content {
   padding-top: 1rem;
+}
+
+/* Running text and plain lists keep to the measure set above. Rules under
+   headings, figures, code and the tours still use the full width of the page
+   body. */
+main.content > p,
+main.content > ul,
+main.content > ol,
+main.content section > p,
+main.content section > ul,
+main.content section > ol {
+  max-width: $measure;
 }
 
 /* No horizontal padding: the about block has to share its left edge with the
@@ -794,28 +773,6 @@ pre:not(.sourceCode) {
   padding: 0.5rem;
 }
 
-/* Guides - a process line set like the callouts: a ruled row in mono, with
-   the arrows in the accent */
-.pipeline {
-  font-family: $font-family-monospace;
-  font-size: 0.85rem;
-  letter-spacing: 0.03em;
-  color: $ink-soft;
-  border-top: 1px solid rgba($ink, 0.16);
-  border-bottom: 1px solid rgba($ink, 0.16);
-  padding: 0.75rem 0;
-  margin: 1.3rem 0 1.5rem;
-
-  p {
-    margin: 0;
-  }
-
-  .arrow {
-    color: $primary;
-    padding: 0 0.25em;
-  }
-}
-
 /* Panel tabsets */
 .panel-tabset .nav-tabs {
   border-bottom-color: $hairline;
@@ -840,6 +797,18 @@ pre:not(.sourceCode) {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Contact - the two columns stack on a narrow screen, where the e-mail
+   address is wider than its column (Quarto sets the widths inline) */
+@media (max-width: 575.98px) {
+  #contact .columns {
+    display: block;
+  }
+
+  #contact .column {
+    width: 100% !important;
+  }
 }
 
 /* Small screens: compact masthead; the home page's title is centred there,
