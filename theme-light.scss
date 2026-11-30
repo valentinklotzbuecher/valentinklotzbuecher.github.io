@@ -431,9 +431,11 @@ $measure: 38em;
   --cr-narrative-outer-margin: 0;
 }
 
-.cr-section.cr-column-screen {
-  justify-self: center;
-  width: min(100% - 2rem, 1000px);
+/* closeread stretches a section across the screen. Here it keeps to the
+   page's text column, so the tour lines up with the title above it and the
+   list below it at every width. */
+main .cr-section.cr-column-screen {
+  grid-column: body-content-start / body-content-end !important;
 }
 
 .cr-section .sticky-col img {
@@ -452,21 +454,20 @@ $measure: 38em;
 }
 
 /* Beside the pictures: steps closer together, text ranged left with the page.
-   closeread's own stylesheet loads after the theme and sets the same
-   properties, so these selectors name .cr-column-screen as well to outrank
-   it; without that they are silently ignored. */
+   closeread's stylesheet loads after the theme and uses the same selectors,
+   so these carry `main` to outrank it. */
 @media (min-width: 576px) {
-  .cr-section.cr-column-screen .narrative-col .trigger {
+  main .cr-section .narrative-col .trigger {
     padding-block: 32svh;
     padding-inline: 0 1.5rem;
   }
 
-  .cr-section.cr-column-screen .narrative-col .trigger .narrative {
+  main .cr-section .narrative-col .trigger .narrative {
     padding-left: 0;
   }
 
   /* A tour begins at once, not after a screen of blank paper */
-  .cr-section.cr-column-screen .narrative-col .trigger:first-child {
+  main .cr-section .narrative-col .trigger:first-child {
     padding-top: 14svh;
   }
 }
@@ -492,7 +493,7 @@ $measure: 38em;
 
   /* The panel sits in the upper part of the screen: a step's text takes over
      at mid-screen, and so arrives below the panel rather than on top of it */
-  .cr-section.cr-column-screen .sticky-col .sticky-col-stack .sticky {
+  main .cr-section .sticky-col .sticky-col-stack .sticky {
     margin-block: 11svh auto;
   }
 }
