@@ -4,11 +4,8 @@ title: "Resources"
 # and the home page has none
 anchor-sections: false
 open-graph:
-  description: "A short tour, tools and templates for reproducible empirical work with R, Quarto and coding agents."
+  description: "A short tour of reproducible research with R, Quarto and coding agents. Replication code and a thesis template on GitHub."
 ---
-
-A short tour, tools and templates for reproducible empirical work with R,
-Quarto and coding agents.
 
 ::: {.ledger}
 
@@ -22,22 +19,13 @@ Quarto and coding agents.
   [Take the tour](teaching/reproducible-research/index.qmd)
   :::
 
-* [Skills]{.ledger-label} **[A third pair of eyes: AI-assisted consistency review of statistical products](https://github.com/valentinklotzbuecher/third-pair-of-eyes)**
+* [GitHub]{.ledger-label} **[Replication code and a thesis template](https://github.com/valentinklotzbuecher)**
 
-* [Talk]{.ledger-label} **[A Third Pair of Eyes? AI-Assisted Review of Statistical Reports and Code](https://github.com/valentinklotzbuecher/scto-ai-review)**
-
-* [Template]{.ledger-label} **Quarto thesis template**
-
-  For Bachelor's and Master's theses in economics, set up for the University
-  of Freiburg and easy to adapt. Text and R code sit in the same files. One
-  command turns them into a formatted PDF and a web version, with numbered
-  figures, tables and equations, cross-references and a bibliography. A short
-  worked chapter shows how each piece is written.
+  The Stata code behind the two helpline papers. A Quarto template for
+  Bachelor's and Master's theses in economics.
 
   ::: {.ledger-links}
-  [GitHub](https://github.com/valentinklotzbuecher/ufr_thesis) | [Example PDF](https://github.com/valentinklotzbuecher/ufr_thesis/blob/master/_book/FirstnameLastname_thesis.pdf)
+  [All repositories](https://github.com/valentinklotzbuecher) | [Thesis template](https://github.com/valentinklotzbuecher/ufr_thesis) | [Code, *Nature* 2021](https://github.com/valentinklotzbuecher/Stata_code_Nature_2021) | [Code and data, *Scientific Reports* 2023](https://github.com/valentinklotzbuecher/SI_Data_helplines2022)
   :::
-
-* [Talk]{.ledger-label} **[Synthetic Control Methods](https://github.com/valentinklotzbuecher/jcod/tree/main/archive/scm-2026)**
 
 :::
