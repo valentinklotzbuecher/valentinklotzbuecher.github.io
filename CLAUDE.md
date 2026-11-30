@@ -36,8 +36,8 @@ quarto publish gh-pages
 
 ## Key Files
 
-- `_quarto.yml` - Main site configuration (navbar, theme, rendering options, static resources)
-- `index.qmd` - Home page: bio plus the News, Research and Contact sections, which the navbar links to as anchors
+- `_quarto.yml` - Main site configuration (navbar, theme, rendering options, static resources). The navbar carries no profile links: they are under "Get in touch" on the home page, which Contact reaches from every page
+- `index.qmd` - Home page: bio plus the News, Research and Contact sections, which the navbar links to as anchors. Each interactive figure sits directly under the paper it belongs to, as a collapsed callout with the class `.paper-figure` (a quiet mono line instead of a ruled row); a callout between two list entries ends one list and starts the next, which is intended. The figure of German helpline calls reads sheet `Fig 2` of `data/SI_Data.xlsx`: one set of twenty topics for both helplines, in three age groups that the sheet identifies only by their number of observations. From July to November 2026 the page showed each helpline's own topics instead (sheets `Fig S3` and `Fig S4`, last in commit `d80e435`)
 - `resources.qmd` - Resources page: a `.ledger` list (label in the left gutter, then title, description and a `.ledger-links` row). The tour comes first, then the review skills, the thesis template and the talks. Entries that are only a linked title (the review skills, the two talks) are meant to stay that bare until their descriptions have been reviewed
 - `teaching/reproducible-research/` - The short tour "Reproducible research with R, Quarto and coding agents": `index.qmd` is its page; `slides/`, `handouts/`, `source/` and `template/` hold the examples, finished files from the 2024/25 Freiburg seminar "Reproducible Research Pipelines with R and Quarto" that are copied to the site as they are
 - `theme-light.scss`, `theme-dark.scss` - SCSS theme overrides, including the `.ledger` list, code blocks and their file-name labels and the tours ("Scrollytelling" block). Everything read as text shares one width, `$measure` (38em, about 75 characters a line): paragraphs and plain lists directly under a section, the News list and the labelled lists; rules under headings, figures, code and the tours use the full body width. The rules for printed R output, chunk tables and R figure plates are left from the guides the tour replaced and style nothing at present
@@ -61,6 +61,7 @@ quarto publish gh-pages
 
 - Quarto resolves navbar links through `index.qmd`, so rendering even one page needs the Jupyter kernel `homepage` (pandas, plotly, openpyxl, numpy). In a fresh container, create it with `python -m ipykernel install --user --name homepage`.
 - closeread's stylesheet loads after the theme's. A theme rule with the same selector as one of closeread's loses without a sign: the tour's step spacing and text alignment were ignored for that reason. The tour rules that must win therefore start with `main`. Check the computed style after changing a tour rule.
+- Plotly sizes its drawing to the plot element's whole box, padding and border included. A frame on `.js-plotly-plot` is therefore drawn over along its right edge; the plate is on the holder instead, `.cell-output-display:has(.js-plotly-plot)`.
 - No page runs R. The code panels of the tour page show `{{r}}` chunks and inline R as text; if a page there ever gets the knitr engine, knitr will evaluate that inline R, even inside code spans.
 
 ## Extensions
