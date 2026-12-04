@@ -1,6 +1,6 @@
 ---
 title: "Reproducible research with R, Quarto and coding agents"
-subtitle: "A short tour · AI summary of my seminar materials"
+subtitle: "A tour · made with AI, based on my seminar materials"
 # No hover anchors, as on the other pages
 anchor-sections: false
 # The two guides this page replaced keep their addresses
@@ -8,8 +8,8 @@ aliases:
   - /resources/r-quarto.html
   - /resources/coding-agents.html
 open-graph:
-  description: "One text file, one command: a web page, a PDF, slides or a whole paper. An AI agent does the typing while you review. A short tour with examples."
-# The two tours are closeread sections: the panel stays put while the text
+  description: "After a first R course: write the paper in Quarto, keep it in Git and let a coding agent run R for you. A tour in steps, with a figure to play with at the end."
+# The three tours are closeread sections: the panel stays put while the text
 # scrolls past. Everything between and below them is an ordinary page.
 format:
   closeread-html:
@@ -23,132 +23,308 @@ format:
     toc: false
     cr-section:
       layout: sidebar-left
+    # The script of the tours: code panels and tall pictures that follow the
+    # story, and the figure that the Observable chunks at the end call. No
+    # `defer`: the chunks run as soon as the page is read, and need it then
+    include-after-body:
+      text: |
+        <script src="tour/tour.js"></script>
 ---
 
-One text file and one command: out comes a web page, a PDF, a set of
-slides or a whole paper. An AI agent can do much of the typing, as long as you
-read and check what it hands back. Scroll on to see how.
+You have taken a first course in R. You can open RStudio, read in a data set
+and draw a plot. Here is the next step, in three parts: write the paper
+itself in Quarto, keep it in Git and let a coding agent run R for you. The
+same three things make a report, slides, a thesis or a website. Scroll on.
+
+## Write the paper in Quarto {#quarto}
+
+In a first course the results leave R by hand. Each figure is saved to a
+file, each table is copied into Word, each number is typed into the text.
+When the data change, all of it is done again. With Quarto there is nothing
+to export. The paper is one file that holds the text and the code. R fills
+in the results when the file is rendered.
 
 :::{.cr-section}
 
-A report starts as one plain text file: a few settings, then text, then
-code. @cr-source
+Here is a small paper, complete: one plain text file. @cr-file
 
-The settings say what to make. Here, a web page. [@cr-source]{highlight="1-4"}
+The settings come first. `format: html` asks for a web page. [@cr-file]{highlight="1-7"}
 
-Numbers in the text are computed, not typed. Change the data and they change
-with it. [@cr-source]{highlight="6"}
+Then the R you know. This chunk reads the data, as a script would. [@cr-file]{highlight="9-13"}
 
-The code that draws a figure sits where the figure will appear. [@cr-source]{highlight="8-14"}
+A number in the text is computed, not typed. [@cr-file]{highlight="15"}
 
-Run `quarto render` and the file becomes a web page, with numbered tables and
-figures and links between them. @cr-web
+The figure is drawn where it belongs. So is the table. Neither is saved to
+a file and pasted in. [@cr-file]{highlight="19-32"}
 
-Change `html` to `pdf`. Same file, now a PDF. @cr-pdf
+The text refers to them by name. Quarto does the numbering. [@cr-file]{highlight="16-17"}
 
-Or to `revealjs`, for slides that run in any browser. @cr-slides
+Click *Render* in RStudio. R runs the code and the paper appears as a web
+page. @cr-web
 
-Figures can be maps. @cr-map
+Change `html` to `typst` in the settings. The same file is now a PDF. @cr-pdf
 
-When the project grows, the same pieces make a paper or a thesis, with
-equations, citations and a bibliography. @cr-paper
+Or to `docx`, for the co-author who works in Word. @cr-word
 
-:::{#cr-source}
-````{.markdown filename="report.qmd"}
+Slides, a thesis and a website are written the same way. This page belongs
+to one. @cr-slides
+
+Now someone asks for the groups formed before 1914 only. It takes one more
+line. [@cr-file-2]{highlight="12-13"}
+
+Render again. The number, the figure and the table have followed. @cr-web-2
+
+:::{#cr-file}
+````{.markdown filename="paper.qmd"}
 ---
-title: "Migration in numbers"
+title: "Terror groups: a first look"
+subtitle: "Data: Tschantret (2019)"
 format: html
+execute:
+  echo: false
 ---
-
-The data cover `r n_countries` countries.
 
 ```{{r}}
-#| label: fig-births
-#| fig-cap: "Birth rates by decade"
-ggplot(countries, aes(birth_rate)) +
-  geom_histogram() +
-  facet_wrap(~decade)
+#| include: false
+library(tidyverse)
+groups <- read_csv("groups.csv")
 ```
 
-@fig-births shows how they are spread.
+The data cover `r nrow(groups)` groups.
+@fig-formed shows when they formed,
+@tbl-ideology their ideologies.
+
+```{{r}}
+#| label: fig-formed
+#| fig-cap: "Groups formed per year"
+ggplot(groups, aes(start)) +
+  geom_bar()
+```
+
+```{{r}}
+#| label: tbl-ideology
+#| tbl-cap: "Groups by ideology"
+groups |>
+  count(ideology) |>
+  knitr::kable()
+```
 ````
 :::
 
 :::{#cr-web}
-![](tour/web.png){fig-alt="A report as a web page: title, text with computed numbers and a numbered summary table."}
+[![](tour/paper-web.png){.tour-scroll fig-alt="The paper as a web page: the title, a sentence that gives the number of groups, a bar chart and a table."}](example/paper.html)
 :::
 
 :::{#cr-pdf}
-![](tour/pdf.png){fig-alt="The same report as a PDF page."}
+[![](tour/paper-pdf.png){fig-alt="The same paper as a page of a PDF."}](example/paper.pdf)
+:::
+
+:::{#cr-word}
+[![](tour/paper-word.png){fig-alt="The same paper as a Word document."}](example/paper.docx)
 :::
 
 :::{#cr-slides}
-![](tour/slides.png){fig-alt="A slide with a plot of estimated coefficients and their confidence intervals."}
+[![](tour/slides.png){fig-alt="A slide with a plot of estimated coefficients and their confidence intervals."}](slides/interpreting-estimates.html)
 :::
 
-:::{#cr-map}
-![](tour/map.png){fig-alt="Three maps of net migration in Italy, by commune, by region and for the country."}
+:::{#cr-file-2}
+````{.markdown filename="paper.qmd"}
+---
+title: "Terror groups: a first look"
+subtitle: "Data: Tschantret (2019)"
+format: html
+execute:
+  echo: false
+---
+
+```{{r}}
+#| include: false
+library(tidyverse)
+groups <- read_csv("groups.csv") |>
+  filter(start < 1914)
+```
+
+The data cover `r nrow(groups)` groups.
+@fig-formed shows when they formed,
+@tbl-ideology their ideologies.
+
+```{{r}}
+#| label: fig-formed
+#| fig-cap: "Groups formed per year"
+ggplot(groups, aes(start)) +
+  geom_bar()
+```
+
+```{{r}}
+#| label: tbl-ideology
+#| tbl-cap: "Groups by ideology"
+groups |>
+  count(ideology) |>
+  knitr::kable()
+```
+````
 :::
 
-:::{#cr-paper}
-![](tour/paper.png){fig-alt="A page of a paper with a section heading, text, a diagram and its numbered caption."}
+:::{#cr-web-2}
+![](tour/paper-web-1914.png){.tour-scroll fig-alt="The web page again. The number of groups, the bar chart and the table are framed: all three now show the groups formed before 1914."}
 :::
 
 :::
 
-Quarto does one thing: it runs the code in a text file and puts the results
-where they belong. Every number, table and figure then comes from code. One
-command rebuilds the whole document from the raw data. When the data are
-updated, or a referee asks for another specification, you rerun instead of
-redo.
+To try it, install [Quarto](https://quarto.org/docs/get-started/) next to R
+and RStudio. Work through Quarto's own first tutorial,
+[Hello, Quarto](https://quarto.org/docs/get-started/hello/rstudio.html). Then
+take this paper apart: its files are the first of the [examples](#examples).
 
-To try it, install R, RStudio and
-[Quarto](https://quarto.org/docs/get-started/), work through Quarto's own
-first tutorial, [Hello, Quarto](https://quarto.org/docs/get-started/hello/rstudio.html),
-and then take apart *A first report* among the [examples](#examples).
+## Keep it in Git {#git}
 
-## Let an agent do the typing {#agents}
+A paper made of text files can be kept in Git, which records every version
+of every file. GitHub stores the project online. There you see what changed
+between two versions, line by line. A change that was wrong can be taken
+back. It is worth setting up even if you work alone.
+[Happy Git and GitHub for the useR](https://happygitwithr.com/) explains how,
+from RStudio. GitHub's own
+[Hello World](https://docs.github.com/en/get-started/using-github/hello-world)
+walks through a first repository.
+
+## Let an agent run R for you {#agents}
+
+A coding agent is an AI assistant that works on the files of a project. It
+reads them, changes them and runs the code. With the project on GitHub it
+does not need your computer for that.
 
 :::{.cr-section}
 
-A coding agent is an AI assistant that works inside your project folder: it
-reads the files, runs the code and changes them. You ask for one thing, in
-plain words. @cr-ask
+Your project is a repository on GitHub: the paper and its data. @cr-setup-1
 
-It works on a copy of the project and comes back with the changed lines.
-Here, a new table and a sentence that points to it. @cr-diff
+Start a session on it, from a browser or a phone. The agent works on a copy
+of the repository, on a computer in the cloud. A setup script installs R and
+Quarto there. @cr-setup-2
 
-Read them before you accept them. This line quietly leaves out countries
-without data. Is that what you want? [@cr-diff]{highlight="9"}
+Ask for one thing, in plain words. @cr-ask
 
-So answer, as you would a colleague. When the change is right, it joins your
-version. @cr-reply
+The agent reads the files and writes the code. [@cr-log]{highlight="1-3"}
+
+It renders the paper, so R runs. One mean comes out as `NA`. [@cr-log]{highlight="4-5"}
+
+It changes the code and renders again. Then it pushes the change to GitHub
+as a branch of its own. [@cr-log]{highlight="6-9"}
+
+These are the changed lines: a new table and a sentence that points to it. @cr-diff
+
+Read them before you accept them. This is how the `NA` went away: the line
+leaves out a group whose end year is unknown. Is that what you want? [@cr-diff]{highlight="11"}
+
+So answer, as you would a colleague. @cr-reply
+
+When the change is right, merge it. The paper has its new table. The text
+says what the table leaves out. @cr-merged
+
+:::{#cr-setup-1}
+::: {.tour-setup}
+
+::: {.tour-slip}
+[GitHub]{.tour-slip-label}
+
+Your repository: `paper.qmd` and `groups.csv`
+:::
+
+::: {.tour-link .is-off}
+the files come down, a branch with the change goes back
+:::
+
+::: {.tour-slip .is-off}
+[A computer in the cloud]{.tour-slip-label}
+
+A copy of the repository, R, Quarto and the agent
+:::
+
+::: {.tour-link .is-off}
+you ask, the agent reports
+:::
+
+::: {.tour-slip .is-off}
+[You]{.tour-slip-label}
+
+A browser or a phone
+:::
+
+:::
+:::
+
+:::{#cr-setup-2}
+::: {.tour-setup}
+
+::: {.tour-slip}
+[GitHub]{.tour-slip-label}
+
+Your repository: `paper.qmd` and `groups.csv`
+:::
+
+::: {.tour-link}
+the files come down, a branch with the change goes back
+:::
+
+::: {.tour-slip}
+[A computer in the cloud]{.tour-slip-label}
+
+A copy of the repository, R, Quarto and the agent
+:::
+
+::: {.tour-link}
+you ask, the agent reports
+:::
+
+::: {.tour-slip}
+[You]{.tour-slip-label}
+
+A browser or a phone
+:::
+
+:::
+:::
 
 :::{#cr-ask}
 ::: {.tour-slip}
 [You ask]{.tour-slip-label}
 
-Add a table of the mean birth rate in each decade to `report.qmd` and refer
-to it in the text. Render the report and fix any errors.
+Add a table of how long the groups lasted, by ideology, to `paper.qmd` and
+refer to it in the text. Render the paper and fix any errors.
 :::
 :::
 
+:::{#cr-log}
+```{.default filename="The session, shortened"}
+Read   paper.qmd
+Read   groups.csv
+Edit   paper.qmd
+Run    quarto render paper.qmd
+       |Nationalist |    NA|
+Edit   paper.qmd
+Run    quarto render paper.qmd
+       Output created: paper.html
+Push   a branch with the change
+```
+:::
+
 :::{#cr-diff}
-````{.diff filename="report.qmd"}
- @fig-births shows how they are spread.
+````{.diff filename="paper.qmd"}
+   knitr::kable()
+ ```
 +
 +```{{r}}
-+#| label: tbl-decade
-+#| tbl-cap: "Mean birth rate by decade"
-+countries |>
-+  group_by(decade) |>
++#| label: tbl-years
++#| tbl-cap: "Years active, by ideology"
++groups |>
++  group_by(ideology) |>
 +  summarise(
-+    mean = mean(birth_rate, na.rm = TRUE)
++    years = mean(end - start,
++                 na.rm = TRUE)
 +  ) |>
-+  kable(digits = 1)
++  knitr::kable(digits = 1)
 +```
 +
-+@tbl-decade gives the mean by decade.
++@tbl-years gives the mean by ideology.
 ````
 :::
 
@@ -156,21 +332,22 @@ to it in the text. Render the report and fix any errors.
 ::: {.tour-slip}
 [You answer]{.tour-slip-label}
 
-How many countries does each mean leave out? Say so in a note under the
+How many groups does each mean leave out? Say so in the text under the
 table.
 :::
 :::
 
+:::{#cr-merged}
+![](tour/paper-web-agent.png){.tour-scroll fig-alt="The end of the paper as a web page. The new table of years active by ideology and the sentence below it are framed. The sentence says that the table leaves out one group whose end year is unknown."}
 :::
 
-This website is built that way; the task shown here is made up. To try it,
-put your project in a GitHub repository, which keeps every version and lets
-you review each change. [Happy Git and GitHub for the
-useR](https://happygitwithr.com/) explains the setup. Then give an agent one
-small task. I use [Claude Code](https://code.claude.com/docs/en/overview),
-which also runs in the browser; OpenAI's
-[Codex](https://developers.openai.com/codex) and GitHub's [Copilot coding
-agent](https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent)
+:::
+
+This website is built that way; the task shown here is made up. I use
+[Claude Code](https://code.claude.com/docs/en/claude-code-on-the-web), which
+runs such sessions from a browser or a phone. OpenAI's
+[Codex](https://learn.chatgpt.com/docs/cloud) and GitHub's
+[Copilot](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)
 work along the same lines. These tools generally need a paid plan.
 
 Describe the project once, in a short file of notes that the agent reads
@@ -189,13 +366,92 @@ has [one to adapt](https://github.com/valentinklotzbuecher/ufr_thesis/blob/maste
   data, such as patient data, out of its reach. Follow your institution's
   rules, including those on declaring the use of AI.
 
+## And further {#further}
+
+A page made with Quarto is a web page, so it can hold whatever a browser can
+run. Quarto has [chunks for JavaScript](https://quarto.org/docs/interactive/ojs/)
+as it has for R. The figure below is one. It draws the 173 groups of the
+paper once more, with a script that a coding agent wrote. Each line is one
+group, from the year it formed to the year it ended. Each dot marks the place
+where it formed. Scroll through the years.
+
+:::{.cr-section .tour-figure}
+
+The data begin in the 1860s. Each new group adds a dot to the map and a line
+to the chart. [@cr-groups]{year="1862" view="world"}
+
+By 1899, 43 groups have formed: twelve in Russia, eight in the United States
+and eight in the Ottoman Empire. [@cr-groups]{year="1899" view="world"}
+
+1905 is the busiest year. Twelve groups form, eight of them in Russia. [@cr-groups]{year="1905" view="europe" mark="1905"}
+
+In 1907, twenty anarchist and leftist groups are active at once. It is
+their peak. [@cr-groups]{year="1907" view="europe"}
+
+After 1913 the mix changes. Of the 70 groups still to come, 46 are neither
+anarchist nor leftist. [@cr-groups]{year="1914" view="world"}
+
+1931: nine new groups, six of them in Shanghai. [@cr-groups]{year="1931" view="asia" mark="1931"}
+
+The last group in the data forms in 1950. Nine are still active that year. [@cr-groups]{year="1950" view="world"}
+
+The last line ends in 1969. [@cr-groups]{year="1970" view="world"}
+
+:::{#cr-groups}
+```{ojs}
+//| echo: false
+// The figure in the tour. groupsFigure() is in tour/tour.js
+story = groupsFigure(groups, {story: true})
+```
+:::
+
+:::
+
+```{ojs}
+//| echo: false
+//| output: false
+// The data, made by _build/make-tour-data.R
+groups = FileAttachment("tour/old-terror.json").json()
+// closeread says how far the reader has scrolled: the figure follows
+following = story.follow(crTriggerIndex, crTriggerProgress)
+```
+
+Now it is yours. Play the years, pick an ideology or a region, tap a line.
+
+```{ojs}
+//| echo: false
+// The reader's copy, with its controls
+groupsFigure(groups)
+```
+
+::: {.tour-note}
+Data: J. Tschantret, ["The old terrorism: a dataset,
+1860&ndash;1969"](https://doi.org/10.1080/03050629.2019.1649259),
+*International Interactions* 45(5), 2019. These are the 173 groups formed up
+to 1950, as used in ["Class
+warfare"](https://doi.org/10.1080/10242694.2021.1940456) with T. Krieger and
+D. Meierrieks. The table behind the figure is
+[groups.csv](example/groups.csv). Groups that formed in one city are drawn
+side by side. The script that prepares the figure computes every number in
+the steps above. It stops if one of them no longer holds.
+:::
+
 ## Examples {#examples}
 
-The files behind the pictures at the top of this page, from a seminar I
-taught at the University of Freiburg in the winter term 2024/25,
-*Reproducible Research Pipelines with R and Quarto*.
+The paper of this tour, then examples from a seminar I taught at the
+University of Freiburg in the winter term 2024/25, *Reproducible Research
+Pipelines with R and Quarto*.
 
 ::: {.ledger}
+
+* [Tour]{.ledger-label} **The paper of this tour**
+
+  One file and its data, with the web page, the PDF and the Word file that
+  it renders to.
+
+  ::: {.ledger-links}
+  [Web page](example/paper.html) | [PDF](example/paper.pdf) | [Word](example/paper.docx) | [Source](example/paper-source.zip)
+  :::
 
 * [Report]{.ledger-label} **A first report**
 
@@ -244,7 +500,8 @@ taught at the University of Freiburg in the winter term 2024/25,
 
 :::
 
-The source bundles come without data; each says where to download it.
+The seminar's source bundles come without data; each says where to download
+it.
 
 ## Where to learn more {#reading}
 

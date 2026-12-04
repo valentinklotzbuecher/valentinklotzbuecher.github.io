@@ -415,7 +415,16 @@ $measure: 38em;
   }
 }
 
-/* Scrollytelling (closeread) - the two tours of the course page. The
+/* The colours of the figure in the last tour: anarchist, leftist and all
+   other groups. The three were tested together on the plate for readers with
+   and without colour vision deficiency (all pairs). The grey is a neutral on
+   purpose: it stands for "all other" and is named in the key. These are the dark plate's own steps, not the light ones turned round. */
+$tour-anarchist: #AF73EC;
+$tour-leftist: #E37491;
+$tour-other: #747264;
+$tour-land: #2A332C;
+
+/* Scrollytelling (closeread) - the three tours of the tour page. The
    section takes the paper's colour and the body's width, the steps sit closer
    together than closeread's default, and the pictures in the sticky column
    are framed like the portrait. */
@@ -427,6 +436,9 @@ $measure: 38em;
   --cr-narrative-border-radius: 0;
   --cr-narrative-font-size: 1.2rem;
   --cr-narrative-outer-margin: 0;
+  /* The height a panel may take beside the text. On a narrow screen it is
+     the upper part of the screen instead (below) */
+  --tour-stage: 76svh;
 }
 
 /* closeread stretches a section across the screen. Here it keeps to the
@@ -436,19 +448,95 @@ main .cr-section.cr-column-screen {
   grid-column: body-content-start / body-content-end !important;
 }
 
+/* The panels lie on top of each other and all but one are transparent. Only
+   the one that shows takes a click, or a link on a picture would be covered
+   by the panels above it. */
+.cr-section .sticky-col .sticky {
+  pointer-events: none;
+}
+
+.cr-section .sticky-col .sticky.cr-active {
+  pointer-events: auto;
+}
+
 .cr-section .sticky-col img {
   border: 1px solid $hairline;
   background: $paper-raised;
   padding: 0.4rem;
   width: auto;
   max-width: 100%;
-  max-height: 76svh;
+  max-height: var(--tour-stage);
+}
+
+/* A tall picture is a window on its page. tour.js puts a frame around it:
+   the picture keeps the panel's width, where its text can be read, and moves
+   up behind the frame as the reader scrolls. The frame takes the picture's
+   border. */
+.cr-section .sticky-col .sticky:has(.tour-scroll) {
+  width: 100%;
+}
+
+.tour-page {
+  display: block;
+  max-width: 650px;
+  margin-inline: auto;
+  border: 1px solid $hairline;
+  background: $paper-raised;
+  padding: 0.4rem;
+}
+
+.tour-page-clip {
+  display: block;
+  position: relative;
+  max-height: calc(var(--tour-stage) - 1rem);
+  overflow: hidden;
+}
+
+.tour-page-clip > a,
+.tour-page-clip > img {
+  display: block;
+  will-change: transform;
+}
+
+.cr-section .sticky-col .tour-page img {
+  display: block;
+  width: 100%;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+
+/* While more of the page is to come, its lower edge lies in shade */
+.tour-page-clip::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.6rem;
+  background: linear-gradient(rgba(#000, 0), rgba(#000, 0.1));
+  pointer-events: none;
+  transition: opacity 0.2s linear;
+}
+
+.tour-page.is-end .tour-page-clip::after {
+  opacity: 0;
 }
 
 /* The code panel is read from a distance: larger than code in running text
-   on a wide screen, shrinking with the column so its longest line still fits */
+   on a wide screen, shrinking with the column so its longest line still fits.
+   It is a window on its file. Where the file is longer than the panel,
+   tour.js scrolls it to the lines a step names. The lines stand closer than
+   in running text, so the window holds more of them. On a phone narrower
+   than 396px the type shrinks with the screen: the longest line has 39
+   characters. */
 .cr-section .sticky-col pre {
-  font-size: clamp(0.78rem, 1.25vw + 0.3rem, 1.15rem);
+  font-size: clamp(min(0.78rem, 3.35vw), 1.25vw + 0.3rem, 1.15rem);
+  line-height: 1.6;
+}
+
+.cr-section .sticky-col pre.sourceCode {
+  max-height: calc(var(--tour-stage) - 1.8rem);
+  overflow: hidden;
 }
 
 /* Beside the pictures: steps closer together, text ranged left with the page.
@@ -468,12 +556,29 @@ main .cr-section.cr-column-screen {
   main .cr-section .narrative-col .trigger:first-child {
     padding-top: 14svh;
   }
+
+  /* It ends when its last panel has had its time: a tall picture scrolls
+     through while the last step is on the screen */
+  main .cr-section .narrative-col .trigger:last-child {
+    padding-bottom: 60svh;
+  }
 }
 
-/* Over the pictures, on a narrow screen: each step is a ruled slip of paper.
-   The single column may shrink below its content, or the code panel's long
-   lines would push the whole section wider than the screen. */
+/* On a narrow screen the panel takes the upper part of the screen, the
+   stage, and the text passes below it. closeread lays the text over the
+   panel. Here the panel lies on top, on a strip of the page's paper, so a
+   step's text slides under it and never covers a picture, a marked line of
+   code or the figure. closeread shows a step's panel when the top of the
+   step's box reaches the middle of the screen. With its padding the text is
+   then just coming in at the bottom, so panel and text arrive together. */
 @media (max-width: 575.98px) {
+  .cr-section {
+    --tour-stage: 57svh;
+    --cr-narrative-font-size: 1.05rem;
+  }
+
+  /* The single column may shrink below its content, or the code panel's
+     long lines would push the whole section wider than the screen */
   .cr-section.cr-column-screen {
     grid-template-columns: minmax(0, 1fr) !important;
   }
@@ -485,14 +590,73 @@ main .cr-section.cr-column-screen {
     max-width: 100%;
   }
 
+  /* Each step is a ruled slip of paper */
   .cr-section .narrative-col .narrative {
     border: 1px solid $hairline;
+    line-height: 1.6;
   }
 
-  /* The panel sits in the upper part of the screen: a step's text takes over
-     at mid-screen, and so arrives below the panel rather than on top of it */
+  main .cr-section .sticky-col {
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* The strip of paper behind the panel, and a soft edge below it */
+  main .cr-section .sticky-col .sticky-col-stack::before,
+  main .cr-section .sticky-col .sticky-col-stack::after {
+    content: "";
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+
+  main .cr-section .sticky-col .sticky-col-stack::before {
+    height: var(--tour-stage);
+    background: $paper;
+  }
+
+  main .cr-section .sticky-col .sticky-col-stack::after {
+    margin-top: var(--tour-stage);
+    height: 1.5rem;
+    background: linear-gradient($paper, rgba($paper, 0));
+  }
+
   main .cr-section .sticky-col .sticky-col-stack .sticky {
-    margin-block: 11svh auto;
+    margin-block: 1.4svh auto;
+  }
+
+  .cr-section .sticky-col img {
+    max-height: calc(var(--tour-stage) - 3.4svh);
+  }
+
+  .cr-section .sticky-col pre.sourceCode {
+    max-height: calc(var(--tour-stage) - 3.4svh - 1.8rem);
+  }
+
+  .tour-page-clip {
+    max-height: calc(var(--tour-stage) - 3.4svh - 1rem);
+  }
+
+  /* closeread leaves 45svh above a step's text, so the text comes in at the
+     bottom of the screen as its panel shows. Below the text the next step
+     follows sooner than closeread has it: there is less to scroll between
+     two steps. The figure's steps keep more room, for the years to run in,
+     and so does the last step of a tour, for its panel. */
+  main .cr-section .narrative-col .trigger {
+    padding-block: 45svh 24svh;
+  }
+
+  main .cr-section.tour-figure .narrative-col .trigger {
+    padding-bottom: 38svh;
+  }
+
+  main .cr-section .narrative-col .trigger:last-child {
+    padding-bottom: 50svh;
+  }
+
+  /* The first text starts below the stage: a tour's panel sits at the top
+     of its section before the section reaches the top of the screen */
+  main .cr-section .narrative-col .trigger:first-child {
+    padding-top: calc(var(--tour-stage) + 5svh);
   }
 }
 
@@ -519,6 +683,431 @@ main .cr-section.cr-column-screen {
     text-transform: uppercase;
     color: $ink-soft;
   }
+}
+
+/* Where the agent works, at the start of the second tour: three slips, one
+   under the other, and a ruled line between two that says what passes. The
+   first step shows the top slip only; the others keep their room. */
+.tour-setup {
+  display: flex;
+  flex-direction: column;
+  max-width: 30rem;
+
+  .tour-slip {
+    max-width: none;
+    padding: 0.75rem 1.1rem 0.85rem;
+    font-size: 1rem;
+  }
+
+  .tour-slip-label {
+    margin-bottom: 0.3rem;
+  }
+
+  .is-off {
+    visibility: hidden;
+  }
+}
+
+.tour-link {
+  margin-left: 1.5rem;
+  border-left: 1px solid $hairline;
+  padding: 0.6rem 0 0.6rem 0.9rem;
+  font-family: $font-family-monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  color: $ink-soft;
+
+  p {
+    margin: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .tour-slip {
+    padding: 0.8rem 1rem 0.9rem;
+    font-size: 1rem;
+  }
+
+  .tour-setup .tour-slip {
+    padding: 0.5rem 0.8rem 0.6rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .tour-link {
+    padding-block: 0.35rem;
+  }
+}
+
+/* A short phone: the three slips still fit the stage */
+@media (max-width: 575.98px) and (max-height: 620px) {
+  .tour-setup .tour-slip {
+    padding: 0.35rem 0.7rem 0.45rem;
+    font-size: 0.86rem;
+  }
+
+  .tour-link {
+    padding-block: 0.2rem;
+  }
+}
+
+/* The figure of the last tour - drawn by tour/tour.js, which measures the
+   boxes set here: a map with a dot where each group formed, and under it one
+   line a group from the year it formed to the year it ended. It stands on a
+   plate, like the pictures. Text is in the page's inks; only the marks wear
+   the three colours. The root is .ot-fig, not .ot: pandoc gives that class
+   to a kind of token in highlighted code. */
+.ot-fig {
+  --ot-a: #{$tour-anarchist};
+  --ot-l: #{$tour-leftist};
+  --ot-x: #{$tour-other};
+  border: 1px solid $hairline;
+  background: $paper-raised;
+  padding: 0.6rem 0.75rem 0.55rem;
+  text-align: left;
+}
+
+/* In a tour the panel is as wide as its column: the figure has no width of
+   its own to give it. The boxes Quarto puts around a chunk's output add no
+   space there. */
+.cr-section .sticky-col .sticky:has(.ot-fig) {
+  width: 100%;
+}
+
+.cr-section .sticky-col .sticky .cell {
+  margin: 0;
+}
+
+.ot-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ot-year {
+  font-family: $headings-font-family;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 4.2vw, 2.7rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: $ink;
+}
+
+.ot-count {
+  font-family: $font-family-monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  text-align: right;
+  color: $ink-soft;
+}
+
+/* The key: a short stroke of each colour, the name in the page's ink */
+.ot-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1rem;
+  margin: 0.2rem 0 0.45rem;
+  font-family: $font-family-monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $ink-soft;
+
+  i {
+    display: inline-block;
+    width: 1.3em;
+    margin-right: 0.45em;
+    border-top: 3px solid var(--ot-x);
+    vertical-align: 0.28em;
+  }
+
+  .ot-key-a i {
+    border-top-color: var(--ot-a);
+  }
+
+  .ot-key-l i {
+    border-top-color: var(--ot-l);
+  }
+}
+
+.ot-map,
+.ot-lines {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ot-lines:focus {
+  outline: none;
+}
+
+.ot-lines:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+
+.ot-land {
+  fill: $tour-land;
+}
+
+/* A dot wears a ring of the plate's colour, which keeps neighbours apart */
+.ot-dot {
+  fill: var(--ot-x);
+  stroke: $paper-raised;
+  transition: opacity 0.25s linear;
+}
+
+.ot-line {
+  stroke: var(--ot-x);
+  transition: opacity 0.25s linear;
+}
+
+.ot-dot.ot-a {
+  fill: var(--ot-a);
+}
+
+.ot-dot.ot-l {
+  fill: var(--ot-l);
+}
+
+.ot-line.ot-a {
+  stroke: var(--ot-a);
+}
+
+.ot-line.ot-l {
+  stroke: var(--ot-l);
+}
+
+.ot-grid {
+  stroke: rgba($ink, 0.1);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.ot-axis text {
+  font-family: $font-family-monospace;
+  font-size: 10px;
+  fill: $ink-soft;
+}
+
+.ot-now {
+  stroke: $ink;
+  stroke-width: 1;
+  opacity: 0.5;
+  shape-rendering: crispEdges;
+}
+
+/* A group that has ended fades. A step of the tour can mark the groups of
+   one year, and the reader can keep one colour: the rest then recede. */
+.ot-line.is-over,
+.ot-dot.is-over {
+  opacity: 0.36;
+}
+
+.ot-fig.has-marks .ot-line:not(.is-marked),
+.ot-fig.has-marks .ot-dot:not(.is-marked) {
+  opacity: 0.18;
+}
+
+.ot-line.is-marked {
+  stroke-width: 2.6px;
+}
+
+.ot-fig[data-only="a"] .ot-line:not(.ot-a),
+.ot-fig[data-only="a"] .ot-dot:not(.ot-a),
+.ot-fig[data-only="l"] .ot-line:not(.ot-l),
+.ot-fig[data-only="l"] .ot-dot:not(.ot-l),
+.ot-fig[data-only="x"] .ot-line.ot-a,
+.ot-fig[data-only="x"] .ot-line.ot-l,
+.ot-fig[data-only="x"] .ot-dot.ot-a,
+.ot-fig[data-only="x"] .ot-dot.ot-l {
+  opacity: 0.07;
+}
+
+/* The group under the pointer: its line thicker, its dot ringed in ink */
+.ot-fig .ot-line.is-picked {
+  stroke-width: 3.2px;
+  opacity: 1;
+}
+
+.ot-fig .ot-dot.is-picked {
+  stroke: $ink;
+  opacity: 1;
+}
+
+/* The line that names the group under the pointer */
+.ot-read {
+  min-height: 1.5rem;
+  margin-top: 0.35rem;
+  font-family: $font-family-monospace;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: $ink-soft;
+
+  strong {
+    font-weight: 500;
+    color: $ink;
+  }
+}
+
+/* The reader's controls, in one row above what they change */
+.ot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin: 0.1rem 0 0.6rem;
+  font-family: $font-family-monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+
+  button {
+    min-height: 2.1rem;
+    padding: 0.3rem 0.62rem;
+    border: 1px solid rgba($ink, 0.32);
+    border-radius: 0;
+    background: transparent;
+    font: inherit;
+    letter-spacing: inherit;
+    color: $ink;
+    cursor: pointer;
+  }
+
+  button:hover {
+    border-color: $ink;
+  }
+
+  button:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 1px;
+  }
+
+  button[aria-pressed="true"] {
+    border-color: $ink;
+    background: $ink;
+    color: $paper-raised;
+  }
+}
+
+.ot-play {
+  min-width: 4.4rem;
+}
+
+.ot-range {
+  flex: 1 1 9rem;
+  min-width: 8rem;
+  accent-color: $primary;
+}
+
+.ot-chips {
+  display: inline-flex;
+
+  button + button {
+    margin-left: -1px;
+  }
+}
+
+/* The figure's boxes. In the tour it has to fit the panel: most of the
+   screen beside the text, the stage above it on a phone. */
+.ot-story .ot-map {
+  height: 30svh;
+}
+
+.ot-story .ot-lines {
+  height: 40svh;
+}
+
+/* Below the tour it is the reader's, and may be taller than the screen on a
+   phone */
+.ot-free {
+  margin: 1.1rem 0 0.7rem;
+}
+
+.ot-free .ot-map {
+  aspect-ratio: 2.1 / 1;
+}
+
+.ot-free .ot-lines {
+  height: 76vw;
+  max-height: 60svh;
+}
+
+@media (max-width: 575.98px) {
+  .ot-fig {
+    padding: 0.45rem 0.55rem 0.4rem;
+  }
+
+  /* The key stays on one line */
+  .ot-key {
+    gap: 0.1rem 0.6rem;
+    margin-bottom: 0.3rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* In the tour the figure fills the stage. What the year, the key and the
+     plate's edges leave is shared between the map and the lines. */
+  .ot-story .ot-map {
+    height: calc((var(--tour-stage) - 6.3rem) * 0.42);
+  }
+
+  .ot-story .ot-lines {
+    height: calc((var(--tour-stage) - 6.3rem) * 0.58);
+  }
+
+  /* No pointer to follow in the tour on a phone */
+  .ot-story .ot-read {
+    display: none;
+  }
+
+  .ot-free .ot-read {
+    min-height: 2.9em;
+  }
+}
+
+/* On a wide screen the reader's copy puts the lines beside the map, so that
+   a group's line and its dot are seen together. The map stays inside the
+   box .ot-side: as an item of the grid, sized by its shape, it was measured
+   as nothing when the rows were laid out and left a blank band below. */
+@media (min-width: 768px) {
+  .ot-free {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "side lines"
+      "read lines";
+    column-gap: 1.3rem;
+    padding: 0.9rem 1.1rem 0.8rem;
+  }
+
+  .ot-free .ot-side {
+    grid-area: side;
+  }
+
+  .ot-free .ot-map {
+    aspect-ratio: 2.2 / 1;
+  }
+
+  .ot-free .ot-read {
+    grid-area: read;
+  }
+
+  .ot-free .ot-lines {
+    grid-area: lines;
+    height: clamp(22rem, 64svh, 34rem);
+    max-height: none;
+  }
+}
+
+/* The note under the figure: its source, set small */
+.tour-note {
+  max-width: $measure;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: $ink-soft;
 }
 
 /* Portrait - mounted plate */

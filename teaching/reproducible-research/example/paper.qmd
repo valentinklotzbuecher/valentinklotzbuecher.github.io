@@ -1,0 +1,32 @@
+---
+title: "Terror groups: a first look"
+subtitle: "Data: Tschantret (2019)"
+format: html
+execute:
+  echo: false
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+groups <- read_csv("groups.csv")
+```
+
+The data cover `r nrow(groups)` groups.
+@fig-formed shows when they formed,
+@tbl-ideology their ideologies.
+
+```{r}
+#| label: fig-formed
+#| fig-cap: "Groups formed per year"
+ggplot(groups, aes(start)) +
+  geom_bar()
+```
+
+```{r}
+#| label: tbl-ideology
+#| tbl-cap: "Groups by ideology"
+groups |>
+  count(ideology) |>
+  knitr::kable()
+```

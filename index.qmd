@@ -727,7 +727,7 @@ document.addEventListener('DOMContentLoaded', function() {
 ## [<i class="bi bi-life-preserver"></i>]{.h-icon} Resources {#resources}
 
 Replication code, data and more are on [GitHub](https://github.com/valentinklotzbuecher).
-And here is a [short tour of reproducible research with R, Quarto and coding agents](teaching/reproducible-research/index.qmd).
+And here is a [tour of reproducible research with R, Quarto and coding agents](teaching/reproducible-research/index.qmd).
 
 ## [<i class="bi bi-balloon-fill"></i>]{.h-icon} Get in touch {#contact}
 

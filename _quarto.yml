@@ -19,6 +19,12 @@ project:
     - "teaching/reproducible-research/handouts/**"
     - "teaching/reproducible-research/source/**"
     - "teaching/reproducible-research/template/**"
+    # The tour's own paper, as rendered (web page, PDF, Word) with its source
+    # and data, and the script and data of the tour's figure. The tour's
+    # pictures are copied by Quarto, because the page shows them
+    - "teaching/reproducible-research/example/**"
+    - "teaching/reproducible-research/tour/tour.js"
+    - "teaching/reproducible-research/tour/old-terror.json"
 
 jupyter:
   widgets: true
