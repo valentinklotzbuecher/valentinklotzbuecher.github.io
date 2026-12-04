@@ -259,7 +259,7 @@ script.
 ::: {.hl-note-text}
 Data: the papers' published source data. For *Nature* these are the files
 Source Data Fig. 1, 2 and 4 and Extended Data Fig. 6 on the
-[article's page](https://doi.org/10.1038/s41586-021-04099-6#Sec24), for
+[article's page](https://www.nature.com/articles/s41586-021-04099-6#Sec19), for
 *Scientific Reports* the file
 [SI_Data.xlsx](https://doi.org/10.5281/zenodo.7090520). A script reads them
 and computes every number in the steps above. It stops if one no longer
