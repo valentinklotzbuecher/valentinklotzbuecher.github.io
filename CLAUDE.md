@@ -34,7 +34,7 @@ quarto publish gh-pages
 - The site is marked as under construction while it is being built here: `website.announcement` in `_quarto.yml` puts a strip under the navbar on every page, styled as `#quarto-announcement` in both theme files. The Quarto Pub site is still the one linked elsewhere. Remove the block, and the line in `README.md`, when this site takes over.
 - Theme: Journal base theme with custom `theme-light.scss` and `theme-dark.scss` ("Old Print": ivory paper, spruce ink, mauve `#5A317E`). Keep the two files in step.
 - Fonts: the two typefaces, Zen Kaku Gothic New and IBM Plex Mono, are served with the site from `fonts/` (since 4 December 2026; until then every page fetched them from Google Fonts). `fonts/fonts.scss` declares them. It is the theme layer between `journal` and the theme file, in `_quarto.yml` and in the tour page's front matter. `$web-font-path: false` in both theme files stops Journal from fetching a heading face of its own from Google. Sources, licences and the subset are in `fonts/README.md`. The two slide decks in `teaching/reproducible-research/slides/` are files of their own and still load their fonts from Google.
-- A visit asks no other server for anything: the fonts are local, there is no search, and the figures' script comes from `cdn.plot.ly` only when a figure is opened. Check the browser's network log after a change to the theme or to the figures. The tour page takes Quarto's Observable runtime from the site itself (`site_libs/quarto-ojs/quarto-ojs-runtime.js`, 912 KB, 217 KB compressed), and its script and its figure's data from `tour/`.
+- A visit asks no other server for anything: the fonts are local, there is no search, and the figures' script comes from `cdn.plot.ly` only when a figure is opened. Check the browser's network log after a change to the theme or to the figures. The tour page takes Quarto's Observable runtime from the site itself (`site_libs/quarto-ojs/quarto-ojs-runtime.js`, 912 KB, about 220 KB as GitHub Pages compresses it), and its script and its figure's data from `tour/`.
 - Bibliography: `VKpublications.bib` with Nature citation style (`nature.csl`)
 - Wording: the site's text is in Valentin's voice. Do not join two statements with ", and …"; write two sentences, or leave the second one out. Lists keep their commas.
 
@@ -85,7 +85,6 @@ quarto publish gh-pages
 - closeread reports the step and the way through it in two separate messages, which disagree for a moment where one step ends. What follows the scroll (the figure, the code panels, the tall pictures) therefore reads the reader's place from the steps' positions on the page. closeread's two variables only tell the figure that the reader has scrolled.
 - `.ot` is one of pandoc's classes for highlighted code. The figure's root class is `.ot-fig`; a rule for a bare `.ot` frames a token in every code block.
 - In the reader's copy of the figure the map sits in a box, `.ot-side`. As an item of the grid, sized by `aspect-ratio`, the map was counted as nothing when the rows were laid out, which left a blank band under it.
-- A step of a tour that names a year, a view or lines does so in attributes of its focus span, which closeread copies to the step's box as `data-…`. On a plain div pandoc keeps `src` as it is: write `data-src` there.
 
 ## Extensions
 
