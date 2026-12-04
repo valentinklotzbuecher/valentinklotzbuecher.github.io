@@ -15,8 +15,8 @@ format:
   closeread-html:
     # closeread's own format does not inherit the site's html settings
     theme:
-      light: [journal, ../../theme-light.scss]
-      dark: [journal, ../../theme-dark.scss]
+      light: [journal, ../../fonts/fonts.scss, ../../theme-light.scss]
+      dark: [journal, ../../fonts/fonts.scss, ../../theme-dark.scss]
     page-layout: article
     grid:
       body-width: 1000px

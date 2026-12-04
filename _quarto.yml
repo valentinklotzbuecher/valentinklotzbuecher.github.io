@@ -8,6 +8,9 @@ project:
     # - cv.qmd
     # - teaching.qmd
   resources:
+    # Licences of the two typefaces. The font files themselves are copied by
+    # Quarto, because the theme refers to them (fonts/fonts.scss)
+    - "fonts/OFL-*.txt"
     # No CV: this site does not publish one (the PDF was listed here until
     # 4 December 2026)
     # Course examples: finished slides, handouts and zip bundles, copied to
@@ -28,9 +31,8 @@ website:
   title: "Valentin Klotzb&uuml;cher"
   site-url: https://valentinklotzbuecher.github.io
   favicon: logo.jpg
-  search: 
-    location: navbar
-    type: overlay
+  # No search: the site has two pages
+  search: false
   open-graph: true
   sidebar: false
   # A strip under the navbar on every page while the site is being built here
@@ -94,8 +96,8 @@ format:
     grid:
       body-width: 1000px
     theme:
-      light: [journal, theme-light.scss]
-      dark: [journal, theme-dark.scss]
+      light: [journal, fonts/fonts.scss, theme-light.scss]
+      dark: [journal, fonts/fonts.scss, theme-dark.scss]
     highlight-style: atom-one
     toc: false
     citations-hover: true

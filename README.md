@@ -9,6 +9,7 @@ Source of my website, <https://valentinklotzbuecher.github.io>, built with
   *Reproducible Research Pipelines with R and Quarto*. The home page links
   to it under Resources
 - `theme-light.scss`, `theme-dark.scss`: the design
+- `fonts/`: the two typefaces, served with the site
 
 `quarto render` builds the site into `_site/`; `quarto publish gh-pages`
 publishes it. The home page needs Python with pandas and plotly.

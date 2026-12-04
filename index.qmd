@@ -20,9 +20,14 @@ format: html
 #| echo: false
 #| output: false
 
+import base64
+import hashlib
 import re
 import pandas as pd
 import plotly.graph_objects as go
+import plotly.io as pio
+from plotly.io.json import to_json_plotly
+from plotly.offline import get_plotlyjs, get_plotlyjs_version
 
 # Color palette matching site theme
 COLORS = {
@@ -30,6 +35,43 @@ COLORS = {
     'muted': '#CFC9BA',
     'text': '#2C3A2F',
 }
+
+# --- Figures that load when they are opened -------------------------------
+# All figures sit in closed callouts. fig.show() would draw each of them on
+# every visit, and it would put Plotly, MathJax, require.js and jQuery on the
+# page to do so. lazy_plot() prints an empty holder and the figure's
+# specification instead. The script at the end of the page fetches Plotly
+# when a figure is first opened and draws it then.
+#
+# Plotly's own display is therefore switched to its JSON renderer, which
+# writes no HTML. Quarto sets a renderer that does. With it, one displayed
+# figure is enough to bring those scripts back, and a hidden chunk that ends
+# with a figure displays it.
+pio.renderers.default = "json"
+
+PLOTLY_SRC = f"https://cdn.plot.ly/plotly-{get_plotlyjs_version()}.min.js"
+# Subresource integrity: the browser runs that file only if it is the one
+# that ships with the installed plotly package.
+PLOTLY_SRI = "sha256-" + base64.b64encode(
+    hashlib.sha256(get_plotlyjs().encode("utf-8")).digest()).decode()
+FENCE = "`" * 3   # three backticks written out would end this chunk
+
+
+def lazy_plot(fig, name, config=None):
+    """Print a holder and the figure's specification (needs output: asis)."""
+    spec = fig.to_plotly_json()
+    spec["config"] = {"responsive": True, **(config or {})}
+    # With no "<" left, nothing in the data can end the script element
+    payload = to_json_plotly(spec).replace("<", "\\u003c")
+    print(f"""
+{FENCE}{{=html}}
+<div class="plot-holder">
+<div class="lazy-plot" id="plot-{name}" style="height:{fig.layout.height}px" data-plotly="{PLOTLY_SRC}" data-integrity="{PLOTLY_SRI}"></div>
+<script type="application/json" id="plot-{name}-spec">{payload}</script>
+</div>
+{FENCE}
+""")
+
 
 # --- Conversation topics in German helpline calls -------------------------
 # Fig. 2 of the Scientific Reports paper, read from its published source data
@@ -321,26 +363,26 @@ Always open to new connections – [feel free to reach out!](#contact)
 ## [<i class="bi bi-rocket-takeoff"></i>]{.h-icon} News {#news}
 
 ::: {.news}
+* [4 Dec 2026]{.news-date} ["The Sources of Researcher Variation in Economics"](https://www.aeaweb.org/articles?id=10.1257/jel.20261837), the paper of the Many-Economists project, is forthcoming in the *Journal of Economic Literature*. I took part as one of the many economists.
 * [24 Nov 2026]{.news-date} [Resources](#resources) now available: slides, handouts and source files from my seminar on reproducible research pipelines with R and Quarto, and a [Quarto thesis template](https://github.com/valentinklotzbuecher/ufr_thesis).
 * [19 Sep 2026]{.news-date} [Freiburg Replication Games](https://www.i4replication.org/games) at the University of Freiburg, organised with Tim Krieger and the Institute for Replication.
 :::
 
 ## [<i class="bi bi-hypnotize"></i>]{.h-icon} Research {#research}
 
-Below is a selection of my meta-science contributions and doctoral research,
-with my clinical work in Basel and a full, current list of publications on
+A selection. My clinical work in Basel and the full list are on
 [Google Scholar](https://scholar.google.de/citations?user=QBEPqH8AAAAJ&hl=en).
 
 ### Meta-science contributions
 
-* Evaluations commissioned for [The Unjournal](https://www.unjournal.org/), on [scale-use heterogeneity in well-being reports](https://doi.org/10.21428/d28e8e57.680752e4) (2025), [StrongMinds and Friendship Bench](https://unjournal.pubpub.org/pub/evalsumstrongminds) (2025) and [choosing an effective nudge](https://unjournal.pubpub.org/pub/evalsumeffectivenudge) (2024)
+* "The Sources of Researcher Variation in Economics", by N. Huntington-Klein, C. P&ouml;rtner & The Many-Economists Collaborative on Researcher Variation, of which I am a member. [*Journal of Economic Literature*](https://www.aeaweb.org/articles?id=10.1257/jel.20261837) (forthcoming).
+  [NBER Working Paper 33729](https://www.nber.org/papers/w33729)
 
 * "AI-assisted teams outperform AI-led teams but not human-only teams in assessing research reproducibility in quantitative social science", with A. Brodeur, D. Valenta, A. Marcoci, et al. [*PNAS*](https://doi.org/10.1073/pnas.2524747123) 123(22) (2026)
 
-* "The Sources of Researcher Variation in Economics", with N. Huntington-Klein, C. P&ouml;rtner, I. McCarthy & The Many Economists Collaborative. [*Journal of Economic Literature*](https://www.aeaweb.org/articles?id=10.1257/jel.20261837) (forthcoming).
-  [NBER Working Paper 33729](https://www.nber.org/papers/w33729)
-
 * "A comment on 'They Never had a Chance: Unequal Opportunities and Fair Redistributions'", with T. Krieger and M. Wallner. [I4R Discussion Paper](https://doi.org/10.5281/zenodo.17727800) (2025)
+
+* Evaluations commissioned for [The Unjournal](https://www.unjournal.org/), on [scale-use heterogeneity in well-being reports](https://doi.org/10.21428/d28e8e57.680752e4) (2025), [StrongMinds and Friendship Bench](https://unjournal.pubpub.org/pub/evalsumstrongminds) (2025) and [choosing an effective nudge](https://unjournal.pubpub.org/pub/evalsumeffectivenudge) (2024)
 
 ### Helpline research
 
@@ -355,21 +397,24 @@ with my clinical work in Basel and a full, current list of publications on
 
 ```{python}
 #| echo: false
-spaghetti_adults.show()
+#| output: asis
+lazy_plot(spaghetti_adults, "helpline-adults")
 ```
 
 ### Teenagers (15-19)
 
 ```{python}
 #| echo: false
-spaghetti_teens.show()
+#| output: asis
+lazy_plot(spaghetti_teens, "helpline-teens")
 ```
 
 ### Children (< 15)
 
 ```{python}
 #| echo: false
-spaghetti_children.show()
+#| output: asis
+lazy_plot(spaghetti_children, "helpline-children")
 ```
 
 :::
@@ -394,7 +439,8 @@ data for Fig. 2 of the paper.
 
 ```{python}
 #| echo: false
-us_states_fig.show(config={"displayModeBar": False, "responsive": True})
+#| output: asis
+lazy_plot(us_states_fig, "us-states", config={"displayModeBar": False})
 ```
 
 Each grey line is one US state; the mauve line is the nationwide weekly average.
@@ -421,8 +467,8 @@ paper, covering January 2020 to March 2021.
 
 ```{python}
 #| echo: false
-terror_map.show(config={
-    "responsive": True,
+#| output: asis
+lazy_plot(terror_map, "terror-map", config={
     "displayModeBar": True, "displaylogo": False,
     # Drag pans, the buttons zoom. Scroll zoom stays off so that scrolling
     # past the map does not hijack the page.
@@ -452,46 +498,187 @@ document.addEventListener('DOMContentLoaded', function() {
   const PRIMARY = '#5A317E';
   const MUTED = '#CFC9BA';
 
-  // There is no legend on these plots (~20 topics would make an unusable
-  // one); clicking a line highlights it and names it in the corner label.
-  function setupPlotClickHandlers(plotDiv) {
-    if (!plotDiv || !plotDiv.data || typeof plotDiv.on !== 'function') return;
+  // --- Figures are drawn when they are opened -----------------------------
+  // Each figure is on the page as an empty holder (.lazy-plot) with its
+  // specification as JSON beside it; lazy_plot() in the first chunk prints
+  // both. Plotly itself is fetched when a figure is first opened, so a visit
+  // that opens none loads no script for them.
+  let plotly = null;   // promise of the library, once it has been asked for
 
-    // initPlots runs several times, and Plotly drops its listeners whenever it
-    // redraws a plot, so rebind every pass and clear first to avoid stacking
-    // duplicate handlers. A "already bound" flag cannot be trusted: it would
-    // survive a redraw that silently removed the handler.
-    if (typeof plotDiv.removeAllListeners === 'function') {
-      plotDiv.removeAllListeners('plotly_click');
+  function loadPlotly(el) {
+    if (window.Plotly) return Promise.resolve();
+    if (!plotly) {
+      plotly = new Promise(function(resolve, reject) {
+        const s = document.createElement('script');
+        s.src = el.dataset.plotly;
+        s.integrity = el.dataset.integrity;
+        s.crossOrigin = 'anonymous';
+        s.onload = function() {
+          if (window.Plotly) resolve();
+          else reject(new Error('Plotly did not start'));
+        };
+        s.onerror = function() {
+          s.remove();
+          reject(new Error('Plotly could not be fetched'));
+        };
+        document.head.appendChild(s);
+      });
+      // A failed attempt is forgotten, so that the next opening tries again
+      plotly.catch(function() { plotly = null; });
     }
+    return plotly;
+  }
 
-    const numTraces = plotDiv.data.length;
+  function say(el, text) {
+    el.textContent = '';
+    const note = document.createElement('p');
+    note.className = 'plot-note';
+    note.setAttribute('role', 'status');
+    note.textContent = text;
+    el.appendChild(note);
+  }
 
-    function highlight(clickedIndex) {
+  function isShown(el) {
+    return el.getClientRects().length > 0 && el.clientWidth > 0;
+  }
+
+  // The width a figure may take: the inside of its holder
+  function room(el) {
+    const holder = el.parentElement;
+    const cs = getComputedStyle(holder);
+    return Math.floor(holder.clientWidth - parseFloat(cs.paddingLeft)
+                      - parseFloat(cs.paddingRight));
+  }
+
+  // Two figures are laid out for the width they get. Each entry returns the
+  // layout settings for a width, in the form Plotly.relayout takes.
+  const SIZE = {
+    // The map keeps a fixed aspect ratio, so a fixed pixel height leaves dead
+    // space on narrow screens; its height follows its width instead.
+    'plot-terror-map': function(w) {
+      return {width: w, height: Math.max(300, Math.min(560, Math.round(w / 1.75)))};
+    },
+    // The two-panel state figure is legible at desktop width but cramped on a
+    // phone; pull in the margins and type rather than letting labels clip.
+    'plot-us-states': function(w) {
+      const narrow = w < 520;
+      const yTitle = narrow ? 'Log points' : 'Deviation (log points)';
+      return {
+        width: w,
+        height: narrow ? 460 : 560,
+        'margin.l': narrow ? 48 : 66,
+        'margin.r': narrow ? 10 : 24,
+        'font.size': narrow ? 9 : 11,
+        'yaxis.title.text': yTitle,
+        'yaxis2.title.text': yTitle,
+        'xaxis2.nticks': narrow ? 4 : 9,
+        // 0 and 1 are the panel titles, 2 is the highlight label
+        'annotations[0].font.size': narrow ? 10 : 12,
+        'annotations[1].font.size': narrow ? 10 : 12,
+        'annotations[2].font.size': narrow ? 10 : 12
+      };
+    }
+  };
+
+  // Write one such setting, e.g. 'annotations[2].font.size', into a layout
+  function setPath(obj, path, value) {
+    const keys = path.replace(/\[(\d+)\]/g, '.$1').split('.');
+    const last = keys.pop();
+    keys.forEach(function(k) {
+      if (obj[k] == null) obj[k] = {};
+      obj = obj[k];
+    });
+    obj[last] = value;
+  }
+
+  function draw(el) {
+    const spec = JSON.parse(document.getElementById(el.id + '-spec').textContent);
+    const size = SIZE[el.id];
+    if (size) {
+      const patch = size(room(el));
+      Object.keys(patch).forEach(function(k) { setPath(spec.layout, k, patch[k]); });
+      el.style.height = patch.height + 'px';
+    }
+    el.textContent = '';
+    return Plotly.newPlot(el, spec.data, spec.layout, spec.config).then(function() {
+      el.dataset.state = 'drawn';
+      if (el.closest(HIGHLIGHT)) bindHighlight(el);
+    });
+  }
+
+  // Draw every figure that can be seen and is not drawn yet. A figure in a
+  // hidden tab waits until its tab is shown.
+  function drawShown() {
+    document.querySelectorAll('.lazy-plot').forEach(function(el) {
+      const state = el.dataset.state;
+      if (state === 'loading' || state === 'drawn' || !isShown(el)) return;
+      el.dataset.state = 'loading';
+      if (!window.Plotly) say(el, 'Loading the figure…');
+      loadPlotly(el).then(function() {
+        // Closed again while the script was on its way: wait for the next opening
+        if (!isShown(el)) {
+          el.dataset.state = '';
+          el.textContent = '';
+          return;
+        }
+        return draw(el);
+      }).catch(function(err) {
+        el.dataset.state = 'failed';
+        say(el, 'The figure could not be loaded.');
+        console.error(err);
+      });
+    });
+  }
+
+  // Bring the drawn figures to the width they have now. Plotly follows the
+  // window by itself (config.responsive), except for a figure with a fixed
+  // width (SIZE) and for one that was hidden while the window changed.
+  function refit(all) {
+    document.querySelectorAll('.lazy-plot[data-state="drawn"]').forEach(function(el) {
+      if (!isShown(el)) return;
+      const size = SIZE[el.id];
+      if (!size) {
+        if (all) Plotly.Plots.resize(el);
+        return;
+      }
+      const patch = size(room(el));
+      const now = el._fullLayout || {};
+      if (Math.abs((now.width || 0) - patch.width) > 4 ||
+          Math.abs((now.height || 0) - patch.height) > 4) {
+        Plotly.relayout(el, patch);
+      }
+      el.style.height = patch.height + 'px';
+    });
+  }
+
+  function update() {
+    drawShown();
+    refit(true);
+  }
+
+  // --- Highlighting a line --------------------------------------------------
+  // There is no legend on these plots: twenty topics or fifty states would
+  // make an unusable one. Clicking a line highlights it and names it in the
+  // corner label. Only the two line figures do this; the map keeps Plotly's
+  // own behaviour.
+  const HIGHLIGHT = '#helpline-figure, #us-states-figure';
+
+  function bindHighlight(plotDiv) {
+    plotDiv.on('plotly_click', function(data) {
+      if (!data.points || data.points.length === 0) return;
       // Match on the series name, not the index: the state figure repeats the
       // same state in both panels, and clicking one should light up both.
-      const picked = plotDiv.data[clickedIndex];
+      const picked = plotDiv.data[data.points[0].curveNumber];
       if (!picked) return;
       const target = picked.name;
 
-      const updates = {
-        'line.color': [],
-        'line.width': [],
-        'opacity': []
-      };
-
-      for (let i = 0; i < numTraces; i++) {
-        if (plotDiv.data[i].name === target) {
-          updates['line.color'].push(PRIMARY);
-          updates['line.width'].push(2.5);
-          updates['opacity'].push(1.0);
-        } else {
-          updates['line.color'].push(MUTED);
-          updates['line.width'].push(1.2);
-          updates['opacity'].push(0.4);
-        }
-      }
-
+      const updates = {'line.color': [], 'line.width': [], 'opacity': []};
+      plotDiv.data.forEach(function(trace) {
+        const on = trace.name === target;
+        updates['line.color'].push(on ? PRIMARY : MUTED);
+        updates['line.width'].push(on ? 2.5 : 1.2);
+        updates['opacity'].push(on ? 1.0 : 0.4);
+      });
       Plotly.restyle(plotDiv, updates);
 
       const anns = (plotDiv.layout && plotDiv.layout.annotations) || [];
@@ -501,112 +688,39 @@ document.addEventListener('DOMContentLoaded', function() {
         patch['annotations[' + slot + '].text'] = target;
         Plotly.relayout(plotDiv, patch);
       }
-    }
-
-    plotDiv.on('plotly_click', function(data) {
-      if (!data.points || data.points.length === 0) return;
-      highlight(data.points[0].curveNumber);
     });
   }
 
-  // Attach handlers only to the two spaghetti figures, so the map and the
-  // call-volume chart keep their own behaviour.
-  const SPAGHETTI = ['#helpline-figure', '#us-states-figure'];
-
-  function initPlots() {
-    SPAGHETTI.forEach(function(sel) {
-      document.querySelectorAll(sel + ' .js-plotly-plot').forEach(function(plot) {
-        if (plot.data) {
-          setupPlotClickHandlers(plot);
-        }
-      });
+  // --- When to draw ---------------------------------------------------------
+  // Opening a callout. Bootstrap takes the height to unfold to right after
+  // this event, while the content is still hidden. The content is laid out
+  // for an instant here (nothing is painted in between), so that a figure
+  // whose height follows its width has that height before the callout opens.
+  document.addEventListener('show.bs.collapse', function(ev) {
+    const box = ev.target;
+    const plots = box.querySelectorAll('.lazy-plot');
+    if (!plots.length) return;
+    box.classList.remove('collapse');
+    plots.forEach(function(el) {
+      const size = SIZE[el.id];
+      if (size && isShown(el)) el.style.height = size(room(el)).height + 'px';
     });
-  }
-
-  // Try immediately and also after a delay (for tab switching)
-  setTimeout(initPlots, 500);
-  setTimeout(initPlots, 1500);
-
-  // Re-init when tabs are clicked
-  document.querySelectorAll('.nav-link').forEach(function(tab) {
-    tab.addEventListener('click', function() {
-      setTimeout(initPlots, 300);
-    });
+    box.classList.add('collapse');
+    // One frame on, the callout is unfolding and its figures have a width
+    requestAnimationFrame(update);
   });
+  document.addEventListener('shown.bs.collapse', update);
+  document.addEventListener('shown.bs.tab', update);
 
-  // Plots rendered inside the collapsed callout (or hidden tabs) have zero
-  // width; resize them whenever a collapse or tab is shown
-  function resizePlots() {
-    if (!window.Plotly) return;
-    document.querySelectorAll('.js-plotly-plot').forEach(function(p) {
-      Plotly.Plots.resize(p);
-    });
-  }
-  // The map keeps a fixed aspect ratio, so a fixed pixel height leaves dead
-  // space on narrow screens; size it from its own width instead.
-  function sizeMap() {
-    const map = document.querySelector('#terror-map-figure .js-plotly-plot');
-    if (!map || !window.Plotly) return;
-    // Measure the holder, not the plot: the plot's own width may be stale.
-    const holder = map.parentElement;
-    const w = Math.floor((holder ? holder.clientWidth : map.clientWidth) || 0);
-    if (!w) return;
-    const h = Math.max(300, Math.min(560, Math.round(w / 1.75)));
-    const fl = map._fullLayout || {};
-    if (Math.abs((fl.width || 0) - w) > 4 || Math.abs((fl.height || 0) - h) > 4) {
-      Plotly.relayout(map, {width: w, height: h});
-    }
-    // Quarto stamps the figure height inline on the div; clear it too or the
-    // container keeps reserving the original height.
-    map.style.height = h + 'px';
-  }
-
-  // The two-panel state figure is legible at desktop width but cramped on a
-  // phone; pull in the margins and type rather than letting labels clip.
-  function sizeUsFig() {
-    const g = document.querySelector('#us-states-figure .js-plotly-plot');
-    if (!g || !window.Plotly) return;
-    const w = Math.floor((g.parentElement ? g.parentElement.clientWidth
-                                          : g.clientWidth) || 0);
-    if (!w) return;
-    const narrow = w < 520;
-    const yTitle = narrow ? 'Log points' : 'Deviation (log points)';
-    Plotly.relayout(g, {
-      width: w,
-      height: narrow ? 460 : 560,
-      'margin.l': narrow ? 48 : 66,
-      'margin.r': narrow ? 10 : 24,
-      'font.size': narrow ? 9 : 11,
-      'yaxis.title.text': yTitle,
-      'yaxis2.title.text': yTitle,
-      'xaxis2.nticks': narrow ? 4 : 9,
-      // 0 and 1 are the panel titles, 2 is the highlight label
-      'annotations[0].font.size': narrow ? 10 : 12,
-      'annotations[1].font.size': narrow ? 10 : 12,
-      'annotations[2].font.size': narrow ? 10 : 12
-    });
-    g.style.height = (narrow ? 460 : 560) + 'px';
-  }
-
-  document.addEventListener('shown.bs.collapse', function() {
-    setTimeout(resizePlots, 50);
-    setTimeout(sizeMap, 60);
-    setTimeout(sizeUsFig, 60);
-    // Plotly may still be initialising the plot that just became visible
-    [300, 900, 1800].forEach(function(t) { setTimeout(initPlots, t); });
-  });
-  document.addEventListener('shown.bs.tab', function() {
-    setTimeout(resizePlots, 50);
-  });
-
-  let figResizeTimer;
+  let resizeTimer;
   window.addEventListener('resize', function() {
-    clearTimeout(figResizeTimer);
-    figResizeTimer = setTimeout(function() { sizeMap(); sizeUsFig(); }, 150);
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() { refit(false); }, 150);
   });
-  [600, 1600].forEach(function(t) {
-    setTimeout(function() { sizeMap(); sizeUsFig(); }, t);
-  });
+
+  // No callout is open when the page loads. Should one ever be, its figure
+  // is drawn here.
+  update();
 });
 </script>
 ```

@@ -12,6 +12,10 @@ $headings-font-weight: 700;
 $font-size-base: 1.02rem;
 $line-height-base: 1.75;
 
+/* Both typefaces are served with the site (fonts/fonts.scss). Journal would
+   otherwise fetch its own heading face from Google Fonts. */
+$web-font-path: false;
+
 /* Palette */
 $paper: #161C17;                // spruce-black
 $paper-raised: #1E2620;         // lifted surface
@@ -30,8 +34,6 @@ $footer-bg: $paper;
 $footer-fg: $ink-soft;
 
 /*-- scss:rules --*/
-
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
 
 :root {
   --bs-body-bg: #{$paper};
@@ -813,15 +815,26 @@ pre:not(.sourceCode) {
   margin-right: auto;
 }
 
-/* Figures - printed plates: charts keep a light parchment ground so
-   their dark ink labels stay readable on the dark page. The plate is on the
-   holder, not on the plot itself; see the note in theme-light.scss. */
-.cell-output-display:has(.js-plotly-plot) {
+/* Interactive figures - printed plates: charts keep a light parchment ground
+   so their dark ink labels stay readable on the dark page. The plate is on
+   the holder, not on the plot itself; see the note in theme-light.scss. */
+.plot-holder {
   border: 1px solid rgba(231, 227, 210, 0.25);
   border-radius: 0;
   background: #E7E3D2;
   padding: 0.5rem;
   margin: 1rem 0;
+}
+
+/* The line shown while a figure's script is on its way, or if it fails. It
+   stands on the light plate, so it takes the plate's dark ink. */
+.plot-note {
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  font-family: $font-family-monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: rgba(44, 58, 47, 0.74);
 }
 
 /* Figures drawn by R chunks (the guides): ggplot2 draws them on white paper,
@@ -890,17 +903,21 @@ html {
   }
 }
 
-/* Small screens: compact masthead; the home page's title is centred there,
-   so its rule is too. Other pages keep title and rule ranged left. */
+/* Small screens: compact masthead */
 @media (max-width: 767.98px) {
   .navbar-brand, .navbar-title {
     font-size: 0.95rem;
     text-transform: none;
     letter-spacing: 0.01em;
   }
+}
 
-  .quarto-about-solana h1.title::after {
-    margin-left: auto;
-    margin-right: auto;
+/* Below the lg width the home page stacks the portrait above the name. The
+   template centres the name there and leaves the portrait at the left. The
+   name is ranged left instead, so that portrait, name, rule and text keep the
+   left edge of the rest of the page. */
+@media (max-width: 991.98px) {
+  div.quarto-about-solana .about-entity {
+    text-align: left;
   }
 }
