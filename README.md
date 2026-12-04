@@ -8,6 +8,9 @@ Source of my website, <https://valentinklotzbuecher.github.io>, built with
   Quarto and coding agents*, with its example paper (`example/`), its figure
   (`tour/`) and the examples from the seminar *Reproducible Research
   Pipelines with R and Quarto*. The home page links to it under Resources
+- `research/helplines/`: a draft that the site does not publish, the tour
+  *Measuring distress with helplines*. `quarto render --profile draft` renders
+  the site with it
 - `theme-light.scss`, `theme-dark.scss`: the design
 - `fonts/`: the two typefaces, served with the site
 

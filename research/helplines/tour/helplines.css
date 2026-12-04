@@ -1,0 +1,447 @@
+/* The figures of the helpline tour, drawn by helplines.js, which measures the
+   boxes set here. Each figure stands on a plate, like the pictures of the
+   site. Text is in the page's inks; only the marks wear a colour.
+
+   The three colours of the marks and the grey of the lines behind them were
+   tested together on the plate, for readers with and without colour vision
+   deficiency (all pairs), in the light and in the dark theme. Test again
+   when one changes. Quarto marks the theme on the body. */
+.hl-fig {
+  --hl-plate: #FFFFFC;
+  --hl-ink: #2C3A2F;
+  --hl-soft: rgba(44, 58, 47, 0.74);
+  --hl-hair: rgba(44, 58, 47, 0.6);
+  --hl-grid: rgba(44, 58, 47, 0.1);
+  --hl-focus: #5A317E;
+  --hl-1: #7040A0;
+  --hl-2: #B3324A;
+  --hl-3: #008C9E;
+  --hl-x: #948E7C;
+  border: 1px solid var(--hl-hair);
+  background: var(--hl-plate);
+  padding: 0.6rem 0.75rem 0.55rem;
+  text-align: left;
+  color: var(--hl-ink);
+}
+
+body.quarto-dark .hl-fig {
+  --hl-plate: #1E2620;
+  --hl-ink: #E7E3D2;
+  --hl-soft: rgba(231, 227, 210, 0.68);
+  --hl-hair: rgba(231, 227, 210, 0.5);
+  --hl-grid: rgba(231, 227, 210, 0.12);
+  --hl-focus: #C9A6E8;
+  --hl-1: #AF73EC;
+  --hl-2: #E37491;
+  --hl-3: #27A9B8;
+  --hl-x: #747264;
+}
+
+/* In a tour the panel is as wide as its column: the figure has no width of
+   its own to give it */
+.cr-section .sticky-col .sticky:has(.hl-fig) {
+  width: 100%;
+}
+
+/* What the figure shows, and on the right the date the story has reached */
+.hl-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.hl-title {
+  font-family: "Zen Kaku Gothic New", -apple-system, "Hiragino Sans", "Helvetica Neue", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.02rem, 2.1vw, 1.35rem);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+}
+
+.hl-when {
+  flex: none;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  text-align: right;
+  color: var(--hl-soft);
+  white-space: nowrap;
+}
+
+.hl-sub {
+  margin-top: 0.1rem;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  color: var(--hl-soft);
+}
+
+/* The key: a short stroke of each colour, the name in the page's ink. It
+   keeps its line when it is empty, so the plot does not jump. */
+.hl-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1rem;
+  min-height: 1.35rem;
+  margin: 0.3rem 0 0.25rem;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hl-soft);
+}
+
+.hl-key span {
+  white-space: nowrap;
+}
+
+.hl-key i {
+  display: inline-block;
+  width: 1.3em;
+  margin-right: 0.45em;
+  border-top: 3px solid var(--hl-x);
+  vertical-align: 0.28em;
+}
+
+.hl-key .hl-k1 i { border-top-color: var(--hl-1); }
+.hl-key .hl-k2 i { border-top-color: var(--hl-2); }
+.hl-key .hl-k3 i { border-top-color: var(--hl-3); }
+
+/* A dot in place of a stroke, for the figure of the two crises */
+.hl-key .hl-dot i {
+  width: 0.62em;
+  height: 0.62em;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hl-x);
+  vertical-align: 0.02em;
+}
+
+.hl-key .hl-dot.hl-k1 i { background: var(--hl-1); }
+.hl-key .hl-dot.hl-k3 i { background: var(--hl-3); }
+
+.hl-plot {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.hl-plot:focus {
+  outline: none;
+}
+
+.hl-plot:focus-visible {
+  outline: 2px solid var(--hl-focus);
+  outline-offset: 2px;
+}
+
+.hl-grid line {
+  stroke: var(--hl-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.hl-grid .hl-zero {
+  stroke: var(--hl-hair);
+}
+
+.hl-axis text,
+.hl-rules text,
+.hl-refs text {
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10px;
+  fill: var(--hl-soft);
+}
+
+/* A date that matters, and a level to compare with */
+.hl-rules line,
+.hl-refs line {
+  stroke: var(--hl-ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  opacity: 0.55;
+  shape-rendering: crispEdges;
+}
+
+/* How far the story has come */
+.hl-now {
+  stroke: var(--hl-ink);
+  stroke-width: 1;
+  opacity: 0.5;
+  shape-rendering: crispEdges;
+}
+
+/* The lines behind: thin and grey. A marked line is drawn over them in one
+   of the three colours. */
+.hl-line {
+  fill: none;
+  stroke: var(--hl-x);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.55;
+  transition: opacity 0.25s linear;
+}
+
+.hl-fig.has-marks .hl-line {
+  opacity: 0.3;
+}
+
+.hl-mark {
+  fill: none;
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.hl-t1 { stroke: var(--hl-1); }
+.hl-t2 { stroke: var(--hl-2); }
+.hl-t3 { stroke: var(--hl-3); }
+
+.hl-band {
+  stroke: none;
+  opacity: 0.16;
+}
+
+.hl-band.hl-t1 { fill: var(--hl-1); }
+.hl-band.hl-t2 { fill: var(--hl-2); }
+.hl-band.hl-t3 { fill: var(--hl-3); }
+
+/* A line with a colour of its own (the three age groups) recedes when the
+   step is about the others */
+.hl-mark.is-off,
+.hl-band.is-off {
+  opacity: 0.22;
+}
+
+.hl-band.is-off {
+  opacity: 0;
+}
+
+/* A value the text names: a dot on the line, ringed in the plate's colour,
+   and the number beside it in the page's ink */
+.hl-note circle {
+  stroke: var(--hl-plate);
+  stroke-width: 1.6px;
+}
+
+.hl-note .hl-t1 { fill: var(--hl-1); }
+.hl-note .hl-t2 { fill: var(--hl-2); }
+.hl-note .hl-t3 { fill: var(--hl-3); }
+
+.hl-note text {
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--hl-ink);
+  paint-order: stroke;
+  stroke: var(--hl-plate);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* Bars and rows (the topics of the first wave, the two crises) */
+.hl-rowlabel {
+  font-family: "Zen Kaku Gothic New", -apple-system, "Hiragino Sans", "Helvetica Neue", sans-serif;
+  font-size: 13px;
+  fill: var(--hl-ink);
+  transition: opacity 0.25s linear;
+}
+
+.hl-rowsub {
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10px;
+  fill: var(--hl-soft);
+  transition: opacity 0.25s linear;
+}
+
+.hl-value {
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  fill: var(--hl-ink);
+  transition: opacity 0.25s linear;
+}
+
+.hl-bar {
+  fill: var(--hl-x);
+  transition: fill 0.25s linear, opacity 0.25s linear;
+}
+
+.hl-bar.is-marked {
+  fill: var(--hl-1);
+}
+
+.hl-whisker {
+  stroke: var(--hl-ink);
+  stroke-width: 1.2px;
+  transition: opacity 0.25s linear;
+}
+
+.hl-point {
+  stroke: var(--hl-plate);
+  stroke-width: 1.6px;
+  transition: opacity 0.25s linear;
+}
+
+.hl-point.hl-t1 { fill: var(--hl-1); }
+.hl-point.hl-t3 { fill: var(--hl-3); }
+
+.hl-span {
+  stroke-width: 1.4px;
+  transition: opacity 0.25s linear;
+}
+
+.hl-span.hl-t1 { stroke: var(--hl-1); }
+.hl-span.hl-t3 { stroke: var(--hl-3); }
+
+/* A row the step is not about recedes */
+.hl-row.is-off .hl-rowlabel,
+.hl-row.is-off .hl-rowsub,
+.hl-row.is-off .hl-value,
+.hl-row.is-off .hl-bar,
+.hl-row.is-off .hl-whisker,
+.hl-row.is-off .hl-point,
+.hl-row.is-off .hl-span {
+  opacity: 0.38;
+}
+
+/* The line under the pointer, in the reader's copies */
+.hl-pick {
+  fill: none;
+  stroke: var(--hl-ink);
+  stroke-width: 2.6px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.hl-pickdot {
+  fill: var(--hl-ink);
+  stroke: var(--hl-plate);
+  stroke-width: 1.6px;
+}
+
+/* The line that names what is under the pointer */
+.hl-read {
+  min-height: 2.9em;
+  margin-top: 0.35rem;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--hl-soft);
+}
+
+.hl-read strong {
+  font-weight: 500;
+  color: var(--hl-ink);
+}
+
+/* The reader's controls, in one row above what they change */
+.hl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin: 0.45rem 0 0.5rem;
+  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+}
+
+.hl-controls button,
+.hl-controls select {
+  min-height: 2.1rem;
+  padding: 0.3rem 0.62rem;
+  border: 1px solid var(--hl-hair);
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--hl-ink);
+  cursor: pointer;
+}
+
+.hl-controls select {
+  max-width: 100%;
+  background: var(--hl-plate);
+}
+
+.hl-controls button:hover,
+.hl-controls select:hover {
+  border-color: var(--hl-ink);
+}
+
+.hl-controls button:focus-visible,
+.hl-controls select:focus-visible {
+  outline: 2px solid var(--hl-focus);
+  outline-offset: 1px;
+}
+
+.hl-controls button[aria-pressed="true"] {
+  border-color: var(--hl-ink);
+  background: var(--hl-ink);
+  color: var(--hl-plate);
+}
+
+.hl-chips {
+  display: inline-flex;
+}
+
+.hl-chips button + button {
+  margin-left: -1px;
+}
+
+/* The figure's boxes. In a tour the plot has to fit the panel: most of the
+   screen beside the text, the stage above it on a phone. */
+.hl-story .hl-plot {
+  height: min(calc(var(--tour-stage, 76svh) - 8.5rem), 30rem);
+}
+
+.hl-story .hl-read {
+  display: none;
+}
+
+/* Below the tours the figures are the reader's */
+.hl-free {
+  margin: 1.1rem 0 0.9rem;
+}
+
+.hl-free .hl-plot {
+  height: clamp(17rem, 52svh, 27rem);
+}
+
+@media (max-width: 575.98px) {
+  .hl-fig {
+    padding: 0.45rem 0.55rem 0.4rem;
+  }
+
+  .hl-key {
+    gap: 0.1rem 0.6rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hl-sub {
+    font-size: 0.66rem;
+  }
+
+  /* In a tour the figure fills the stage: what the head, the key and the
+     plate's edges leave is the plot's */
+  .hl-story .hl-plot {
+    height: calc(var(--tour-stage, 57svh) - 3.4svh - 6.6rem);
+  }
+
+  .hl-rowlabel {
+    font-size: 12px;
+  }
+}
+
+/* The note under the figures: their source, set small (as on the other tour) */
+.hl-note-text {
+  max-width: 38em;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  opacity: 0.8;
+}

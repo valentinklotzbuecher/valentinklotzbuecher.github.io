@@ -1,0 +1,12 @@
+# Drafts: pages that the site does not publish yet.
+#
+#   quarto render --profile draft
+#
+# renders the site with them, to look at locally. Without the profile, and so
+# in `quarto publish gh-pages`, they are left out. Move a page's line to
+# _quarto.yml when it goes live.
+project:
+  render:
+    - index.qmd
+    - teaching/reproducible-research/index.qmd
+    - research/helplines/index.qmd
