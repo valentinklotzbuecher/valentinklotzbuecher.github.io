@@ -4,8 +4,8 @@
 # the gh-pages branch; it is not kept on main.
 /_site/
 
-# CV source and build files stay out of the repository. The PDF, when it is
-# present in this folder, is still published as a site resource.
+# CV source, build files and PDF stay out of the repository. The site does
+# not publish the PDF either.
 /VK_CV_onlinelong.*
 /altacv.cls
 /pdfa.xmpi

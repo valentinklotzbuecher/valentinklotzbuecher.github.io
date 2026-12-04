@@ -29,7 +29,7 @@ quarto publish gh-pages
 - Renders `index.qmd` and the tour page `teaching/reproducible-research/index.qmd` (cv.qmd and teaching.qmd are kept but commented out)
 - Code execution: only `index.qmd` runs code, Python in the Jupyter kernel `homepage`. No page runs R, and freeze and cache are off.
 - `_site/` is the build output and is not tracked. `quarto publish gh-pages` renders it on this machine and pushes it to the `gh-pages` branch, which GitHub Pages serves; `main` holds only the sources.
-- The CV is not in the repository: `VK_CV_onlinelong.tex` and its class files stay in the local folder and are ignored. If `VK_CV_onlinelong.pdf` is present when the site is rendered, it is published as a resource.
+- The site has no CV: no old CV is to go up on the GitHub site (decided on 4 December 2026). `VK_CV_onlinelong.tex`, its class files and the PDF stay in the local folder and are ignored. Until that day the PDF was listed under `resources` in `_quarto.yml` and published when present, though no page linked to it. Do not add a CV link or list the PDF again without being asked. The unused `cv.qmd` still has a button to the PDF.
 - The site is marked as under construction while it is being built here: `website.announcement` in `_quarto.yml` puts a strip under the navbar on every page, styled as `#quarto-announcement` in both theme files. The Quarto Pub site is still the one linked elsewhere. Remove the block, and the line in `README.md`, when this site takes over.
 - Theme: Journal base theme with custom `theme-light.scss` and `theme-dark.scss` ("Old Print": ivory paper, spruce ink, mauve `#5A317E`). Keep the two files in step.
 - Bibliography: `VKpublications.bib` with Nature citation style (`nature.csl`)

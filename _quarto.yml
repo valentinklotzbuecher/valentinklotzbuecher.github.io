@@ -8,7 +8,8 @@ project:
     # - cv.qmd
     # - teaching.qmd
   resources:
-    - VK_CV_onlinelong.pdf
+    # No CV: this site does not publish one (the PDF was listed here until
+    # 4 December 2026)
     # Course examples: finished slides, handouts and zip bundles, copied to
     # the site as they are (nothing in these folders is rendered)
     - "teaching/reproducible-research/slides/**"
