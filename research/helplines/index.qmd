@@ -7,8 +7,10 @@ open-graph:
   description: "What calls to crisis helplines showed between 2019 and 2022: a tour in steps through two papers, with figures drawn from their public source data."
 # A draft: the site does not render this page (it is not in _quarto.yml).
 # `quarto render --profile draft` does.
-# The three tours are closeread sections: the figure stays put while the text
-# scrolls past. Everything between and below them is an ordinary page.
+# The four tours are closeread sections: the figure stays put while the text
+# scrolls past. Everything between and below them is an ordinary page. The
+# text follows the introduction of the dissertation and keeps to the broad
+# patterns.
 format:
   closeread-html:
     # closeread's own format does not inherit the site's html settings
@@ -43,7 +45,7 @@ distress*. Helplines record them anonymously, day by day: how many
 conversations there were and what they were about. This tour goes through
 what those records showed between 2019 and 2022. Scroll on.
 
-## The first wave, in 19 countries {#first-wave}
+## Call volumes in the first wave {#first-wave}
 
 It began with a search query. In the spring of 2020, Stephanie Reich and I
 saw online searches for Germany's largest helpline, TelefonSeelsorge, jump.
@@ -57,27 +59,17 @@ calls.
 :::{.cr-section}
 
 Twenty-one of the helplines, lined up by the week the pandemic reached their
-country. Week zero is the week in which confirmed infections passed one in
-100,000 people. [@cr-wave]{upto="0"}
+country. That is week zero. [@cr-wave]{upto="0"}
 
-From the third week on, calls are clearly above the level before. [@cr-wave]{upto="3"}
+The number of daily conversations rises. At its peak, six weeks after the
+outbreak, it exceeds the level before by 35%. [@cr-wave]{upto="6" note="6"}
 
-They peak in week six, 35% above. [@cr-wave]{upto="6" note="6"}
+A gradual return to previous levels follows. Other data sources show a
+similar course. [@cr-wave]{upto="12" note="6"}
 
-Then they come down. In week eleven the increase is 6%. Some helplines could
-not answer every call at first. The true rise was probably larger. [@cr-wave]{upto="12" note="6"}
-
-What were the calls about? Twelve helplines record the topics of each
-conversation. Before the pandemic, relationships come up in 37% of calls,
-loneliness in 20%, fears in 13%. [@cr-shares]{show="before"}
-
-In the first wave, fear gains 2.4 percentage points and loneliness 1.5. [@cr-shares]{show="change" mark="Fear,Loneliness"}
-
-No other topic gains. Relationships, livelihood, violence and addiction
-lose share. [@cr-shares]{show="change" mark="Relationships,Livelihood,Violence,Addiction"}
-
-The share of calls about suicidal thoughts does not change. The pandemic's
-own worries seem to have replaced older ones. They did not make them worse. [@cr-shares]{show="change" mark="Suicidal thoughts"}
+Such counts have a limit. A helpline can hold only as many conversations as
+it has counsellors. When it works at full capacity, more demand does not
+show. [@cr-wave]{note="6"}
 
 :::{#cr-wave}
 ::: {.hl-fig fig="wave"}
@@ -86,51 +78,31 @@ script.
 :::
 :::
 
-:::{#cr-shares}
-::: {.hl-fig fig="shares"}
-A figure of the topics of helpline calls. It is drawn by a script.
-:::
 :::
 
-:::
+## A second measure: the United States {#states}
 
-## The United States, state by state {#states}
-
-In the United States we can look below the national level. For two national
-helplines we know how many calls were routed to a centre each week, from
-each state. That count does not depend on how many calls the centres could
-answer.
+For the United States we have a measure that capacity does not limit: the
+weekly number of calls routed to the centres of two large helplines, the
+Lifeline and the Disaster Distress Helpline. The callers' phone numbers tell
+the state they call from.
 
 :::{.cr-section}
 
-The National Suicide Prevention Lifeline receives about 32,000 calls a week
+The National Suicide Prevention Lifeline receives around 32,000 calls a week
 in 2019. [@cr-us]{line="lifeline" upto="2020-03-01"}
 
-In the first wave it receives no more calls than a year before. In the six
-weeks from mid-March 2020 it receives 7% fewer. [@cr-us]{line="lifeline" upto="2020-05-03" note="2020-04-05"}
+During the first wave, calls to the Lifeline are no higher than in the same
+weeks of 2019. [@cr-us]{line="lifeline" upto="2020-06-28"}
 
-State by state it is the same. Each line is a state, measured against its
-own average. In the last week of March 2020 no state stands out. The highest
-lies 12% above its average. [@cr-states]{line="lifeline" at="2020-03-29"}
+In later waves they rise above the level before the pandemic: over 35,000 a
+week in late 2020 and early 2021. [@cr-us]{line="lifeline"}
 
-Calls rise later. In late 2020 and early 2021 the Lifeline receives over
-35,000 a week. [@cr-us]{line="lifeline" note="2020-04-05"}
+Calls to the Disaster Distress Helpline rise sharply in March 2020. In the
+pandemic it was promoted as a resource for those struggling to cope. [@cr-us]{line="ddh"}
 
-The Disaster Distress Helpline is small: about 220 calls a week in 2019. [@cr-us]{line="ddh" upto="2020-03-01"}
-
-In the last week of March 2020 it receives 3,400. It had been promoted as a
-number to call in the pandemic. A year later it still receives more than
-four times as many calls as in early 2019. [@cr-us]{line="ddh" note="2020-03-29"}
-
-By state the rise is everywhere at once. In the week to 22 March 2020, calls
-are above the state's own average in all 48 states with data. A week later,
-38 of them are at five times that average or more. [@cr-states]{line="ddh" at="2020-03-22"}
-
-Later the lines part. Louisiana, the last week of August 2020: Hurricane
-Laura makes landfall on the 27th. [@cr-states]{line="ddh" mark="Louisiana" note="Louisiana@2020-08-30"}
-
-Texas, the third week of February 2021: the winter storm that left millions
-without power. [@cr-states]{line="ddh" mark="Texas" note="Texas@2021-02-21"}
+Each line is a state, measured against its own average. The course of calls
+differs from state to state. [@cr-states]{line="lifeline"}
 
 :::{#cr-us}
 ::: {.hl-fig fig="us"}
@@ -147,64 +119,73 @@ script.
 
 :::
 
-## Germany: children, adolescents, adults {#germany}
+## What the conversations are about {#topics}
 
-The second paper stays in Germany and asks who called. Nummer gegen Kummer
-is the helpline for children, adolescents and their parents. TelefonSeelsorge
-is the country's largest helpline, open to all. Together they recorded some
-three million conversations between January 2019 and May 2022.
+Many helplines also record what a conversation was about. After each one,
+the counsellor picks one or more from a list of topics. Which call gets
+through does not depend on its topic. Capacity therefore does not distort
+this picture. For twelve helplines in nine countries the lists are alike
+enough to pool: up to 2.2 million conversations.
 
 :::{.cr-section}
 
-Adults call more from the first lockdown on. In April 2020 it is 20% more
-than in February. A year later it is 30% more. [@cr-ages]{mark="adults" upto="2021-04-01"}
+Before the pandemic, relationships are the most frequent topic. Loneliness
+comes next. [@cr-shares]{show="before"}
 
-Their calls do not return to the level of February 2020 in any month we
-observe. [@cr-ages]{mark="adults"}
+After the outbreak, the share of conversations about fear increases. So does
+the share about loneliness. [@cr-shares]{show="change" mark="Fear,Loneliness"}
 
-For the young there is no such rise. Adolescents call more in the spring of
-2020 and again in early 2021. Each time the level comes back. [@cr-ages]{mark="teens"}
+The other topics remain stable or decrease as a share of all conversations:
+relationships, economic worries, violence, addiction, physical health. [@cr-shares]{show="change" mark="Relationships,Livelihood,Violence,Addiction,Physical health"}
 
-Calls from children are below February 2020 in most months. This suggests
-that their distress did not rise enough to make more of them call. [@cr-ages]{mark="children"}
+Conversations about suicidality remain stable or decrease. That is
+consistent with the available data on actual suicide rates. [@cr-shares]{show="change" mark="Suicidality"}
 
-What they talk about changes all the more. Each line is one of twenty
-topics, for callers under 15. It shows how far the topic's share of
-conversations lies from the same week of 2019. [@cr-topics]{age="children"}
+:::{#cr-shares}
+::: {.hl-fig fig="shares"}
+A figure of the topics of helpline calls. It is drawn by a script.
+:::
+:::
 
-School. Before the pandemic it comes up in 22% of conversations with
-children. In mid-April 2020, with schools closed, its share is 13.7 points
-lower. [@cr-topics]{age="children" mark="school" upto="2020-08-01" note="school@2020-04-15"}
+:::
 
-Family takes its place: 12 points up in the second week of the lockdown. In
-February 2021, with schools closed again, it is 14 points up. [@cr-topics]{age="children" mark="family" upto="2021-04-02" note="family@2020-03-25,family@2021-02-05"}
+## Children, adolescents and adults {#germany}
 
-Friends and peers come up less. [@cr-topics]{age="children" mark="peers"}
+Most callers of these helplines are adults. The results above describe them
+above all. The second paper looks at age. It covers Germany from January
+2019 to May 2022: some three million conversations with Nummer gegen Kummer,
+the helplines for children, adolescents and parents, and with
+TelefonSeelsorge, the largest general helpline.
 
-Mental health, first the lighter kind. Stress and boredom gain 13 points at
-the start of April 2020. By autumn that has faded. [@cr-topics]{age="children" mark="moderate" upto="2020-12-02" note="moderate@2020-04-01"}
+:::{.cr-section}
 
-Then the severe kind, depression and self-harm. Its share climbs for two
-years. In the last week of 2021 it is 11 points above 2019, when it stood at
-7%. Suicidal thoughts rise with it, from a low base. [@cr-topics]{age="children" mark="severe,suicide" note="severe@2021-12-24"}
+As in the international data, the number of conversations with adults
+increases after the outbreak. [@cr-ages]{mark="adults"}
 
-Adolescents show the same turn, less sharply. Family gains up to 7 points.
-Sexuality loses about as much. [@cr-topics]{age="teens" mark="family,sexuality"}
+For children and adolescents there is no sustained increase. This suggests
+that their distress did not rise enough to make a larger number reach out to
+a helpline. [@cr-ages]{mark="teens,children"}
 
-Violence comes up more often, with adolescents as with children. [@cr-topics]{age="teens" mark="violence"}
+What young callers talk about changes substantially. Each line is one of
+twenty topics, for callers under 15: its share of conversations, against the
+same week of 2019. [@cr-topics]{age="children"}
 
-Adults are different. Their topics move less than half as much as the
-children's. Fear jumps by 6.7 points in the week of 18 March 2020.
-Loneliness follows. [@cr-topics]{age="adults" mark="fears,loneliness" upto="2020-08-05" note="fears@2020-03-18,loneliness@2020-04-01"}
+Problems with school come up less. [@cr-topics]{age="children" mark="school"}
 
-Fear comes back once more, in the week after Russia invades Ukraine on
-24 February 2022. [@cr-topics]{age="adults" mark="fears" note="fears@2022-02-26"}
+So do relationships with peers. Problems within the family come up more. [@cr-topics]{age="children" mark="peers,family"}
 
-Two crises, side by side: the first month of the pandemic and the first
-month of the war. Fear rises after both, for children and for adults. [@cr-crises]{mark="fear"}
+Later in the pandemic, young callers refer to mental-health problems more
+often. [@cr-topics]{age="children" mark="severe"}
 
-School, family and loneliness move only after the first. The war closed no
-schools and kept nobody at home. The calls tell the two crises apart. [@cr-crises]{mark="rest"}
+More serious topics, violence and suicidality, are mentioned more frequently
+than before the pandemic. [@cr-topics]{age="children" mark="violence,suicide"}
+
+Adolescents show similar shifts: less on sexuality, more on family. [@cr-topics]{age="teens" mark="sexuality,family"}
+
+For adults, the topics shift towards fear and loneliness after the outbreak,
+as in the international data. [@cr-topics]{age="adults" mark="fears,loneliness" upto="2020-08-05"}
+
+Fear rises once more when Russia invades Ukraine in February 2022. [@cr-topics]{age="adults" mark="fears"}
 
 :::{#cr-ages}
 ::: {.hl-fig fig="ages"}
@@ -219,27 +200,21 @@ A figure of twenty conversation topics over time. It is drawn by a script.
 :::
 :::
 
-:::{#cr-crises}
-::: {.hl-fig fig="crises"}
-A figure of topics in the first month of two crises. It is drawn by a
-script.
-:::
-:::
-
 :::
 
 ## What the calls cannot tell {#limits}
 
-- **Callers, not everyone.** The records show the people who call. They do
-  not follow a person over time.
-- **Capacity.** A helpline answers as many calls as it has counsellors for.
-  A count of conversations can understate a rise in demand. The mix of
-  topics does not suffer from this: which call gets through does not depend
-  on what it is about.
+- **Callers, not everyone.** The records show trends among the people who
+  call. They do not follow a person over time.
+- **Capacity.** A count of conversations can understate a rise in demand.
+  The mix of topics does not suffer from this.
 - **One year before.** Most helplines began to keep such records in 2019. We
-  compare with a single year before the pandemic.
+  compare with a single year before the pandemic and cannot fully account
+  for the seasons.
+- **Acute problems.** Helpline data may pick up short-term movements in
+  acute problems, such as fears, better than trends in suicidality.
 
-We see helpline data as a complement to surveys and clinical records, not a
+We see helpline data as a complement to surveys and clinical data, not a
 substitute.
 
 ## The figures, to explore {#explore}
@@ -262,13 +237,11 @@ Source Data Fig. 1, 2 and 4 and Extended Data Fig. 6 on the
 [article's page](https://www.nature.com/articles/s41586-021-04099-6#Sec19), for
 *Scientific Reports* the file
 [SI_Data.xlsx](https://doi.org/10.5281/zenodo.7090520). A script reads them
-and computes every number in the steps above. It stops if one no longer
+and checks each statement in the steps above. It stops if one no longer
 holds. The lines of topics show the estimates without their intervals, which
 are in the papers. The weeks of the US helplines end on a Sunday. A state's
 average is that of January 2019 to March 2021. The Lifeline's 51 lines are
-the fifty states and the District of Columbia. The paper does not discuss
-single states: the hurricane and the winter storm are named here as the
-events of those weeks.
+the fifty states and the District of Columbia.
 :::
 
 ## The papers {#papers}

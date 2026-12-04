@@ -10,8 +10,7 @@
      line, age   which helpline, which age group (a figure's scene)
      mark        the lines or rows the step is about
      upto        the date up to which the lines are drawn
-     at          a date to mark on the plot
-     note        values to name: a date, or line@date
+     note        a value to name: a date, or line@date
      show        the bars: shares "before", or their "change"
 
    A figure draws in as its step comes up the screen: a line runs from where
@@ -143,7 +142,7 @@
   function lines(host, spec) {
     var f = plate(host, spec.story, spec.label);
     var id = 'hl' + (++serial);
-    var st = { scene: spec.first, marks: [], upto: null, notes: [], at: null, pick: null, pickX: null };
+    var st = { scene: spec.first, marks: [], upto: null, notes: [], pick: null, pickX: null };
     var g = {}, sc, W, Hh, box, byId;
 
     function X(v) { return box.l + (v - sc.x.min) / (sc.x.max - sc.x.min) * (box.r - box.l); }
@@ -199,7 +198,7 @@
       f.svg.setAttribute('viewBox', '0 0 ' + W.toFixed(1) + ' ' + Hh.toFixed(1));
       var wide = 0;
       sc.y.ticks.forEach(function (t) { wide = Math.max(wide, t.label.length); });
-      box = { l: 8 + wide * 6.1, r: W - 10, t: (sc.rules && sc.rules.length) || sc.dated ? 20 : 10, b: Hh - 20 };
+      box = { l: 8 + wide * 6.1, r: W - 10, t: sc.rules && sc.rules.length ? 20 : 10, b: Hh - 20 };
       empty(f.svg);
       f.title.textContent = sc.title;
       f.sub.textContent = sc.sub;
@@ -240,7 +239,6 @@
       g.back = S('g', all ? { 'clip-path': 'url(#' + id + ')' } : {}, f.svg);
       g.front = S('g', { 'clip-path': 'url(#' + id + ')' }, f.svg);
       g.now = S('line', { 'class': 'hl-now', y1: box.t, y2: box.b }, f.svg);
-      g.at = S('g', { 'class': 'hl-rules' }, f.svg);
       g.notes = S('g', {}, f.svg);
       g.picked = S('g', {}, f.svg);
 
@@ -248,7 +246,6 @@
         if (!s.tone) S('path', { 'class': 'hl-line', d: path(s.pts) }, g.back);
       });
       marks();
-      dated();
       reveal();
       pick();
     }
@@ -294,17 +291,6 @@
           'text-anchor': right ? 'end' : 'start'
         }, el).textContent = sc.note ? sc.note(v) : signed(v);
       });
-    }
-
-    // The date a step names, on the plot
-    function dated() {
-      if (!box) return;
-      empty(g.at);
-      if (st.at == null) return;
-      var px = X(st.at), right = px > (box.l + box.r) / 2;
-      S('line', { x1: px, x2: px, y1: box.t - 4, y2: box.b }, g.at);
-      S('text', { x: px + (right ? -4 : 4), y: box.t - 8, 'text-anchor': right ? 'end' : 'start' }, g.at)
-        .textContent = sc.x.fmt(st.at);
     }
 
     function reveal() {
@@ -395,12 +381,10 @@
       var scene = n.scene != null && n.scene !== st.scene;
       var same = !scene && n.marks.join() === st.marks.join() &&
         JSON.stringify(n.notes || []) === JSON.stringify(st.notes);
-      var at = n.at == null ? null : n.at, moved = at !== st.at;
       if (scene) { st.scene = n.scene; st.pick = null; }
-      st.marks = n.marks || []; st.notes = n.notes || []; st.upto = n.upto; st.at = at;
+      st.marks = n.marks || []; st.notes = n.notes || []; st.upto = n.upto;
       if (scene) { build(); return; }
       if (!same) marks();
-      if (moved) dated();
       reveal();
     };
     f.sceneOf = function (key) { return spec.scenes[key || st.scene]; };
@@ -534,57 +518,6 @@
     return f;
   }
 
-  /* ---- Rows: the first month of two crises ------------------------------ */
-  function pairs(host, rows, story) {
-    var f = plate(host, story, 'Change in the share of seven topics in the first month of the pandemic and in the first month of the war in Ukraine, with intervals.');
-    var AGE = { children: 'under 15', teens: '15 to 19', adults: 'adults' };
-    var st = { marks: '' }, parts = [];
-    f.title.textContent = 'The first month of two crises';
-    f.sub.textContent = 'change in a topic’s share, in points';
-    keyItem(f.key, 'hl-dot hl-k1', 'pandemic, March 2020');
-    keyItem(f.key, 'hl-dot hl-k3', 'war, February 2022');
-
-    function draw() {
-      var b = f.svg.getBoundingClientRect(), W = b.width, Hh = b.height;
-      if (!(W > 0 && Hh > 0)) return;
-      f.svg.setAttribute('viewBox', '0 0 ' + W.toFixed(1) + ' ' + Hh.toFixed(1));
-      empty(f.svg);
-      parts = [];
-      var lw = W < 420 ? 104 : 132, l = lw + 10, r = W - 10, t = 6, bt = Hh - 20;
-      var rh = (bt - t) / rows.length, off = clamp(rh * 0.2, 4, 8);
-      function X(v) { return l + (v + 13) / 23 * (r - l); }
-      var grid = S('g', { 'class': 'hl-grid' }, f.svg), axis = S('g', { 'class': 'hl-axis' }, f.svg);
-      [-10, -5, 0, 5, 10].forEach(function (v) {
-        S('line', { x1: X(v), x2: X(v), y1: t, y2: bt, 'class': v ? '' : 'hl-zero' }, grid);
-        S('text', { x: X(v), y: Hh - 5, 'text-anchor': 'middle' }, axis).textContent = v ? signed(v, 0) : '0';
-      });
-      rows.forEach(function (row, n) {
-        var cy = t + rh * (n + 0.5);
-        var el = S('g', { 'class': 'hl-row' }, f.svg);
-        S('text', { 'class': 'hl-rowlabel', x: lw, y: cy - 1, 'text-anchor': 'end' }, el).textContent = row.label;
-        S('text', { 'class': 'hl-rowsub', x: lw, y: cy + 11, 'text-anchor': 'end' }, el).textContent = AGE[row.age];
-        [['pandemic', 1, -off], ['war', 3, off]].forEach(function (d) {
-          var v = row[d[0]], y = cy + d[2];
-          S('line', { 'class': 'hl-span hl-t' + d[1], x1: X(v[1]), x2: X(v[2]), y1: y, y2: y }, el);
-          S('circle', { 'class': 'hl-point hl-t' + d[1], cx: X(v[0]), cy: y, r: 4 }, el);
-        });
-        parts.push({ row: row, el: el });
-      });
-      mark();
-    }
-
-    function mark() {
-      parts.forEach(function (p) {
-        var fear = p.row.topic === 'Fears/anxiety';
-        p.el.classList.toggle('is-off', st.marks === 'fear' ? !fear : st.marks === 'rest' ? fear : false);
-      });
-    }
-
-    f.set = function (n) { st.marks = n.marks || ''; mark(); };
-    watch(f.svg, draw);
-    return f;
-  }
-
   /* ---- The figures, from the data ---------------------------------------- */
   function make(data) {
     var de = data.de, us = data.us;
@@ -659,7 +592,7 @@
         series.push({ id: 'avg', label: 'all states', pts: pts(stWeeks, b.avg) });
         return {
           title: LINES[key].title, chip: LINES[key].chip,
-          sub: 'by state, against the state’s own average', dated: true,
+          sub: 'by state, against the state’s own average',
           x: { min: stWeeks[0], max: stWeeks[stWeeks.length - 1], fmt: fmtDay, ticks: halfYears(stWeeks[0], stWeeks[stWeeks.length - 1]) },
           y: { min: min, max: max, ticks: ticks },
           series: series, marks: ['avg'],
@@ -732,7 +665,6 @@
     Array.prototype.forEach.call(document.querySelectorAll('.hl-fig[data-fig]'), function (host) {
       var kind = host.getAttribute('data-fig'), story = !!host.closest('.cr-section'), f;
       if (kind === 'shares') f = bars(host, data.shares, story);
-      else if (kind === 'crises') f = pairs(host, de.crises, story);
       else if (specs[kind]) f = lines(host, specs[kind](story));
       if (!f) return;
       f.kind = kind;
@@ -759,11 +691,9 @@
   function ask(f, d) {
     var s = { marks: list(d.mark), notes: [] }, sc;
     if (f.kind === 'shares') return { mode: d.show || 'before', marks: s.marks };
-    if (f.kind === 'crises') return { marks: d.mark || '' };
     s.scene = d.line || d.age || null;
     if (f.kind === 'states') s.marks = ['avg'].concat(s.marks);
     s.to = d.upto == null ? null : (/^-?\d+$/.test(d.upto) ? +d.upto : day(d.upto));
-    s.at = d.at == null ? null : day(d.at);
     list(d.note).forEach(function (n) {
       var p = n.split('@'), x = p[p.length - 1];
       s.notes.push({ id: p.length > 1 ? p[0] : 'calls', x: /^-?\d+$/.test(x) ? +x : day(x) });
@@ -801,7 +731,7 @@
         var p = through(step, sec.steps[cur + 1], sec.el);
         var u = calm ? 1 : ease(clamp((p - 0.03) / 0.42, 0, 1));
         var idle = f.reveal === 'marks' && !a.marks.length;      // nothing to draw in
-        f.set({ scene: a.scene, marks: a.marks, notes: a.notes, at: a.at, upto: idle ? null : lerp(from, to, u) });
+        f.set({ scene: a.scene, marks: a.marks, notes: a.notes, upto: idle ? null : lerp(from, to, u) });
       });
     }
 

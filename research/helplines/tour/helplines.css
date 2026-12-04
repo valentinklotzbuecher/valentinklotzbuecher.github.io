@@ -109,19 +109,6 @@ body.quarto-dark .hl-fig {
 .hl-key .hl-k2 i { border-top-color: var(--hl-2); }
 .hl-key .hl-k3 i { border-top-color: var(--hl-3); }
 
-/* A dot in place of a stroke, for the figure of the two crises */
-.hl-key .hl-dot i {
-  width: 0.62em;
-  height: 0.62em;
-  border: 0;
-  border-radius: 50%;
-  background: var(--hl-x);
-  vertical-align: 0.02em;
-}
-
-.hl-key .hl-dot.hl-k1 i { background: var(--hl-1); }
-.hl-key .hl-dot.hl-k3 i { background: var(--hl-3); }
-
 .hl-plot {
   display: block;
   width: 100%;
@@ -243,18 +230,11 @@ body.quarto-dark .hl-fig {
   stroke-linejoin: round;
 }
 
-/* Bars and rows (the topics of the first wave, the two crises) */
+/* Bars and rows (the topics of the first wave) */
 .hl-rowlabel {
   font-family: "Zen Kaku Gothic New", -apple-system, "Hiragino Sans", "Helvetica Neue", sans-serif;
   font-size: 13px;
   fill: var(--hl-ink);
-  transition: opacity 0.25s linear;
-}
-
-.hl-rowsub {
-  font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 10px;
-  fill: var(--hl-soft);
   transition: opacity 0.25s linear;
 }
 
@@ -280,31 +260,11 @@ body.quarto-dark .hl-fig {
   transition: opacity 0.25s linear;
 }
 
-.hl-point {
-  stroke: var(--hl-plate);
-  stroke-width: 1.6px;
-  transition: opacity 0.25s linear;
-}
-
-.hl-point.hl-t1 { fill: var(--hl-1); }
-.hl-point.hl-t3 { fill: var(--hl-3); }
-
-.hl-span {
-  stroke-width: 1.4px;
-  transition: opacity 0.25s linear;
-}
-
-.hl-span.hl-t1 { stroke: var(--hl-1); }
-.hl-span.hl-t3 { stroke: var(--hl-3); }
-
 /* A row the step is not about recedes */
 .hl-row.is-off .hl-rowlabel,
-.hl-row.is-off .hl-rowsub,
 .hl-row.is-off .hl-value,
 .hl-row.is-off .hl-bar,
-.hl-row.is-off .hl-whisker,
-.hl-row.is-off .hl-point,
-.hl-row.is-off .hl-span {
+.hl-row.is-off .hl-whisker {
   opacity: 0.38;
 }
 
