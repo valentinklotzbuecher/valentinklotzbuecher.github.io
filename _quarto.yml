@@ -51,15 +51,12 @@ website:
       - text: "Research"
         icon: hypnotize
         href: index.qmd#research
-      # Resources opens the tour directly: there is no list page in between
       - text: "Resources"
         icon: life-preserver
-        href: teaching/reproducible-research/index.qmd
-      - text: "Contact"
-        icon: balloon-fill
-        href: index.qmd#contact
-     # No profile links here: they are in "Get in touch" on the home page,
-     # which Contact above reaches from every page
+        href: index.qmd#resources
+     # Three items, each a section of the home page. No Contact item and no
+     # profile links: the first lines of the home page link to "Get in touch",
+     # the section that closes it
      # left:
       # - text: "Research"
       #   icon: hypnotize

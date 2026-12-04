@@ -3,10 +3,8 @@ title: "Reproducible research with R, Quarto and coding agents"
 subtitle: "A short tour · AI summary of my seminar materials"
 # No hover anchors, as on the other pages
 anchor-sections: false
-# The Resources page and the two guides this page replaced keep their
-# addresses
+# The two guides this page replaced keep their addresses
 aliases:
-  - /resources.html
   - /resources/r-quarto.html
   - /resources/coding-agents.html
 open-graph:
