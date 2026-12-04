@@ -384,7 +384,7 @@ A selection. My clinical work in Basel and the full list are on
 
 * Evaluations commissioned for [The Unjournal](https://www.unjournal.org/), on [scale-use heterogeneity in well-being reports](https://doi.org/10.21428/d28e8e57.680752e4) (2025), [StrongMinds and Friendship Bench](https://unjournal.pubpub.org/pub/evalsumstrongminds) (2025) and [choosing an effective nudge](https://unjournal.pubpub.org/pub/evalsumeffectivenudge) (2024)
 
-### Helpline research
+### Measuring distress with helplines
 
 * "Young people's mental and social distress in times of international crisis: evidence from helpline calls, 2019-2022", with M. Br&uuml;lhart and R. Lalive. [*Scientific Reports*](https://doi.org/10.1038/s41598-023-39064-y) 13, 11858 (2023).
   [Stata code](https://doi.org/10.5281/zenodo.7090520) | [PNAS News Feature](https://doi.org/10.1073/pnas.2214564119)
