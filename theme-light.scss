@@ -327,10 +327,10 @@ $measure: 38em;
   }
 }
 
-/* Ledger - a labelled list of things to open: the Resources page, and the
-   sessions of a course. Built like the News list, with a mono label parked in
-   the left gutter, but each entry holds a title, a description and a row of
-   links rather than a single line. */
+/* Ledger - a labelled list of things to open: the examples of the tour.
+   Built like the News list, with a mono label parked in the left gutter, but
+   each entry holds a title, a description and a row of links rather than a
+   single line. */
 .ledger {
   max-width: $measure;
 

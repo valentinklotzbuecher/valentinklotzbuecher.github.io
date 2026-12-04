@@ -2,7 +2,6 @@ project:
   type: website
   render:
     - index.qmd
-    - resources.qmd
     - teaching/reproducible-research/index.qmd
     # research and contact live on the landing page; these are kept for a
     # possible return to more pages
@@ -52,9 +51,10 @@ website:
       - text: "Research"
         icon: hypnotize
         href: index.qmd#research
+      # Resources opens the tour directly: there is no list page in between
       - text: "Resources"
         icon: life-preserver
-        href: resources.qmd
+        href: teaching/reproducible-research/index.qmd
       - text: "Contact"
         icon: balloon-fill
         href: index.qmd#contact

@@ -4,10 +4,10 @@ Source of my website, <https://valentinklotzbuecher.github.io>, built with
 [Quarto](https://quarto.org). The site is under construction.
 
 - `index.qmd`: home page, with the interactive figures
-- `resources.qmd`: the Resources page
 - `teaching/reproducible-research/`: the short tour *Reproducible research
   with R, Quarto and coding agents*, with the examples from the seminar
-  *Reproducible Research Pipelines with R and Quarto*
+  *Reproducible Research Pipelines with R and Quarto*. The navbar's
+  Resources item opens it
 - `theme-light.scss`, `theme-dark.scss`: the design
 
 `quarto render` builds the site into `_site/`; `quarto publish gh-pages`

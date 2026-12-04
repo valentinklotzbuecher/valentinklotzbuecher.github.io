@@ -318,7 +318,7 @@ Always open to new connections – [feel free to reach out!](#contact)
 ## [<i class="bi bi-rocket-takeoff"></i>]{.h-icon} News {#news}
 
 ::: {.news}
-* [24 Nov 2026]{.news-date} [Resources](resources.qmd) now available: slides, handouts and source files from my seminar on reproducible research pipelines with R and Quarto, and a Quarto thesis template.
+* [24 Nov 2026]{.news-date} [Resources](teaching/reproducible-research/index.qmd) now available: slides, handouts and source files from my seminar on reproducible research pipelines with R and Quarto, and a [Quarto thesis template](https://github.com/valentinklotzbuecher/ufr_thesis).
 * [19 Sep 2026]{.news-date} [Freiburg Replication Games](https://www.i4replication.org/games) at the University of Freiburg, organised with Tim Krieger and the Institute for Replication.
 :::
 

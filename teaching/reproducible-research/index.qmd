@@ -3,8 +3,10 @@ title: "Reproducible research with R, Quarto and coding agents"
 subtitle: "A short tour · AI summary of my seminar materials"
 # No hover anchors, as on the other pages
 anchor-sections: false
-# The two guides this page replaced keep their addresses
+# The Resources page and the two guides this page replaced keep their
+# addresses
 aliases:
+  - /resources.html
   - /resources/r-quarto.html
   - /resources/coding-agents.html
 open-graph:
@@ -175,8 +177,8 @@ work along the same lines. These tools generally need a paid plan.
 
 Describe the project once, in a short file of notes that the agent reads
 every time it starts: how to build and check the work and what to ask about
-first. My thesis template has [one to
-adapt](https://github.com/valentinklotzbuecher/ufr_thesis/blob/master/AGENTS.md).
+first. My [thesis template](https://github.com/valentinklotzbuecher/ufr_thesis)
+has [one to adapt](https://github.com/valentinklotzbuecher/ufr_thesis/blob/master/AGENTS.md).
 
 ## What stays with you {#judgement}
 
