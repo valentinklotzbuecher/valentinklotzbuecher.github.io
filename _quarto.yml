@@ -25,6 +25,7 @@ project:
     - "teaching/reproducible-research/example/**"
     - "teaching/reproducible-research/tour/tour.js"
     - "teaching/reproducible-research/tour/old-terror.json"
+    - "teaching/reproducible-research/tour/groups.csv"
 
 jupyter:
   widgets: true

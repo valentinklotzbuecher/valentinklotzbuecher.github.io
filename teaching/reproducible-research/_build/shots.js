@@ -1,6 +1,6 @@
 // Pictures of the rendered example paper for the tour's panels: the web page
-// as it is (v1), with the groups formed before 1914 only (v2) and with the
-// table the agent adds in the tour's task (v3). In v2 and v3 the parts that
+// as it is (v1), with the years from 2020 only (v2) and with the table the
+// agent adds in the tour's task (v3). In v2 and v3 the parts that
 // changed are framed. Called by make-example.sh:
 //   node shots.js <folder with v1/, v2/ and v3/, each holding paper.html>
 // Needs Playwright with Chromium. Writes shots/v1.png, v2.png and v3.png.
@@ -27,17 +27,17 @@ const DSF = 2.6;                 // 500 px wide pages give pictures 1300 px wide
       if (v === 'v2') {
         // the number, the figure and the table have followed the new sample
         const p = [...document.querySelectorAll('main p')].find(e => e.textContent.includes('The data cover'));
-        p.innerHTML = p.innerHTML.replace(/(\d+) groups/, '<span id="num">$1</span> groups');
+        p.innerHTML = p.innerHTML.replace(/(\d+) hours/, '<span id="num">$1</span> hours');
         mark(document.getElementById('num'), 3);
         mark(document.querySelector('.cell-output-display img'), 2);
         mark(document.querySelector('table'), 3);
       }
       if (v === 'v3') {
         // from the first table down: the part the agent added is in view
-        const t1 = document.querySelector('#tbl-ideology') || document.querySelector('table');
+        const t1 = document.querySelector('#tbl-kind') || document.querySelector('table');
         top = Math.max(0, Math.round(t1.getBoundingClientRect().top + scrollY - 14));
         mark(document.querySelector('#tbl-years'), 4);
-        mark([...document.querySelectorAll('main p')].find(e => e.textContent.includes('gives the mean')), 4);
+        mark([...document.querySelectorAll('main p')].find(e => e.textContent.includes('gives the hours a day')), 4);
       }
       return { top, bottom: Math.round(main.bottom + scrollY + 14) };
     }, v);
