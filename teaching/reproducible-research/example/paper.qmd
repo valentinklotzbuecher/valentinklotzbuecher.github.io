@@ -1,6 +1,6 @@
 ---
-title: "Terror groups: a first look"
-subtitle: "Data: Tschantret (2019)"
+title: "Twelve years of listening"
+subtitle: "Data: my Spotify history"
 format: html
 execute:
   echo: false
@@ -9,24 +9,28 @@ execute:
 ```{r}
 #| include: false
 library(tidyverse)
-groups <- read_csv("groups.csv")
+spotify <- read_csv("spotify.csv")
 ```
 
-The data cover `r nrow(groups)` groups.
-@fig-formed shows when they formed,
-@tbl-ideology their ideologies.
+The data cover
+`r round(sum(spotify$hours))` hours.
+@fig-hours shows them by quarter,
+@tbl-kind by kind.
 
 ```{r}
-#| label: fig-formed
-#| fig-cap: "Groups formed per year"
-ggplot(groups, aes(start)) +
-  geom_bar()
+#| label: fig-hours
+#| fig-cap: "Hours a day"
+ggplot(spotify,
+       aes(quarter, hours / days,
+           colour = kind)) +
+  geom_line()
 ```
 
 ```{r}
-#| label: tbl-ideology
-#| tbl-cap: "Groups by ideology"
-groups |>
-  count(ideology) |>
+#| label: tbl-kind
+#| tbl-cap: "Hours by kind"
+spotify |>
+  group_by(kind) |>
+  summarise(hours = sum(hours)) |>
   knitr::kable()
 ```

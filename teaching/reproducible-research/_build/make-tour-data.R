@@ -1,11 +1,15 @@
-# The data behind the tour: the example paper's groups.csv and the file the
-# interactive figure reads, tour/old-terror.json. Run from the repository
-# root:  Rscript teaching/reproducible-research/_build/make-tour-data.R
+# The data behind the tour's figure: tour/old-terror.json, which the figure
+# reads, and the same groups as a table, tour/groups.csv. Run from the
+# repository root:  Rscript teaching/reproducible-research/_build/make-tour-data.R
 #
 # Source: data/old_terror.dta, J. Tschantret's dataset of the "old terrorism"
 # (International Interactions 45(5), 2019) as used in Klotzbuecher, Krieger
 # and Meierrieks (2021). Kept here: the 173 groups that formed 1860 to 1950.
 # Needs haven, dplyr, jsonlite and maps.
+#
+# The script also checks what the page says about the example paper's data,
+# example/spotify.csv. That table is not made here: example/spotify.R makes
+# it from a Spotify export, which is not in this repository.
 
 suppressPackageStartupMessages({
   library(dplyr)
@@ -78,9 +82,42 @@ stopifnot(
   facts$active_1950 == 9, facts$last_end == 1969
 )
 
-# --- The example paper's data ------------------------------------------------
-write.csv(groups, file.path(tour, "example/groups.csv"),
+# --- The groups as a table, linked under the figure ---------------------------
+write.csv(groups, file.path(tour, "tour/groups.csv"),
           row.names = FALSE, na = "", fileEncoding = "UTF-8")
+
+# --- The example paper's data, checked ----------------------------------------
+# Hours of music and of podcasts by quarter. The table may hold these four
+# columns and nothing finer than a quarter: no days, no songs, no artists.
+spotify <- read.csv(file.path(tour, "example/spotify.csv"))
+quarter <- as.Date(spotify$quarter)
+stopifnot(
+  identical(names(spotify), c("quarter", "kind", "hours", "days")),
+  identical(sort(unique(spotify$kind)), c("music", "podcast")),
+  nrow(spotify) == 2 * length(unique(quarter)),
+  !anyNA(spotify),
+  all(format(quarter, "%m-%d") %in% c("01-01", "04-01", "07-01", "10-01")),
+  all(spotify$days >= 30 & spotify$days <= 92)
+)
+last_day <- max(quarter) + spotify$days[quarter == max(quarter)][1] - 1
+podcasts_2026 <- spotify$kind == "podcast" & format(quarter, "%Y") == "2026"
+listening <- list(
+  hours = round(sum(spotify$hours)),
+  first_quarter = format(min(quarter)),
+  last_day = format(last_day),
+  years = as.numeric(last_day - min(quarter) + 1) / 365.25,
+  podcasts_2026_by_365 = round(sum(spotify$hours[podcasts_2026]) / 365, 1),
+  podcasts_2026_by_days = round(sum(spotify$hours[podcasts_2026]) /
+                                  sum(spotify$days[podcasts_2026]), 1)
+)
+str(listening)
+stopifnot(
+  listening$first_quarter == "2014-04-01",   # "the data start in April 2014"
+  substr(listening$last_day, 1, 7) == "2026-09",   # "and stop in September 2026"
+  listening$years > 12, listening$years < 13,      # the paper's title: twelve years
+  listening$podcasts_2026_by_365 == 1.5,     # "where the first version had 1.5"
+  listening$podcasts_2026_by_days == 2.0     # "2.0 hours of podcasts a day"
+)
 
 # --- The interactive figure's data -------------------------------------------
 # Equal Earth projection (Savric, Patterson and Jenny 2019), in radians

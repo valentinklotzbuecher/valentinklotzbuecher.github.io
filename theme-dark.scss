@@ -527,8 +527,8 @@ main .cr-section.cr-column-screen {
    It is a window on its file. Where the file is longer than the panel,
    tour.js scrolls it to the lines a step names. The lines stand closer than
    in running text, so the window holds more of them. On a phone narrower
-   than 396px the type shrinks with the screen: the longest line has 39
-   characters. */
+   than 396px the type shrinks with the screen: a line of the paper may have
+   39 characters. */
 .cr-section .sticky-col pre {
   font-size: clamp(min(0.78rem, 3.35vw), 1.25vw + 0.3rem, 1.15rem);
   line-height: 1.6;

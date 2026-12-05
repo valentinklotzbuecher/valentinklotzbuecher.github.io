@@ -34,7 +34,8 @@ format:
 You have taken a first course in R. You can open RStudio, read in a data set
 and draw a plot. Here is the next step, in three parts: write the paper
 itself in Quarto, keep it in Git and let a coding agent run R for you. The
-same three things make a report, slides, a thesis or a website. Scroll on.
+same three things make a report, slides, a thesis or a website. The example
+is small and my own: what I have played on Spotify since 2014. Scroll on.
 
 ## Write the paper in Quarto {#quarto}
 
@@ -50,14 +51,15 @@ Here is a small paper, complete: one plain text file. @cr-file
 
 The settings come first. `format: html` asks for a web page. [@cr-file]{highlight="1-7"}
 
-Then the R you know. This chunk reads the data, as a script would. [@cr-file]{highlight="9-13"}
+Then the R you know. This chunk reads the data, as a script would: my hours
+of music and of podcasts, quarter by quarter. [@cr-file]{highlight="9-13"}
 
-A number in the text is computed, not typed. [@cr-file]{highlight="15"}
+A number in the text is computed, not typed. [@cr-file]{highlight="15-16"}
 
 The figure is drawn where it belongs. So is the table. Neither is saved to
-a file and pasted in. [@cr-file]{highlight="19-32"}
+a file and pasted in. [@cr-file]{highlight="20-36"}
 
-The text refers to them by name. Quarto does the numbering. [@cr-file]{highlight="16-17"}
+The text refers to them by name. Quarto does the numbering. [@cr-file]{highlight="17-18"}
 
 Click *Render* in RStudio. R runs the code and the paper appears as a web
 page. @cr-web
@@ -69,16 +71,15 @@ Or to `docx`, for the co-author who works in Word. @cr-word
 Slides, a thesis and a website are written the same way. This page belongs
 to one. @cr-slides
 
-Now someone asks for the groups formed before 1914 only. It takes one more
-line. [@cr-file-2]{highlight="12-13"}
+Now someone asks for the years from 2020 only. It takes one more line. [@cr-file-2]{highlight="12-13"}
 
 Render again. The number, the figure and the table have followed. @cr-web-2
 
 :::{#cr-file}
 ````{.markdown filename="paper.qmd"}
 ---
-title: "Terror groups: a first look"
-subtitle: "Data: Tschantret (2019)"
+title: "Twelve years of listening"
+subtitle: "Data: my Spotify history"
 format: html
 execute:
   echo: false
@@ -87,32 +88,36 @@ execute:
 ```{{r}}
 #| include: false
 library(tidyverse)
-groups <- read_csv("groups.csv")
+spotify <- read_csv("spotify.csv")
 ```
 
-The data cover `r nrow(groups)` groups.
-@fig-formed shows when they formed,
-@tbl-ideology their ideologies.
+The data cover
+`r round(sum(spotify$hours))` hours.
+@fig-hours shows them by quarter,
+@tbl-kind by kind.
 
 ```{{r}}
-#| label: fig-formed
-#| fig-cap: "Groups formed per year"
-ggplot(groups, aes(start)) +
-  geom_bar()
+#| label: fig-hours
+#| fig-cap: "Hours a day"
+ggplot(spotify,
+       aes(quarter, hours / days,
+           colour = kind)) +
+  geom_line()
 ```
 
 ```{{r}}
-#| label: tbl-ideology
-#| tbl-cap: "Groups by ideology"
-groups |>
-  count(ideology) |>
+#| label: tbl-kind
+#| tbl-cap: "Hours by kind"
+spotify |>
+  group_by(kind) |>
+  summarise(hours = sum(hours)) |>
   knitr::kable()
 ```
 ````
 :::
 
 :::{#cr-web}
-[![](tour/paper-web.png){.tour-scroll fig-alt="The paper as a web page: the title, a sentence that gives the number of groups, a bar chart and a table."}](example/paper.html)
+[![](tour/paper-web.png){.tour-scroll fig-alt="The paper as a web page: the title, a sentence that gives the number of hours, a chart with a line for music and a line for podcasts, and a table."}](example/paper.html)
 :::
 
 :::{#cr-pdf}
@@ -130,8 +135,8 @@ groups |>
 :::{#cr-file-2}
 ````{.markdown filename="paper.qmd"}
 ---
-title: "Terror groups: a first look"
-subtitle: "Data: Tschantret (2019)"
+title: "Twelve years of listening"
+subtitle: "Data: my Spotify history"
 format: html
 execute:
   echo: false
@@ -140,33 +145,37 @@ execute:
 ```{{r}}
 #| include: false
 library(tidyverse)
-groups <- read_csv("groups.csv") |>
-  filter(start < 1914)
+spotify <- read_csv("spotify.csv") |>
+  filter(year(quarter) >= 2020)
 ```
 
-The data cover `r nrow(groups)` groups.
-@fig-formed shows when they formed,
-@tbl-ideology their ideologies.
+The data cover
+`r round(sum(spotify$hours))` hours.
+@fig-hours shows them by quarter,
+@tbl-kind by kind.
 
 ```{{r}}
-#| label: fig-formed
-#| fig-cap: "Groups formed per year"
-ggplot(groups, aes(start)) +
-  geom_bar()
+#| label: fig-hours
+#| fig-cap: "Hours a day"
+ggplot(spotify,
+       aes(quarter, hours / days,
+           colour = kind)) +
+  geom_line()
 ```
 
 ```{{r}}
-#| label: tbl-ideology
-#| tbl-cap: "Groups by ideology"
-groups |>
-  count(ideology) |>
+#| label: tbl-kind
+#| tbl-cap: "Hours by kind"
+spotify |>
+  group_by(kind) |>
+  summarise(hours = sum(hours)) |>
   knitr::kable()
 ```
 ````
 :::
 
 :::{#cr-web-2}
-![](tour/paper-web-1914.png){.tour-scroll fig-alt="The web page again. The number of groups, the bar chart and the table are framed: all three now show the groups formed before 1914."}
+![](tour/paper-web-2020.png){.tour-scroll fig-alt="The web page again. The number of hours, the chart and the table are framed: all three now show the years from 2020 only."}
 :::
 
 :::
@@ -175,6 +184,10 @@ To try it, install [Quarto](https://quarto.org/docs/get-started/) next to R
 and RStudio. Work through Quarto's own first tutorial,
 [Hello, Quarto](https://quarto.org/docs/get-started/hello/rstudio.html). Then
 take this paper apart: its files are the first of the [examples](#examples).
+The data can be your own. Spotify sends everyone
+[their history](https://support.spotify.com/us/article/understanding-your-data/)
+on request. A script among the paper's files turns it into the table that the
+paper reads.
 
 ## Keep it in Git {#git}
 
@@ -205,20 +218,20 @@ Ask for one thing, in plain words. @cr-ask
 
 The agent reads the files and writes the code. [@cr-log]{highlight="1-3"}
 
-It renders the paper, so R runs. One mean comes out as `NA`. [@cr-log]{highlight="4-5"}
+It renders the paper, so R runs. A message from R lands in the page. [@cr-log]{highlight="4-6"}
 
 It changes the code and renders again. Then it pushes the change to GitHub
-as a branch of its own. [@cr-log]{highlight="6-9"}
+as a branch of its own. [@cr-log]{highlight="7-10"}
 
 These are the changed lines: a new table and a sentence that points to it. @cr-diff
 
-Read them before you accept them. This is how the `NA` went away: the line
-leaves out a group whose end year is unknown. Is that what you want? [@cr-diff]{highlight="11"}
+Read them before you accept them. R had nothing to say about this line. But
+the data start in April 2014 and stop in September 2026. [@cr-diff]{highlight="11"}
 
 So answer, as you would a colleague. @cr-reply
 
-When the change is right, merge it. The paper has its new table. The text
-says what the table leaves out. @cr-merged
+When the change is right, merge it. The paper has its new table. For 2026 it
+shows 2.0 hours of podcasts a day, where the first version had 1.5. @cr-merged
 
 :::{#cr-setup-1}
 ::: {.tour-setup}
@@ -226,7 +239,7 @@ says what the table leaves out. @cr-merged
 ::: {.tour-slip}
 [GitHub]{.tour-slip-label}
 
-Your repository: `paper.qmd` and `groups.csv`
+Your repository: `paper.qmd` and `spotify.csv`
 :::
 
 ::: {.tour-link .is-off}
@@ -258,7 +271,7 @@ A browser or a phone
 ::: {.tour-slip}
 [GitHub]{.tour-slip-label}
 
-Your repository: `paper.qmd` and `groups.csv`
+Your repository: `paper.qmd` and `spotify.csv`
 :::
 
 ::: {.tour-link}
@@ -288,18 +301,19 @@ A browser or a phone
 ::: {.tour-slip}
 [You ask]{.tour-slip-label}
 
-Add a table of how long the groups lasted, by ideology, to `paper.qmd` and
-refer to it in the text. Render the paper and fix any errors.
+Add a table of hours a day by year, for music and for podcasts, to
+`paper.qmd` and refer to it in the text. Render the paper and fix any errors.
 :::
 :::
 
 :::{#cr-log}
 ```{.default filename="The session, shortened"}
 Read   paper.qmd
-Read   groups.csv
+Read   spotify.csv
 Edit   paper.qmd
 Run    quarto render paper.qmd
-       |Nationalist |    NA|
+       `summarise()` has regrouped
+       the output.
 Edit   paper.qmd
 Run    quarto render paper.qmd
        Output created: paper.html
@@ -314,17 +328,20 @@ Push   a branch with the change
 +
 +```{{r}}
 +#| label: tbl-years
-+#| tbl-cap: "Years active, by ideology"
-+groups |>
-+  group_by(ideology) |>
++#| tbl-cap: "Hours a day, by year"
++spotify |>
++  group_by(year = year(quarter),
++           kind) |>
 +  summarise(
-+    years = mean(end - start,
-+                 na.rm = TRUE)
++    hours = sum(hours) / 365,
++    .groups = "drop"
 +  ) |>
++  pivot_wider(names_from = kind,
++              values_from = hours) |>
 +  knitr::kable(digits = 1)
 +```
 +
-+@tbl-years gives the mean by ideology.
++@tbl-years gives the hours a day.
 ````
 :::
 
@@ -332,13 +349,13 @@ Push   a branch with the change
 ::: {.tour-slip}
 [You answer]{.tour-slip-label}
 
-How many groups does each mean leave out? Say so in the text under the
-table.
+2014 and 2026 are not full years. Divide by the days the data cover. Say so
+under the table.
 :::
 :::
 
 :::{#cr-merged}
-![](tour/paper-web-agent.png){.tour-scroll fig-alt="The end of the paper as a web page. The new table of years active by ideology and the sentence below it are framed. The sentence says that the table leaves out one group whose end year is unknown."}
+![](tour/paper-web-agent.png){.tour-scroll fig-alt="The end of the paper as a web page. The new table of hours a day by year, for music and for podcasts, and the sentence below it are framed. The sentence says that 2014 and 2026 are not full years in the data and that the table divides by the days they cover."}
 :::
 
 :::
@@ -370,10 +387,11 @@ has [one to adapt](https://github.com/valentinklotzbuecher/ufr_thesis/blob/maste
 
 A page made with Quarto is a web page, so it can hold whatever a browser can
 run. Quarto has [chunks for JavaScript](https://quarto.org/docs/interactive/ojs/)
-as it has for R. The figure below is one. It draws the 173 groups of the
-paper once more, with a script that a coding agent wrote. Each line is one
-group, from the year it formed to the year it ended. Each dot marks the place
-where it formed. Scroll through the years.
+as it has for R. The figure below is one. Its data come from my research: 173
+terror groups that formed between 1860 and 1950. A coding agent wrote the
+script that draws them. Each line is one group, from the year it formed to
+the year it ended. Each dot marks the place where it formed. Scroll through
+the years.
 
 :::{.cr-section .tour-figure}
 
@@ -431,7 +449,7 @@ Data: J. Tschantret, ["The old terrorism: a dataset,
 to 1950, as used in ["Class
 warfare"](https://doi.org/10.1080/10242694.2021.1940456) with T. Krieger and
 D. Meierrieks. The table behind the figure is
-[groups.csv](example/groups.csv). Groups that formed in one city are drawn
+[groups.csv](tour/groups.csv). Groups that formed in one city are drawn
 side by side. The script that prepares the figure computes every number in
 the steps above. It stops if one of them no longer holds.
 :::
@@ -447,7 +465,8 @@ Pipelines with R and Quarto*.
 * [Tour]{.ledger-label} **The paper of this tour**
 
   One file and its data, with the web page, the PDF and the Word file that
-  it renders to.
+  it renders to. The source also holds the script that makes the data from a
+  Spotify export.
 
   ::: {.ledger-links}
   [Web page](example/paper.html) | [PDF](example/paper.pdf) | [Word](example/paper.docx) | [Source](example/paper-source.zip)

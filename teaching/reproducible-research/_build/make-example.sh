@@ -1,19 +1,20 @@
 #!/usr/bin/env bash
 # The tour's example paper as rendered files, and the tour's pictures of it.
-# Run from the repository root, after make-tour-data.R has written
-# example/groups.csv:
+# Run from the repository root:
 #
 #   bash teaching/reproducible-research/_build/make-example.sh [folder]
+#
+# The paper reads example/spotify.csv, which example/spotify.R makes from a
+# Spotify export. The export is not in this repository; the table is.
 #
 # Without a folder the files go to their places, example/ and tour/. With one
 # they go there instead, to compare before replacing anything.
 #
 # The paper is rendered in a copy outside the website project: inside it
 # Quarto would treat the paper as a page of the site. Two variants are made
-# for the pictures only: the groups formed before 1914 (the tour's "one more
-# line") and the table the agent adds in the tour's task. That task is made
-# up; the variant holds what the agent's change and the reader's reply come
-# to.
+# for the pictures only: the years from 2020 (the tour's "one more line") and
+# the table the agent adds in the tour's task. That task is made up; the
+# variant holds what the agent's change and the reader's reply come to.
 #
 # Needs R with tidyverse and knitr, Quarto (with Typst), LibreOffice
 # (soffice), pdftoppm, Node with Playwright and Python with Pillow.
@@ -27,36 +28,40 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 mkdir -p "$work/v1" "$work/v2" "$work/v3" "$work/word" "$work/shots" "$dest_example" "$dest_tour"
-cp "$tour/example/paper.qmd" "$tour/example/groups.csv" "$work/v1/"
-cp "$tour/example/groups.csv" "$work/v2/"
-cp "$tour/example/groups.csv" "$work/v3/"
+cp "$tour/example/paper.qmd" "$tour/example/spotify.csv" "$work/v1/"
+cp "$tour/example/spotify.csv" "$work/v2/"
+cp "$tour/example/spotify.csv" "$work/v3/"
 
 python3 - "$work" <<'EOF'
 import sys
 work = sys.argv[1]
 base = open(f"{work}/v1/paper.qmd", encoding="utf-8").read()
 # v2: the sample changes, one more line
-old = 'groups <- read_csv("groups.csv")\n'
-new = 'groups <- read_csv("groups.csv") |>\n  filter(start < 1914)\n'
+old = 'spotify <- read_csv("spotify.csv")\n'
+new = 'spotify <- read_csv("spotify.csv") |>\n  filter(year(quarter) >= 2020)\n'
 assert base.count(old) == 1
 open(f"{work}/v2/paper.qmd", "w", encoding="utf-8").write(base.replace(old, new))
-# v3: what the agent adds in the tour's task, with the note asked for in the
-# reply. The chunk is the one the tour's panel of changed lines shows.
+# v3: what the agent adds in the tour's task, after the reader's reply: the
+# chunk of the tour's panel of changed lines, with the days the data cover in
+# place of 365, and the note asked for.
 add = '''
 ```{r}
 #| label: tbl-years
-#| tbl-cap: "Years active, by ideology"
-groups |>
-  group_by(ideology) |>
+#| tbl-cap: "Hours a day, by year"
+spotify |>
+  group_by(year = year(quarter),
+           kind) |>
   summarise(
-    years = mean(end - start,
-                 na.rm = TRUE)
+    hours = sum(hours) / sum(days),
+    .groups = "drop"
   ) |>
+  pivot_wider(names_from = kind,
+              values_from = hours) |>
   knitr::kable(digits = 1)
 ```
 
-@tbl-years gives the mean by ideology. It leaves out
-`r sum(is.na(groups$end))` group whose end year is unknown.
+@tbl-years gives the hours a day. 2014 and 2026 are not full years in the
+data: the table divides by the days they cover.
 '''
 open(f"{work}/v3/paper.qmd", "w", encoding="utf-8").write(base + add)
 EOF
@@ -96,7 +101,7 @@ def save(im, name, colors=96):
     print(name, im.size, os.path.getsize(f"{out}/{name}"), "bytes")
 
 save(Image.open(f"{shots}/v1.png").convert("RGB"), "paper-web.png")
-save(Image.open(f"{shots}/v2.png").convert("RGB"), "paper-web-1914.png")
+save(Image.open(f"{shots}/v2.png").convert("RGB"), "paper-web-2020.png")
 save(Image.open(f"{shots}/v3.png").convert("RGB"), "paper-web-agent.png")
 save(page("pdf", part=0.85), "paper-pdf.png")       # without the page number
 save(page("word"), "paper-word.png")
@@ -104,7 +109,7 @@ EOF
 
 cp "$work/v1/paper.html" "$work/v1/paper.pdf" "$work/v1/paper.docx" "$dest_example/"
 if [ "$dest_example" != "$tour/example" ]; then
-  cp "$tour/example/paper.qmd" "$tour/example/groups.csv" "$dest_example/"
+  cp "$tour/example/paper.qmd" "$tour/example/spotify.csv" "$tour/example/spotify.R" "$dest_example/"
 fi
-(cd "$dest_example" && rm -f paper-source.zip && zip -q -X paper-source.zip paper.qmd groups.csv)
+(cd "$dest_example" && rm -f paper-source.zip && zip -q -X paper-source.zip paper.qmd spotify.csv spotify.R)
 ls -l "$dest_example" "$dest_tour"
