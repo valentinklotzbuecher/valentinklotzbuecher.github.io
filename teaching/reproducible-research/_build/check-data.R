@@ -2,10 +2,11 @@
 #
 #   Rscript teaching/reproducible-research/_build/check-data.R
 #
-# The two tables are made by example/spotify.R from a Spotify export, which
-# is not in this repository. This script reads the tables as they are
-# committed. It stops if one of them holds more than it may, or if a number
-# on the page no longer holds. Needs base R only.
+# Two tables are made by example/spotify.R from a Spotify export, which is
+# not in this repository, and a third by _build/countries.py from that export
+# and a public catalogue. This script reads the tables as they are committed.
+# It stops if one of them holds more than it may, or if a number on the page
+# no longer holds. Needs base R only.
 
 tour <- "teaching/reproducible-research"
 
@@ -32,8 +33,16 @@ listening <- list(
   podcasts_2026_by_days = round(sum(spotify$hours[podcasts_2026]) /
                                   sum(spotify$days[podcasts_2026]), 1)
 )
+# the plot's reading in the first tour
+by_year <- function(kind) tapply(spotify$hours[spotify$kind == kind],
+                                 format(quarter[spotify$kind == kind], "%Y"), sum)
+rate <- spotify$hours / spotify$days
+listening$music_peak <- format(quarter[spotify$kind == "music"][which.max(rate[spotify$kind == "music"])], "%Y")
+listening$podcasts_ahead <- names(which(by_year("podcast") > by_year("music")))
 str(listening)
 stopifnot(
+  listening$music_peak == "2017",                        # "Music peaks in 2017"
+  identical(listening$podcasts_ahead, c("2025", "2026")),   # "In 2025 the podcasts overtake it"
   listening$first_quarter == "2014-04-01",   # "the data start in April 2014"
   substr(listening$last_day, 1, 7) == "2026-09",   # "and stop in September 2026"
   listening$years > 12, listening$years < 13,      # the paper's title: twelve years
@@ -85,5 +94,34 @@ stopifnot(
   rings$artists == 8235,                    # "By September 2026 there are 8,235"
   rings$first_three_share == 59,            # "the first three rings got 59% of all the hours"
   abs(rings$under_nine_minutes - 0.5) < 0.01   # "Half of the artists got less than nine minutes"
+)
+
+# --- example/countries.csv: hours of music by the artist's country ------------
+# The table may hold these four columns: a country's code and name, the
+# number of artists and their hours. No country with fewer than three
+# artists has a row of its own: the last row holds those together.
+# "NA" is Namibia here, not a missing value.
+countries <- read.csv(file.path(tour, "example/countries.csv"), na.strings = "",
+                      stringsAsFactors = FALSE)
+last <- nrow(countries)
+stopifnot(
+  identical(names(countries), c("code", "country", "artists", "hours")),
+  !anyNA(countries[-last, ]), is.na(countries$code[last]),
+  all(countries$artists[-last] >= 3),
+  !anyDuplicated(countries$code),
+  sum(countries$artists) <= nrow(artists)
+)
+map <- list(
+  countries = last - 1,
+  others = as.integer(sub(" .*", "", countries$country[last])),
+  share_of_music = round(100 * sum(countries$hours) / sum(spotify$hours[music])),
+  us_and_uk = round(100 * sum(countries$hours[countries$code %in% c("US", "GB")]) /
+                      sum(countries$hours))
+)
+str(map)
+stopifnot(
+  map$others == 39,              # "one row for the 39 other countries together"
+  map$share_of_music == 94,      # "a country for 94% of the hours of music"
+  map$us_and_uk == 73            # "The United States and the United Kingdom have 73% of those"
 )
 cat("All statements hold.\n")

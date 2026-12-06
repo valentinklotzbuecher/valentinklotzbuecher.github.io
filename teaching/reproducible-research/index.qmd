@@ -31,11 +31,15 @@ format:
         <script src="tour/tour.js"></script>
 ---
 
-You have taken a first course in R. You can open RStudio, read in a data set
-and draw a plot. Here is the next step, in three parts: write the paper
-itself in Quarto, keep it in Git and let a coding agent run R for you. The
-same three things make a report, slides, a thesis or a website. The example
-is small and my own: what I have played on Spotify since 2014. Scroll on.
+Spotify keeps a record of every play. I asked for mine: twelve years of music
+and podcasts. The task of this page is a small analysis of it. How much did I
+listen, to what, and how did that change?
+
+You can do this after a first course in R. You can open RStudio, read in a
+data set and draw a plot. The page takes the next steps along the way: it
+writes the paper itself in Quarto, keeps it in Git and lets a coding agent
+run R. The same steps make a report, slides, a thesis or a website. Scroll
+on.
 
 ## Write the paper in Quarto {#quarto}
 
@@ -51,6 +55,9 @@ Start with R as you know it: a script. It reads my hours of music and of
 podcasts by quarter. Then it draws them. @cr-script
 
 Run it. The plot appears in RStudio. @cr-plot
+
+It answers the first question. Music peaks in 2017. In 2025 the podcasts
+overtake it. @cr-plot
 
 Now the paper: one plain text file. The code of the script is in it, in two
 chunks. [@cr-file]{highlight="9,10,11,12,13,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34"}
@@ -250,9 +257,10 @@ walks through a first repository.
 
 ## Let an agent run R for you {#agents}
 
-A coding agent is an AI assistant that works on the files of a project. It
-reads them, changes them and runs the code. With the project on GitHub it
-does not need your computer for that.
+The next question is how many hours a day that was, year by year. This time
+a coding agent does the work. A coding agent is an AI assistant that works on
+the files of a project. It reads them, changes them and runs the code. With
+the project on GitHub it does not need your computer for that.
 
 :::{.cr-section}
 
@@ -435,10 +443,10 @@ has [one to adapt](https://github.com/valentinklotzbuecher/ufr_thesis/blob/maste
 
 A page made with Quarto is a web page, so it can hold whatever a browser can
 run. Quarto has [chunks for JavaScript](https://quarto.org/docs/interactive/ojs/)
-as it has for R. The figure below is one. It draws the same Spotify history
-once more, with a script that a coding agent wrote. Every dot is an artist,
-as large as the hours I gave it. The artists first played in one year form a
-ring around those of the years before. Scroll through the years.
+as it has for R. The figure below is one, drawn by a script that a coding
+agent wrote. It turns to the question of what I listened to. Every dot is an
+artist, as large as the hours I gave it. The artists first played in one year
+form a ring around those of the years before. Scroll through the years.
 
 :::{.cr-section .tour-figure}
 
@@ -488,13 +496,36 @@ sent nowhere.
 ringsFigure(artists)
 ```
 
+Where does the music come from? The export names an artist but no country.
+[MusicBrainz](https://musicbrainz.org/), a public catalogue of music, has one
+for most artists. Its tables can be downloaded whole, so nothing about my
+listening was sent to it. It gives a country for 94% of the hours of music.
+The United States and the United Kingdom have 73% of those.
+
+```{ojs}
+//| echo: false
+//| output: false
+// The map's shapes and its countries, made by _build/make-map.R
+world = FileAttachment("tour/world.json").json()
+```
+
+```{ojs}
+//| echo: false
+// The map, with its two views
+mapFigure(world)
+```
+
 ::: {.tour-note}
-Data: my Spotify history once more, as the table
+Data: my Spotify history once more. The rings draw the table
 [artists.csv](example/artists.csv). It has one row for each artist and no
 names: the year of the first play of 30 seconds or more, and the hours in
-all. Within a ring the artists with the most hours come first. A script
-computes every number in the steps above. It stops if one of them no longer
-holds.
+all. Within a ring the artists with the most hours come first. The map draws
+[countries.csv](example/countries.csv): one row for each country with at
+least three artists, and one row for the 39 other countries together. A
+country is the one that MusicBrainz, whose data are in the public domain,
+gives for an artist of that name. Where several artists share a name, the
+one it knows most about is taken. That is sometimes the wrong one. A script
+computes every number in this part. It stops if one of them no longer holds.
 :::
 
 ## Examples {#examples}
