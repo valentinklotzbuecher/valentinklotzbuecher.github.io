@@ -47,19 +47,22 @@ in the results when the file is rendered.
 
 :::{.cr-section}
 
-Here is a small paper, complete: one plain text file. @cr-file
+Start with R as you know it: a script. It reads my hours of music and of
+podcasts by quarter. Then it draws them. @cr-script
+
+Run it. The plot appears in RStudio. @cr-plot
+
+Now the paper: one plain text file. The code of the script is in it, in two
+chunks. [@cr-file]{highlight="9,10,11,12,13,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34"}
 
 The settings come first. `format: html` asks for a web page. [@cr-file]{highlight="1-7"}
 
-Then the R you know. This chunk reads the data, as a script would: my hours
-of music and of podcasts, quarter by quarter. [@cr-file]{highlight="9-13"}
-
-A number in the text is computed, not typed. [@cr-file]{highlight="15-16"}
+Then the text. A number in it is computed, not typed. [@cr-file]{highlight="15-16"}
 
 The figure is drawn where it belongs. So is the table. Neither is saved to
-a file and pasted in. [@cr-file]{highlight="20-36"}
+a file and pasted in. [@cr-file]{highlight="20-43"}
 
-The text refers to them by name. Quarto does the numbering. [@cr-file]{highlight="17-18"}
+The text refers to them by name. Quarto does the numbering. [@cr-file]{highlight="17,18,21,37"}
 
 Click *Render* in RStudio. R runs the code and the paper appears as a web
 page. @cr-web
@@ -68,12 +71,35 @@ Change `html` to `typst` in the settings. The same file is now a PDF. @cr-pdf
 
 Or to `docx`, for the co-author who works in Word. @cr-word
 
-Slides, a thesis and a website are written the same way. This page belongs
-to one. @cr-slides
+More formats are one word away. A thesis, a book and a website are several
+such files: this page belongs to one. @cr-formats
 
 Now someone asks for the years from 2020 only. It takes one more line. [@cr-file-2]{highlight="12-13"}
 
 Render again. The number, the figure and the table have followed. @cr-web-2
+
+:::{#cr-script}
+```{.r filename="plot.R"}
+library(tidyverse)
+spotify <- read_csv("spotify.csv")
+
+ggplot(spotify,
+       aes(quarter, hours / days,
+           colour = kind)) +
+  geom_line(linewidth = 0.8) +
+  scale_colour_manual(
+    values = c("#7040A0", "#008C9E")
+  ) +
+  labs(x = NULL, y = "Hours a day",
+       colour = NULL) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "top")
+```
+:::
+
+:::{#cr-plot}
+![](tour/plot.png){fig-alt="The plot the script draws: hours a day by quarter, with a line for music and a line for podcasts."}
+:::
 
 :::{#cr-file}
 ````{.markdown filename="paper.qmd"}
@@ -98,11 +124,18 @@ The data cover
 
 ```{{r}}
 #| label: fig-hours
-#| fig-cap: "Hours a day"
+#| fig-cap: "Music and podcasts"
 ggplot(spotify,
        aes(quarter, hours / days,
            colour = kind)) +
-  geom_line()
+  geom_line(linewidth = 0.8) +
+  scale_colour_manual(
+    values = c("#7040A0", "#008C9E")
+  ) +
+  labs(x = NULL, y = "Hours a day",
+       colour = NULL) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "top")
 ```
 
 ```{{r}}
@@ -128,8 +161,16 @@ spotify |>
 [![](tour/paper-word.png){fig-alt="The same paper as a Word document."}](example/paper.docx)
 :::
 
-:::{#cr-slides}
-[![](tour/slides.png){fig-alt="A slide with a plot of estimated coefficients and their confidence intervals."}](slides/interpreting-estimates.html)
+:::{#cr-formats}
+```{.default filename="format:"}
+html        a web page
+typst       a PDF
+pdf         a PDF, by LaTeX
+docx        a Word file
+pptx        PowerPoint slides
+revealjs    slides in the browser
+dashboard   a dashboard
+```
 :::
 
 :::{#cr-file-2}
@@ -156,11 +197,18 @@ The data cover
 
 ```{{r}}
 #| label: fig-hours
-#| fig-cap: "Hours a day"
+#| fig-cap: "Music and podcasts"
 ggplot(spotify,
        aes(quarter, hours / days,
            colour = kind)) +
-  geom_line()
+  geom_line(linewidth = 0.8) +
+  scale_colour_manual(
+    values = c("#7040A0", "#008C9E")
+  ) +
+  labs(x = NULL, y = "Hours a day",
+       colour = NULL) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "top")
 ```
 
 ```{{r}}

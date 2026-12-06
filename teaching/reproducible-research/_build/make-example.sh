@@ -16,6 +16,10 @@
 # the table the agent adds in the tour's task. That task is made up; the
 # variant holds what the agent's change and the reader's reply come to.
 #
+# The tour begins with the paper's code as a plain R script and the plot it
+# draws. That script is taken out of the paper here, so the two cannot
+# differ, and the tour's page must show it word for word.
+#
 # Needs R with tidyverse and knitr, Quarto (with Typst), LibreOffice
 # (soffice), pdftoppm, Node with Playwright and Python with Pillow.
 set -euo pipefail
@@ -27,15 +31,24 @@ dest_tour="${1:-$tour/tour}"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-mkdir -p "$work/v1" "$work/v2" "$work/v3" "$work/word" "$work/shots" "$dest_example" "$dest_tour"
+mkdir -p "$work/v1" "$work/v2" "$work/v3" "$work/plot" "$work/word" "$work/shots" "$dest_example" "$dest_tour"
 cp "$tour/example/paper.qmd" "$tour/example/spotify.csv" "$work/v1/"
 cp "$tour/example/spotify.csv" "$work/v2/"
 cp "$tour/example/spotify.csv" "$work/v3/"
+cp "$tour/example/spotify.csv" "$work/plot/"
 
-python3 - "$work" <<'EOF'
-import sys
-work = sys.argv[1]
+python3 - "$work" "$tour/index.qmd" <<'EOF'
+import re, sys
+work, page = sys.argv[1], sys.argv[2]
 base = open(f"{work}/v1/paper.qmd", encoding="utf-8").read()
+# The script of the tour's first step: the code of the paper's first two
+# chunks, without their options
+chunks = re.findall(r"```\{r\}\n(.*?)```", base, flags=re.S)
+code = lambda chunk: "\n".join(l for l in chunk.splitlines() if not l.startswith("#|"))
+script = code(chunks[0]) + "\n\n" + code(chunks[1]) + "\n"
+assert script.startswith("library(tidyverse)") and "ggplot(" in script
+assert script in open(page, encoding="utf-8").read(), "the tour's page does not show this script"
+open(f"{work}/plot/plot.R", "w", encoding="utf-8").write(script)
 # v2: the sample changes, one more line
 old = 'spotify <- read_csv("spotify.csv")\n'
 new = 'spotify <- read_csv("spotify.csv") |>\n  filter(year(quarter) >= 2020)\n'
@@ -75,6 +88,10 @@ for v in v2 v3; do
   (cd "$work/$v" && quarto render paper.qmd --to html -M embed-resources:true)
 done
 
+# The plot as the script alone draws it
+(cd "$work/plot" &&
+  Rscript -e 'png("plot.png", width = 1300, height = 900, res = 200); source("plot.R", print.eval = TRUE); invisible(dev.off())' > /dev/null 2>&1)
+
 # Pictures: the web pages by headless Chromium, the first page of the PDF and
 # of the Word file (through LibreOffice) by pdftoppm
 soffice --headless --convert-to pdf --outdir "$work/word" "$work/v1/paper.docx" > /dev/null
@@ -82,10 +99,10 @@ node "$build/shots.js" "$work"
 pdftoppm -r 150 -png -f 1 -l 1 "$work/v1/paper.pdf" "$work/shots/pdf"
 pdftoppm -r 150 -png -f 1 -l 1 "$work/word/paper.pdf" "$work/shots/word"
 
-python3 - "$work/shots" "$dest_tour" <<'EOF'
+python3 - "$work/shots" "$dest_tour" "$work/plot/plot.png" <<'EOF'
 import os, sys
 from PIL import Image, ImageChops
-shots, out = sys.argv[1], sys.argv[2]
+shots, out, plot = sys.argv[1], sys.argv[2], sys.argv[3]
 
 def page(prefix, part=1.0, margin=70):
     """A page at its full width, cut to what is printed on it."""
@@ -100,6 +117,7 @@ def save(im, name, colors=96):
     q.save(f"{out}/{name}", optimize=True)
     print(name, im.size, os.path.getsize(f"{out}/{name}"), "bytes")
 
+save(Image.open(plot).convert("RGB"), "plot.png")
 save(Image.open(f"{shots}/v1.png").convert("RGB"), "paper-web.png")
 save(Image.open(f"{shots}/v2.png").convert("RGB"), "paper-web-2020.png")
 save(Image.open(f"{shots}/v3.png").convert("RGB"), "paper-web-agent.png")
