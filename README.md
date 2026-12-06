@@ -8,9 +8,10 @@ Source of my website, <https://valentinklotzbuecher.github.io>, built with
   Quarto and coding agents*, with its example paper (`example/`), its figure
   (`tour/`) and the examples from the seminar *Reproducible Research
   Pipelines with R and Quarto*. The home page links to it under Resources.
-  The paper's data are my Spotify history as hours by quarter
-  (`example/spotify.csv`); `example/spotify.R` makes that table from an
-  export, which is not in this repository
+  Its data are my Spotify history as two small tables in `example/`: hours
+  by quarter (`spotify.csv`) and one row for each artist without the name
+  (`artists.csv`). `example/spotify.R` makes them from an export, which is
+  not in this repository
 - `theme-light.scss`, `theme-dark.scss`: the design
 - `fonts/`: the two typefaces, served with the site
 

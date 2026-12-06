@@ -387,39 +387,34 @@ has [one to adapt](https://github.com/valentinklotzbuecher/ufr_thesis/blob/maste
 
 A page made with Quarto is a web page, so it can hold whatever a browser can
 run. Quarto has [chunks for JavaScript](https://quarto.org/docs/interactive/ojs/)
-as it has for R. The figure below is one. Its data come from my research: 173
-terror groups that formed between 1860 and 1950. A coding agent wrote the
-script that draws them. Each line is one group, from the year it formed to
-the year it ended. Each dot marks the place where it formed. Scroll through
-the years.
+as it has for R. The figure below is one. It draws the same Spotify history
+once more, with a script that a coding agent wrote. Every dot is an artist,
+as large as the hours I gave it. The artists first played in one year form a
+ring around those of the years before. Scroll through the years.
 
 :::{.cr-section .tour-figure}
 
-The data begin in the 1860s. Each new group adds a dot to the map and a line
-to the chart. [@cr-groups]{year="1862" view="world"}
+It starts in 2014 with 124 artists. They are the centre. [@cr-rings]{year="2014"}
 
-By 1899, 43 groups have formed: twelve in Russia, eight in the United States
-and eight in the Ottoman Empire. [@cr-groups]{year="1899" view="world"}
+Each year lays a ring around the last. By the end of 2016 there are 1,948
+artists. [@cr-rings]{year="2016"}
 
-1905 is the busiest year. Twelve groups form, eight of them in Russia. [@cr-groups]{year="1905" view="europe" mark="1905"}
+2017 is the year with the most music. It adds 1,093 artists. [@cr-rings]{year="2017" mark="2017"}
 
-In 1907, twenty anarchist and leftist groups are active at once. It is
-their peak. [@cr-groups]{year="1907" view="europe"}
+Then the rings get thinner. 2021 adds 246, the fewest of any full year. [@cr-rings]{year="2021" mark="2021"}
 
-After 1913 the mix changes. Of the 70 groups still to come, 46 are neither
-anarchist nor leftist. [@cr-groups]{year="1914" view="world"}
+2023 is wide again: 994 new artists. [@cr-rings]{year="2023" mark="2023"}
 
-1931: nine new groups, six of them in Shanghai. [@cr-groups]{year="1931" view="asia" mark="1931"}
+By September 2026 there are 8,235. The large dots sit near the centre: the
+first three rings got 59% of all the hours. [@cr-rings]{year="2026" mark="2014,2015,2016"}
 
-The last group in the data forms in 1950. Nine are still active that year. [@cr-groups]{year="1950" view="world"}
+Most dots are small. Half of the artists got less than nine minutes. [@cr-rings]{year="2026"}
 
-The last line ends in 1969. [@cr-groups]{year="1970" view="world"}
-
-:::{#cr-groups}
+:::{#cr-rings}
 ```{ojs}
 //| echo: false
-// The figure in the tour. groupsFigure() is in tour/tour.js
-story = groupsFigure(groups, {story: true})
+// The figure in the tour. ringsFigure() is in tour/tour.js
+story = ringsFigure(artists, {story: true})
 ```
 :::
 
@@ -428,30 +423,30 @@ story = groupsFigure(groups, {story: true})
 ```{ojs}
 //| echo: false
 //| output: false
-// The data, made by _build/make-tour-data.R
-groups = FileAttachment("tour/old-terror.json").json()
+// The table, made by example/spotify.R. It is read as text: the script of
+// the figure takes it apart itself
+artists = FileAttachment("example/artists.csv").text()
 // closeread says how far the reader has scrolled: the figure follows
 following = story.follow(crTriggerIndex, crTriggerProgress)
 ```
 
-Now it is yours. Play the years, pick an ideology or a region, tap a line.
+Now it is yours. Play the years or tap a ring. If you have run the script on
+your own export, open your `artists.csv` here. It is read in your browser and
+sent nowhere.
 
 ```{ojs}
 //| echo: false
 // The reader's copy, with its controls
-groupsFigure(groups)
+ringsFigure(artists)
 ```
 
 ::: {.tour-note}
-Data: J. Tschantret, ["The old terrorism: a dataset,
-1860&ndash;1969"](https://doi.org/10.1080/03050629.2019.1649259),
-*International Interactions* 45(5), 2019. These are the 173 groups formed up
-to 1950, as used in ["Class
-warfare"](https://doi.org/10.1080/10242694.2021.1940456) with T. Krieger and
-D. Meierrieks. The table behind the figure is
-[groups.csv](tour/groups.csv). Groups that formed in one city are drawn
-side by side. The script that prepares the figure computes every number in
-the steps above. It stops if one of them no longer holds.
+Data: my Spotify history once more, as the table
+[artists.csv](example/artists.csv). It has one row for each artist and no
+names: the year of the first play of 30 seconds or more, and the hours in
+all. Within a ring the artists with the most hours come first. A script
+computes every number in the steps above. It stops if one of them no longer
+holds.
 :::
 
 ## Examples {#examples}
@@ -466,7 +461,7 @@ Pipelines with R and Quarto*.
 
   One file and its data, with the web page, the PDF and the Word file that
   it renders to. The source also holds the script that makes the data from a
-  Spotify export.
+  Spotify export, for the paper and for the figure above.
 
   ::: {.ledger-links}
   [Web page](example/paper.html) | [PDF](example/paper.pdf) | [Word](example/paper.docx) | [Source](example/paper-source.zip)

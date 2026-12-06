@@ -3,15 +3,15 @@
    1. A code panel is a window on its file: it scrolls to the lines a step of
       the story points at.
    2. A tall picture is a window on its page: it scrolls with the reader.
-   3. groupsFigure() draws the figure of the terror groups, 1860 to 1969: one
-      dot where a group formed and one line for the years it lasted. The
-      Observable chunks at the end of the page call it. They hand it the data
-      (tour/old-terror.json, made by _build/make-tour-data.R) and, in the
-      story, tell it when the reader has scrolled.
+   3. ringsFigure() draws the figure of the last part: every artist of the
+      example's Spotify history as a dot, in rings by the year of the first
+      play. The Observable chunks at the end of the page call it. They hand
+      it the table (example/artists.csv, made by example/spotify.R) and, in
+      the story, tell it when the reader has scrolled.
 
    The sizes and colours are in the theme files ("Scrollytelling"): this
    script measures the boxes it is given and draws into them. It is loaded at
-   the end of the page and without `defer`, so that groupsFigure exists when
+   the end of the page and without `defer`, so that ringsFigure exists when
    the chunks run. */
 (function () {
   'use strict';
@@ -171,17 +171,6 @@
   // ------------------------------------------------------------------------
   // 3. The figure
   // ------------------------------------------------------------------------
-  var SVG = 'http://www.w3.org/2000/svg';
-  var FROM = 1860, TO = 1970;               // the years on the axis
-  var KIND = { a: 'anarchist', l: 'leftist', n: 'nationalist', r: 'rightist',
-               g: 'religious', o: 'other' };
-
-  function svg(name, attrs, parent) {
-    var e = document.createElementNS(SVG, name);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e);
-    return e;
-  }
   function tag(name, cls, parent, text) {
     var e = document.createElement(name);
     if (cls) e.className = cls;
@@ -189,301 +178,220 @@
     if (parent) parent.appendChild(e);
     return e;
   }
-  // The three colours of the figure: the two ideologies the paper is about,
-  // and all the others in one grey
-  function hue(g) { return g.i === 'a' ? 'a' : g.i === 'l' ? 'l' : 'x'; }
+  function count(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ','); }
 
-  // groupsFigure(data) is the reader's copy, with its controls.
-  // groupsFigure(data, { story: true }) is the copy in the tour: it has no
+  // The angle between two seats of a sunflower
+  var GOLDEN = Math.PI * (3 - Math.sqrt(5));
+
+  // The table as text: a line with the names of its columns, then one line
+  // for each artist. Gives the rows in the figure's order (year, then the
+  // most hours first), or null if this is not the table.
+  function readTable(text) {
+    var lines = String(text).split(/\r?\n/).filter(function (l) { return l.trim() !== ''; });
+    if (lines.length < 2) return null;
+    var names = lines[0].split(',').map(function (s) { return s.trim().replace(/^"|"$/g, ''); });
+    var iy = names.indexOf('first_year'), ih = names.indexOf('hours');
+    if (iy < 0 || ih < 0) return null;
+    var rows = [];
+    for (var i = 1; i < lines.length; i++) {
+      var cells = lines[i].split(',');
+      var y = +cells[iy], h = +cells[ih];
+      if (!isFinite(y) || !isFinite(h) || Math.floor(y) !== y || y < 2000 || y > 2100 || h < 0) return null;
+      rows.push([y, h]);
+    }
+    rows.sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; });
+    return rows;
+  }
+
+  // ringsFigure(table) is the reader's copy, with its controls.
+  // ringsFigure(table, { story: true }) is the copy in the tour: it has no
   // controls and takes its year from the reader's place in the tour, each
   // time its follow() is called.
-  function groupsFigure(data, options) {
+  function ringsFigure(table, options) {
     var story = !!(options && options.story);
-    var groups = data.groups, N = groups.length;
-    var LAST = data.facts.last_end;         // the year the last group ended
-    var year = story ? FROM : TO;
-    var cam = null;                // the map's view box: x, y, width, height
-    var camName = 'world';
-    var picked = -1, marked = null;
-    var W = 0, linesH = 0, rowH = 0, axisH = 22;
-    var mapW = 0, mapH = 0, unit = 0, dotR = 3, ring = 1.5;
-
     var root = tag('div', 'ot-fig ' + (story ? 'ot-story' : 'ot-free'));
-
-    // --- the parts. Head, key, controls and map share a box: on a wide
-    // screen the reader's copy puts the lines beside it
-    var side = tag('div', 'ot-side', root);
-    var head = tag('div', 'ot-head', side);
+    var head = tag('div', 'ot-head', root);
     var yearEl = tag('span', 'ot-year', head);
     var countEl = tag('span', 'ot-count', head);
-    var key = tag('div', 'ot-key', side);
-    [['a', 'anarchist'], ['l', 'leftist'], ['x', 'all other']].forEach(function (k) {
-      var item = tag('span', 'ot-key-item ot-key-' + k[0], key);
-      tag('i', '', item);
-      item.appendChild(document.createTextNode(k[1]));
-    });
     // The reader's controls sit above what they change
-    var controls = story ? null : tag('div', 'ot-controls', side);
-
-    var map = svg('svg', { 'class': 'ot-map', role: 'img',
-                           'aria-label': 'Map of the world with one dot where each group formed' }, side);
-    svg('path', { 'class': 'ot-land', d: data.land }, map);
-    var dotLayer = svg('g', {}, map);
-
-    var chart = svg('svg', { 'class': 'ot-lines', role: 'img', tabindex: '0',
-                             'aria-label': 'One line for each group, from the year it formed to the year it ended. ' +
-                                           'The arrow keys step through the groups.' }, root);
-    var axis = svg('g', { 'class': 'ot-axis' }, chart);
-    var lineLayer = svg('g', {}, chart);
-    var now = svg('line', { 'class': 'ot-now' }, chart);
-
+    var controls = story ? null : tag('div', 'ot-controls', root);
+    var canvas = tag('canvas', 'ot-rings', root);
+    canvas.setAttribute('role', 'img');
+    if (!story) canvas.tabIndex = 0;
     var read = tag('div', 'ot-read', root);
     read.setAttribute('aria-live', 'polite');
-    var HINT = story ? '' : 'Point at a line or a dot, or tap it.';
+    var HINT = story ? '' : 'Point at a ring, or tap it.';
     read.textContent = HINT;
 
-    var lines = [], dots = [], shown = [], ended = [], x2 = [], grow = [], fan = [];
-    var seen = {};
-    groups.forEach(function (g) {
-      var cls = ' ot-' + hue(g);
-      lines.push(svg('line', { 'class': 'ot-line' + cls }, lineLayer));
-      dots.push(g.x == null ? null
-        : svg('circle', { 'class': 'ot-dot' + cls, cx: g.x, cy: g.y, r: 1 }, dotLayer));
-      shown.push(true); ended.push(false); x2.push(-1); grow.push(-1);
-      // Groups that formed in one city would lie on one spot. Each takes the
-      // next seat of a sunflower around it, in the order the groups formed.
-      var seat = g.x == null ? 0 : (seen[g.x + ' ' + g.y] = (seen[g.x + ' ' + g.y] || 0) + 1) - 1;
-      fan.push([Math.sqrt(seat) * Math.cos(seat * 2.39996), Math.sqrt(seat) * Math.sin(seat * 2.39996)]);
-    });
-
-    // --- geometry
-    function X(y) { return 8 + (y - FROM) / (TO - FROM) * (W - 20); }
-    function Y(i) { return linesH - axisH - 4 - (i + 0.5) * rowH; }   // the first group at the bottom
-
-    // The boxes are sized by the stylesheet; measure them and draw to fit
-    function layout() {
-      W = chart.clientWidth; linesH = chart.clientHeight;
-      mapW = map.clientWidth; mapH = map.clientHeight;
-      if (!W || !linesH || !mapW || !mapH) return false;
-      chart.setAttribute('viewBox', '0 0 ' + W + ' ' + linesH);
-      rowH = (linesH - axisH - 8) / N;
-      lineLayer.style.strokeWidth = clamp(rowH * 0.66, 0.9, 2.4);
-      dotR = clamp(mapW / 150, 2.2, 4);
-      ring = mapW < 420 ? 1 : 1.5;
-      unit = 0;                                   // the dots are placed again
-
-      while (axis.firstChild) axis.removeChild(axis.firstChild);
-      var every = W < 520 ? 20 : 10;
-      for (var y = FROM; y <= TO; y += 10) {
-        svg('line', { x1: X(y), x2: X(y), y1: 2, y2: linesH - axisH, 'class': 'ot-grid' }, axis);
-        if ((y - FROM) % every === 0 && y < TO) {
-          svg('text', { x: X(y), y: linesH - 6, 'text-anchor': y === FROM ? 'start' : 'middle' }, axis)
-            .textContent = y;
-        }
-      }
-      groups.forEach(function (g, i) {
-        var l = lines[i];
-        l.setAttribute('x1', X(g.s)); l.setAttribute('y1', Y(i)); l.setAttribute('y2', Y(i));
-        x2[i] = -1;
+    // --- the data. Every artist has a seat on a sunflower, in the order of
+    // the table: the seats of one year form a ring around the years before.
+    var N = 0, FROM = 0, TO = 0, total = 0;
+    var years = [], added = [], upTo = [], hoursOf = [];   // per year
+    var X = [], Y = [], S = [], ringOf = [], bySize = [];  // per artist
+    function load(rows) {
+      N = rows.length;
+      FROM = rows[0][0]; TO = rows[N - 1][0];
+      years = []; added = []; upTo = []; hoursOf = [];
+      for (var y = FROM; y <= TO; y++) { years.push(y); added.push(0); upTo.push(0); hoursOf.push(0); }
+      X = new Float32Array(N); Y = new Float32Array(N); S = new Float32Array(N);
+      ringOf = new Uint8Array(N);
+      total = 0;
+      rows.forEach(function (r, n) {
+        var k = r[0] - FROM, far = Math.sqrt((n + 0.5) / N), turn = n * GOLDEN;
+        X[n] = far * Math.cos(turn); Y[n] = far * Math.sin(turn);
+        S[n] = Math.sqrt(r[1]);
+        ringOf[n] = k; added[k] += 1; hoursOf[k] += r[1]; total += r[1];
       });
-      now.setAttribute('y1', 0); now.setAttribute('y2', linesH - axisH);
+      for (var i = 0, sum = 0; i < years.length; i++) { sum += added[i]; upTo[i] = sum; }
+      // The large dots are drawn first, the largest at the bottom
+      bySize = [];
+      for (var n = 0; n < N; n++) bySize.push(n);
+      bySize.sort(function (a, b) { return S[b] - S[a]; });
+      canvas.setAttribute('aria-label', 'Every artist as a dot, as large as its hours, in rings by the year ' +
+        'of the first play: ' + count(N) + ' artists, ' + FROM + ' to ' + TO + '.');
+    }
+
+    // --- what is shown. `at` is a year: the disc holds the rings up to it.
+    // Between two years the next ring is on its way, seat by seat.
+    var at = 0, marks = null, picked = -1;
+    function shown() {
+      var f = clamp(at, FROM - 1, TO), whole = Math.floor(f), i = whole - FROM;
+      var base = i < 0 ? 0 : upTo[i];
+      var next = i + 1 < years.length ? upTo[i + 1] : base;
+      return base + (next - base) * (f - whole);
+    }
+    function lit(k) {
+      if (picked >= 0) return k === picked;
+      return !marks || marks[years[k]] === true;
+    }
+
+    // --- drawing. The colours are the theme's: they are read off the figure.
+    var W = 0, ink = null;
+    function colours() {
+      var css = getComputedStyle(root);
+      var get = function (name) { return css.getPropertyValue(name).trim(); };
+      ink = { a: get('--ot-a'), b: get('--ot-b'), plate: get('--ot-plate'),
+              text: get('--ot-ink'), edge: get('--ot-edge') };
+    }
+    function draw() {
+      if (!W || !N) return;
+      if (!ink || !ink.a) colours();
+      var dpr = Math.min(window.devicePixelRatio || 1, 3);
+      var px = Math.round(W * dpr);
+      if (canvas.width !== px) { canvas.width = px; canvas.height = px; }
+      var ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, W);
+      var c = W / 2, R = W / 2 - 3, M = shown();
+      // A dot's area is its artist's hours. All dots together cover a fifth
+      // of the disc, whatever the table.
+      var K = R * Math.sqrt(0.2 / (total || 1)), least = Math.max(0.5, R * 0.0026), most = R * 0.07;
+      var dim = marks != null || picked >= 0;
+
+      // the rim of the whole disc, which shows the room to be filled, and
+      // the edge of each ring that is complete
+      ctx.lineWidth = 1; ctx.strokeStyle = ink.edge;
+      ctx.beginPath(); ctx.arc(c, c, R, 0, 2 * Math.PI); ctx.stroke();
+      years.forEach(function (y, k) {
+        if (upTo[k] > M + 0.5) return;
+        ctx.beginPath(); ctx.arc(c, c, R * Math.sqrt(upTo[k] / N), 0, 2 * Math.PI); ctx.stroke();
+      });
+
+      // the large dots, each ringed in the plate's colour
+      var SMALL = 1.3;                 // below this radius a square reads as a dot
+      ctx.lineWidth = 0.8; ctx.strokeStyle = ink.plate;
+      for (var j = 0; j < N; j++) {
+        var n = bySize[j], r = Math.min(K * S[n], most);
+        if (r < SMALL) break;
+        if (n >= M) continue;
+        var k = ringOf[n];
+        ctx.globalAlpha = dim && !lit(k) ? 0.2 : 1;
+        ctx.fillStyle = k % 2 ? ink.b : ink.a;
+        ctx.beginPath(); ctx.arc(c + R * X[n], c + R * Y[n], r, 0, 2 * Math.PI);
+        ctx.fill(); ctx.stroke();
+      }
+      // the small ones on top, ring by ring
+      var ring = -1, upto = Math.min(N, Math.floor(M));
+      for (n = 0; n < upto; n++) {
+        r = K * S[n];
+        if (r >= SMALL) continue;
+        if (ringOf[n] !== ring) {
+          ring = ringOf[n];
+          ctx.globalAlpha = dim && !lit(ring) ? 0.2 : 1;
+          ctx.fillStyle = ring % 2 ? ink.b : ink.a;
+        }
+        if (r < least) r = least;
+        ctx.fillRect(c + R * X[n] - r, c + R * Y[n] - r, 2 * r, 2 * r);
+      }
+      ctx.globalAlpha = 1;
+
+      // the years, up the middle, where there is room for one
+      ctx.font = '500 11px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round'; ctx.lineWidth = 3.5; ctx.strokeStyle = ink.plate; ctx.fillStyle = ink.text;
+      var placed = [];
+      var room = function (mid, gap) {
+        return placed.every(function (p) { return Math.abs(p - mid) >= gap; });
+      };
+      var label = function (k, gap) {
+        var inner = k ? upTo[k - 1] : 0;
+        if (inner >= M || !added[k]) return;
+        if (!k && M <= upTo[0] + 0.5) return;          // the head names the first year
+        var mid = k ? R * (Math.sqrt(inner / N) + Math.sqrt(Math.min(upTo[k], M) / N)) / 2 : 0;
+        if (!room(mid, gap)) return;
+        placed.push(mid);
+        ctx.strokeText(String(years[k]), c, c - mid); ctx.fillText(String(years[k]), c, c - mid);
+      };
+      label(0, 0);
+      if (dim) years.forEach(function (y, k) { if (lit(k)) label(k, 12); });
+      years.forEach(function (y, k) { label(k, 17); });
+
+      var whole = clamp(Math.ceil(at - 1e-6), FROM, TO);
+      yearEl.textContent = String(whole);
+      countEl.textContent = count(M) + (Math.round(M) === 1 ? ' artist' : ' artists');
+    }
+
+    // --- one ring, named
+    function name(k) {
+      read.textContent = '';
+      if (k < 0) { read.textContent = HINT; return; }
+      tag('strong', '', read, String(years[k]));
+      var share = total ? Math.round(hoursOf[k] / total * 100) : 0;
+      read.appendChild(document.createTextNode(' · ' + count(added[k]) + (added[k] === 1 ? ' artist' : ' artists') +
+        ' first played · ' + count(hoursOf[k]) + ' hours in all, ' + share + '% of the total'));
+    }
+    function pick(k) {
+      if (k === picked) return;
+      picked = k; name(k); draw();
+    }
+    function ringAt(ev) {
+      var box = canvas.getBoundingClientRect();
+      var dx = ev.clientX - box.left - W / 2, dy = ev.clientY - box.top - W / 2;
+      var far = Math.sqrt(dx * dx + dy * dy) / (W / 2 - 3);
+      if (far > 1.02) return -1;
+      var n = Math.min(1, far * far) * N;
+      if (n > shown()) return -1;
+      for (var k = 0; k < years.length; k++) if (n <= upTo[k] && added[k]) return k;
+      return -1;
+    }
+
+    function size() {
+      var w = canvas.clientWidth;
+      if (!w) return false;
+      W = w; colours();
       return true;
     }
 
-    // The view box that shows a region at the map's present shape
-    function fit(name) {
-      var b = data.views[name], shape = mapW / mapH;
-      var w = b[2] - b[0], h = b[3] - b[1];
-      if (w / h < shape) w = h * shape; else h = w / shape;
-      w *= 1.05; h *= 1.05;
-      return [(b[0] + b[2]) / 2 - w / 2, (b[1] + b[3]) / 2 - h / 2, w, h];
-    }
-    function between(a, b, t) {
-      if (t <= 0) return a;
-      if (t >= 1) return b;
-      // widths in equal ratios, so that zooming in and out looks even
-      var w = a[2] * Math.pow(b[2] / a[2], t), h = a[3] * Math.pow(b[3] / a[3], t);
-      var cx = (a[0] + a[2] / 2) + ((b[0] + b[2] / 2) - (a[0] + a[2] / 2)) * t;
-      var cy = (a[1] + a[3] / 2) + ((b[1] + b[3] / 2) - (a[1] + a[3] / 2)) * t;
-      return [cx - w / 2, cy - h / 2, w, h];
-    }
-    // A dot keeps its size on the screen whatever the map shows: its place
-    // and radius are set in the map's units each time the view changes. The
-    // dots of one city move apart as the map zooms in on it. A group is drawn
-    // larger while it is new, picked or marked.
-    var spread = 0;
-    function place(i) {
-      var d = dots[i];
-      if (!d) return;
-      var g = groups[i];
-      var k = i === picked ? 1.8 : (marked != null && g.s === marked) ? 1.35 : 1;
-      if (grow[i] > 0) k = Math.max(k, 1 + 0.6 * grow[i]);
-      d.setAttribute('r', ((dotR + ring / 2) * k * unit).toFixed(3));
-      d.setAttribute('cx', (g.x + fan[i][0] * spread * unit).toFixed(2));
-      d.setAttribute('cy', (g.y + fan[i][1] * spread * unit).toFixed(2));
-    }
-    // where a dot is on the screen, for the pointer
-    function seat(i, box) {
-      var g = groups[i];
-      return [(g.x - cam[0]) / cam[2] * box.width + fan[i][0] * spread,
-              (g.y - cam[1]) / cam[3] * box.height + fan[i][1] * spread];
-    }
-    function look(box) {
-      cam = box;
-      map.setAttribute('viewBox', box.map(function (v) { return v.toFixed(2); }).join(' '));
-      var u = box[2] / mapW;
-      if (Math.abs(u - unit) > unit * 1e-4) {
-        unit = u;
-        // a tight knot on the world map, side by side at four times the zoom
-        var zoom = (data.views.world[2] - data.views.world[0]) / box[2];
-        spread = (2 * dotR + ring) * 0.62 * clamp((zoom - 0.6) / 3, 0.3, 1);
-        dotLayer.setAttribute('stroke-width', (ring * unit).toFixed(3));
-        for (var i = 0; i < N; i++) place(i);
-      }
-    }
-
-    // --- drawing a year
-    function draw() {
-      var whole = Math.floor(year + 1e-6), formed = 0, active = 0;
-      var done = year >= TO;                      // the whole record, nothing faded
-      for (var i = 0; i < N; i++) {
-        var g = groups[i], l = lines[i], d = dots[i];
-        var born = g.s <= year;
-        if (born !== shown[i]) {
-          shown[i] = born;
-          l.style.display = born ? '' : 'none';
-          if (d) d.style.display = born ? '' : 'none';
-        }
-        if (!born) continue;
-        formed++;
-        var last = g.e == null ? g.s : g.e;       // an unknown end is drawn as a stub
-        // a line is at least two pixels long, so a group shows in its first year
-        var to = Math.max(X(Math.min(last, year)), X(g.s) + 2);
-        if (to !== x2[i]) { l.setAttribute('x2', to); x2[i] = to; }
-        var over = last < whole;
-        if (!over) active++;
-        var fade = over && !done;
-        if (fade !== ended[i]) {
-          ended[i] = fade;
-          l.classList.toggle('is-over', fade);
-          if (d) d.classList.toggle('is-over', fade);
-        }
-        var fresh = done ? 0 : clamp(1 - (year - g.s) / 1.6, 0, 1);
-        if (fresh !== grow[i]) { grow[i] = fresh; place(i); }
-      }
-      yearEl.textContent = Math.min(whole, LAST);
-      countEl.textContent = done ? N + ' groups' : formed + ' formed, ' + active + ' active';
-      var nx = X(Math.min(year, TO));
-      now.setAttribute('x1', nx); now.setAttribute('x2', nx);
-    }
-
-    // --- picking a group
-    function pick(i) {
-      if (i === picked) return;
-      var was = picked;
-      picked = i;
-      if (was >= 0) {
-        lines[was].classList.remove('is-picked');
-        if (dots[was]) dots[was].classList.remove('is-picked');
-        place(was);
-      }
-      read.textContent = '';
-      if (i < 0) { read.textContent = HINT; return; }
-      var g = groups[i];
-      lines[i].classList.add('is-picked');
-      if (dots[i]) {
-        dots[i].classList.add('is-picked');
-        dotLayer.appendChild(dots[i]);            // on top of its neighbours
-        place(i);
-      }
-      // names come from the data file: as text, never as markup
-      tag('strong', '', read, g.n);
-      var years = g.e == null ? g.s + ', end unknown' : g.e === g.s ? String(g.s) : g.s + '–' + g.e;
-      read.appendChild(document.createTextNode(' · ' + KIND[g.i] + ' · ' + g.c + ' · ' + years));
-    }
-    function passes(i) {
-      var only = root.getAttribute('data-only');
-      return shown[i] && (!only || hue(groups[i]) === only);
-    }
-    // The pointer only has to be nearest: a line is a pixel or two thick
-    function overChart(ev) {
-      if (!W) return;
-      var box = chart.getBoundingClientRect();
-      var px = ev.clientX - box.left, py = ev.clientY - box.top;
-      var at = Math.round((linesH - axisH - 4 - py) / rowH - 0.5);
-      var reach = Math.ceil(14 / rowH);
-      var best = -1, bestD = 1e9;
-      for (var i = Math.max(0, at - reach); i <= Math.min(N - 1, at + reach); i++) {
-        if (!passes(i)) continue;
-        var g = groups[i], a = X(g.s), b = X(Math.min(g.e == null ? g.s : g.e, year));
-        var dx = px < a ? a - px : px > b ? px - b : 0;
-        var d = Math.abs(i - at) * rowH + dx * 0.35;
-        if (d < bestD) { bestD = d; best = i; }
-      }
-      if (best >= 0) pick(best);
-    }
-    function overMap(ev) {
-      if (!cam) return;
-      var box = map.getBoundingClientRect();
-      var px = ev.clientX - box.left, py = ev.clientY - box.top;
-      var best = -1, bestD = 24 * 24;
-      for (var i = 0; i < N; i++) {
-        if (groups[i].x == null || !passes(i)) continue;
-        var s = seat(i, box);
-        var d = (s[0] - px) * (s[0] - px) + (s[1] - py) * (s[1] - py);
-        if (d < bestD) { bestD = d; best = i; }
-      }
-      if (best >= 0) pick(best);
-    }
-    chart.addEventListener('pointermove', overChart);
-    chart.addEventListener('pointerdown', overChart);
-    map.addEventListener('pointermove', overMap);
-    map.addEventListener('pointerdown', overMap);
-    // The same by keyboard: up and down through the groups that are shown
-    chart.addEventListener('keydown', function (ev) {
-      var step = ev.key === 'ArrowUp' ? 1 : ev.key === 'ArrowDown' ? -1 : 0;
-      if (ev.key === 'Escape') { pick(-1); return; }
-      if (!step) return;
-      ev.preventDefault();
-      var i = picked < 0 ? (step > 0 ? -1 : N) : picked;
-      do { i += step; } while (i >= 0 && i < N && !passes(i));
-      if (i >= 0 && i < N) pick(i);
-    });
-
-    function size() { if (layout()) { look(fit(camName)); draw(); } }
-    function setYear(y) { year = clamp(y, FROM, TO); draw(); }
-    // glide the map to a region
-    function go(name) {
-      var a = cam, b = fit(name), t0 = null;
-      camName = name;
-      if (calm || !a) { look(b); return; }
-      function step(ts) {
-        if (t0 == null) t0 = ts;
-        var t = Math.min(1, (ts - t0) / 800);
-        if (camName !== name) return;
-        look(between(a, b, ease(t)));
-        if (t < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-    function only(k) {
-      if (k) root.setAttribute('data-only', k); else root.removeAttribute('data-only');
-      if (picked >= 0 && !passes(picked)) pick(-1);
-    }
-
-    // --- the tour: each step beside the figure names a year and a region of
-    // the map. A step holds its year while its text is read. Then the years
-    // run with the scroll, and arrive at the next step's year as its text
-    // does.
-    var steps = null;
+    // --- the tour: each step beside the figure names a year. A step holds
+    // its year while its text is read. Then the disc grows with the scroll
+    // and arrives at the next step's year as its text does.
+    var steps = null, markKey = '';
     function follow() {
-      if (!mapW) return;
+      if (!W) return;
       if (!steps) {
         var section = root.closest('.cr-section');
         steps = section ? Array.prototype.map.call(section.querySelectorAll('.trigger[data-year]'), function (t) {
-          return { el: t, year: +t.getAttribute('data-year'),
-                   view: t.getAttribute('data-view') || 'world',
-                   mark: t.hasAttribute('data-mark') ? +t.getAttribute('data-mark') : null };
+          return { el: t, year: +t.getAttribute('data-year'), mark: t.getAttribute('data-mark') || '' };
         }) : [];
       }
       if (!steps.length) return;
@@ -496,89 +404,116 @@
       // On a phone the text is read as it comes in below the figure; beside
       // the figure it is read nearer the middle of the screen
       var u = b === a ? 0 : pace(through(a.el, b.el), window.innerWidth < 576 ? 0.32 : 0.46, 0.96);
-      var mark = u < 0.12 ? a.mark : null;
-      year = clamp(a.year + (b.year - a.year) * u, FROM, TO);
-      camName = u < 0.5 ? a.view : b.view;
-      if (mark !== marked) {
-        marked = mark;
-        root.classList.toggle('has-marks', mark != null);
-        groups.forEach(function (g, j) {
-          var on = mark != null && g.s === mark;
-          lines[j].classList.toggle('is-marked', on);
-          if (dots[j]) dots[j].classList.toggle('is-marked', on);
-          place(j);
-        });
+      at = a.year + (b.year - a.year) * u;
+      var key = u < 0.12 ? a.mark : '';
+      if (key !== markKey) {
+        markKey = key;
+        marks = null;
+        if (key) { marks = {}; key.split(',').forEach(function (y) { marks[+y] = true; }); }
       }
-      look(between(fit(a.view), fit(b.view), u));
       draw();
     }
     root.follow = follow;
 
-    // --- the reader's copy: play the years, pick an ideology and a region
+    load(readTable(table) || [[2000, 0]]);
+    at = TO;
+
+    // --- the reader's copy: play the years, point at a ring, open a table
     if (!story) {
       var play = tag('button', 'ot-play', controls, 'Play');
       play.type = 'button';
       var range = tag('input', 'ot-range', controls);
-      range.type = 'range'; range.min = FROM; range.max = TO; range.step = 1; range.value = TO;
+      range.type = 'range'; range.step = 1;
       range.setAttribute('aria-label', 'Year');
+      var own = tag('label', 'ot-own', controls, 'Your own table');
+      var file = tag('input', '', own);
+      file.type = 'file'; file.accept = '.csv,text/csv';
 
-      var chips = function (label, items, act) {
-        var row = tag('div', 'ot-chips', controls);
-        row.setAttribute('role', 'group');
-        row.setAttribute('aria-label', label);
-        items.forEach(function (it, n) {
-          var b = tag('button', '', row, it[1]);
-          b.type = 'button';
-          b.setAttribute('aria-pressed', n === 0 ? 'true' : 'false');
-          b.addEventListener('click', function () {
-            each(row.children, function (c) { c.setAttribute('aria-pressed', 'false'); });
-            b.setAttribute('aria-pressed', 'true');
-            act(it[0]);
-          });
-        });
-      };
-      chips('Groups shown', [['', 'all'], ['a', 'anarchist'], ['l', 'leftist'], ['x', 'other']], only);
-      chips('Map', [['world', 'world'], ['europe', 'Europe'], ['asia', 'East Asia']], go);
+      var sync = function () { range.min = FROM; range.max = TO; range.value = clamp(Math.ceil(at), FROM, TO); };
+      sync();
 
       var running = false, lastT = null;
       var stop = function () { running = false; play.textContent = 'Play'; };
       var frame = function (ts) {
         if (!running) return;
         if (lastT == null) lastT = ts;
-        var y = year + (ts - lastT) / 1000 * 7;         // seven years a second
+        at += (ts - lastT) / 1000 * (TO - FROM + 1) / 9;      // all the years in nine seconds
         lastT = ts;
-        if (y >= TO) { setYear(TO); range.value = TO; stop(); return; }
-        setYear(y); range.value = Math.floor(y);
+        if (at >= TO) { at = TO; sync(); draw(); stop(); return; }
+        sync(); draw();
         requestAnimationFrame(frame);
       };
       play.addEventListener('click', function () {
         if (running) { stop(); return; }
-        if (year >= TO - 0.5) setYear(FROM);
+        pick(-1);
+        if (calm) { at = TO; sync(); draw(); return; }
+        if (at >= TO - 0.01) at = FROM - 1;
         running = true; lastT = null; play.textContent = 'Pause';
         requestAnimationFrame(frame);
       });
-      range.addEventListener('input', function () { stop(); setYear(+range.value); });
+      range.addEventListener('input', function () { stop(); at = +range.value; draw(); });
+      // closeread listens for the arrow keys on the whole page
+      range.addEventListener('keydown', function (ev) { ev.stopPropagation(); });
+
+      canvas.addEventListener('pointermove', function (ev) { if (ev.pointerType === 'mouse') pick(ringAt(ev)); });
+      canvas.addEventListener('pointerdown', function (ev) { pick(ringAt(ev)); });
+      canvas.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') pick(-1); });
+      canvas.addEventListener('keydown', function (ev) {
+        var move = ev.key === 'ArrowUp' || ev.key === 'ArrowRight' ? 1
+          : ev.key === 'ArrowDown' || ev.key === 'ArrowLeft' ? -1 : 0;
+        if (ev.key === 'Escape') { ev.stopPropagation(); pick(-1); return; }
+        if (!move) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var k = picked < 0 ? (move > 0 ? -1 : years.length) : picked;
+        do { k += move; } while (k >= 0 && k < years.length && (!added[k] || (k ? upTo[k - 1] : 0) >= shown()));
+        if (k >= 0 && k < years.length) pick(k);
+      });
+
+      // The reader's own table is read here, by this script, and goes nowhere
+      file.addEventListener('change', function () {
+        var f = file.files && file.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var rows = readTable(reader.result);
+          file.value = '';
+          if (!rows) {
+            read.textContent = 'This is not the table of artists the script writes: it needs the columns first_year and hours.';
+            return;
+          }
+          stop(); picked = -1;
+          load(rows); at = TO; sync(); draw();
+          read.textContent = '';
+          tag('strong', '', read, 'Your table');
+          read.appendChild(document.createTextNode(' · ' + count(N) + ' artists · ' + FROM + ' to ' + TO));
+        };
+        reader.readAsText(f);
+      });
     }
 
     // The figure is drawn when it is on the page and has its size, and again
-    // when its boxes change: with the window, and on a phone with the
-    // address bar
-    function fresh() { size(); if (story) follow(); }
+    // when its box changes, when the page's fonts have come and when the
+    // reader changes between the light and the dark theme
+    function fresh() { if (size()) { if (story) follow(); else draw(); } }
     if ('ResizeObserver' in window) {
-      var was = '';
+      var was = 0;
       new ResizeObserver(function () {
-        var is = chart.clientWidth + ' ' + chart.clientHeight + ' ' + map.clientWidth + ' ' + map.clientHeight;
-        if (is === was) return;
-        was = is;
+        if (canvas.clientWidth === was) return;
+        was = canvas.clientWidth;
         fresh();
       }).observe(root);
     } else {
       window.addEventListener('load', fresh);
       window.addEventListener('resize', fresh);
     }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fresh);
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () { setTimeout(fresh, 60); })
+        .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
     return root;
   }
-  window.groupsFigure = groupsFigure;
+  window.ringsFigure = ringsFigure;
 
   function begin() { followLines(); pages(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin);

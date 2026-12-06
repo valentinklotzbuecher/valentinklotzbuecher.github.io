@@ -419,14 +419,11 @@ $measure: 38em;
   }
 }
 
-/* The colours of the figure in the last tour: anarchist, leftist and all
-   other groups. The three were tested together on the plate for readers with
-   and without colour vision deficiency (all pairs). The grey is a neutral on
-   purpose: it stands for "all other" and is named in the key. The land is that of the home page's map. */
-$tour-anarchist: #7040A0;
-$tour-leftist: #B3324A;
-$tour-other: #948E7C;
-$tour-land: #F1ECDE;
+/* The two colours of the figure in the last tour. They take turns from ring
+   to ring and mean nothing else. They were tested together on the plate for
+   readers with and without colour vision deficiency. */
+$tour-ring-a: #7040A0;
+$tour-ring-b: #008C9E;
 
 /* Scrollytelling (closeread) - the three tours of the tour page. The
    section takes the paper's colour and the body's width, the steps sit closer
@@ -757,15 +754,18 @@ main .cr-section.cr-column-screen {
 }
 
 /* The figure of the last tour - drawn by tour/tour.js, which measures the
-   boxes set here: a map with a dot where each group formed, and under it one
-   line a group from the year it formed to the year it ended. It stands on a
-   plate, like the pictures. Text is in the page's inks; only the marks wear
-   the three colours. The root is .ot-fig, not .ot: pandoc gives that class
+   box set here: every artist of the example as a dot, in rings by the year
+   of the first play. It stands on a plate, like the pictures. Text is in the
+   page's inks; only the dots wear the two colours, which take turns from
+   ring to ring. The script draws on a canvas and reads its colours from the
+   properties set here. The root is .ot-fig, not .ot: pandoc gives that class
    to a kind of token in highlighted code. */
 .ot-fig {
-  --ot-a: #{$tour-anarchist};
-  --ot-l: #{$tour-leftist};
-  --ot-x: #{$tour-other};
+  --ot-a: #{$tour-ring-a};
+  --ot-b: #{$tour-ring-b};
+  --ot-plate: #{$paper-raised};
+  --ot-ink: #{$ink};
+  --ot-edge: #{rgba($ink, 0.14)};
   border: 1px solid $hairline;
   background: $paper-raised;
   padding: 0.6rem 0.75rem 0.55rem;
@@ -807,141 +807,26 @@ main .cr-section.cr-column-screen {
   color: $ink-soft;
 }
 
-/* The key: a short stroke of each colour, the name in the page's ink */
-.ot-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.1rem 1rem;
-  margin: 0.2rem 0 0.45rem;
-  font-family: $font-family-monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: $ink-soft;
-
-  i {
-    display: inline-block;
-    width: 1.3em;
-    margin-right: 0.45em;
-    border-top: 3px solid var(--ot-x);
-    vertical-align: 0.28em;
-  }
-
-  .ot-key-a i {
-    border-top-color: var(--ot-a);
-  }
-
-  .ot-key-l i {
-    border-top-color: var(--ot-l);
-  }
-}
-
-.ot-map,
-.ot-lines {
+/* The drawing: a square, as wide as its box. A finger on it still scrolls
+   the page. */
+.ot-rings {
   display: block;
   width: 100%;
-  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  touch-action: pan-y;
 }
 
-.ot-lines:focus {
+.ot-rings:focus {
   outline: none;
 }
 
-.ot-lines:focus-visible {
+.ot-rings:focus-visible {
   outline: 2px solid $primary;
   outline-offset: 2px;
 }
 
-.ot-land {
-  fill: $tour-land;
-}
-
-/* A dot wears a ring of the plate's colour, which keeps neighbours apart */
-.ot-dot {
-  fill: var(--ot-x);
-  stroke: $paper-raised;
-  transition: opacity 0.25s linear;
-}
-
-.ot-line {
-  stroke: var(--ot-x);
-  transition: opacity 0.25s linear;
-}
-
-.ot-dot.ot-a {
-  fill: var(--ot-a);
-}
-
-.ot-dot.ot-l {
-  fill: var(--ot-l);
-}
-
-.ot-line.ot-a {
-  stroke: var(--ot-a);
-}
-
-.ot-line.ot-l {
-  stroke: var(--ot-l);
-}
-
-.ot-grid {
-  stroke: rgba($ink, 0.1);
-  stroke-width: 1;
-  shape-rendering: crispEdges;
-}
-
-.ot-axis text {
-  font-family: $font-family-monospace;
-  font-size: 10px;
-  fill: $ink-soft;
-}
-
-.ot-now {
-  stroke: $ink;
-  stroke-width: 1;
-  opacity: 0.5;
-  shape-rendering: crispEdges;
-}
-
-/* A group that has ended fades. A step of the tour can mark the groups of
-   one year, and the reader can keep one colour: the rest then recede. */
-.ot-line.is-over,
-.ot-dot.is-over {
-  opacity: 0.36;
-}
-
-.ot-fig.has-marks .ot-line:not(.is-marked),
-.ot-fig.has-marks .ot-dot:not(.is-marked) {
-  opacity: 0.18;
-}
-
-.ot-line.is-marked {
-  stroke-width: 2.6px;
-}
-
-.ot-fig[data-only="a"] .ot-line:not(.ot-a),
-.ot-fig[data-only="a"] .ot-dot:not(.ot-a),
-.ot-fig[data-only="l"] .ot-line:not(.ot-l),
-.ot-fig[data-only="l"] .ot-dot:not(.ot-l),
-.ot-fig[data-only="x"] .ot-line.ot-a,
-.ot-fig[data-only="x"] .ot-line.ot-l,
-.ot-fig[data-only="x"] .ot-dot.ot-a,
-.ot-fig[data-only="x"] .ot-dot.ot-l {
-  opacity: 0.07;
-}
-
-/* The group under the pointer: its line thicker, its dot ringed in ink */
-.ot-fig .ot-line.is-picked {
-  stroke-width: 3.2px;
-  opacity: 1;
-}
-
-.ot-fig .ot-dot.is-picked {
-  stroke: $ink;
-  opacity: 1;
-}
-
-/* The line that names the group under the pointer */
+/* The line that names the ring under the pointer */
 .ot-read {
   min-height: 1.5rem;
   margin-top: 0.35rem;
@@ -987,12 +872,6 @@ main .cr-section.cr-column-screen {
     outline: 2px solid $primary;
     outline-offset: 1px;
   }
-
-  button[aria-pressed="true"] {
-    border-color: $ink;
-    background: $ink;
-    color: $paper-raised;
-  }
 }
 
 .ot-play {
@@ -1005,37 +884,51 @@ main .cr-section.cr-column-screen {
   accent-color: $primary;
 }
 
-.ot-chips {
+/* The reader's own table: a file that this page reads and sends nowhere. The
+   label looks like the buttons. The input lies over it, out of sight, and
+   still takes the keyboard. */
+.ot-own {
+  position: relative;
   display: inline-flex;
+  align-items: center;
+  min-height: 2.1rem;
+  padding: 0.3rem 0.62rem;
+  border: 1px solid rgba($ink, 0.32);
+  color: $ink;
+  cursor: pointer;
 
-  button + button {
-    margin-left: -1px;
+  &:hover {
+    border-color: $ink;
+  }
+
+  &:focus-within {
+    outline: 2px solid $primary;
+    outline-offset: 1px;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
   }
 }
 
-/* The figure's boxes. In the tour it has to fit the panel: most of the
-   screen beside the text, the stage above it on a phone. */
-.ot-story .ot-map {
-  height: 30svh;
+/* The figure's box. In the tour it has to fit the panel: most of the screen
+   beside the text, the stage above it on a phone. */
+.ot-story .ot-rings {
+  width: min(100%, calc(var(--tour-stage) - 5.4rem));
 }
 
-.ot-story .ot-lines {
-  height: 40svh;
-}
-
-/* Below the tour it is the reader's, and may be taller than the screen on a
-   phone */
+/* Below the tour it is the reader's */
 .ot-free {
   margin: 1.1rem 0 0.7rem;
 }
 
-.ot-free .ot-map {
-  aspect-ratio: 2.1 / 1;
-}
-
-.ot-free .ot-lines {
-  height: 76vw;
-  max-height: 60svh;
+.ot-free .ot-rings {
+  width: min(100%, 78svh);
 }
 
 @media (max-width: 575.98px) {
@@ -1043,22 +936,10 @@ main .cr-section.cr-column-screen {
     padding: 0.45rem 0.55rem 0.4rem;
   }
 
-  /* The key stays on one line */
-  .ot-key {
-    gap: 0.1rem 0.6rem;
-    margin-bottom: 0.3rem;
-    font-size: 0.64rem;
-    letter-spacing: 0.05em;
-  }
-
-  /* In the tour the figure fills the stage. What the year, the key and the
-     plate's edges leave is shared between the map and the lines. */
-  .ot-story .ot-map {
-    height: calc((var(--tour-stage) - 6.3rem) * 0.42);
-  }
-
-  .ot-story .ot-lines {
-    height: calc((var(--tour-stage) - 6.3rem) * 0.58);
+  /* In the tour the figure fills the stage: what the year and the plate's
+     edges leave is the disc's */
+  .ot-story .ot-rings {
+    width: min(100%, calc(var(--tour-stage) - 3.4svh - 3.5rem));
   }
 
   /* No pointer to follow in the tour on a phone */
@@ -1071,38 +952,36 @@ main .cr-section.cr-column-screen {
   }
 }
 
-/* On a wide screen the reader's copy puts the lines beside the map, so that
-   a group's line and its dot are seen together. The map stays inside the
-   box .ot-side: as an item of the grid, sized by its shape, it was measured
-   as nothing when the rows were laid out and left a blank band below. */
+/* On a wide screen the reader's copy puts the year, the controls and the
+   line that names a ring beside the disc */
 @media (min-width: 768px) {
   .ot-free {
     display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    grid-template-rows: auto auto 1fr;
     grid-template-areas:
-      "side lines"
-      "read lines";
-    column-gap: 1.3rem;
+      "head rings"
+      "controls rings"
+      "read rings";
+    column-gap: 1.6rem;
     padding: 0.9rem 1.1rem 0.8rem;
   }
 
-  .ot-free .ot-side {
-    grid-area: side;
+  .ot-free .ot-head {
+    grid-area: head;
   }
 
-  .ot-free .ot-map {
-    aspect-ratio: 2.2 / 1;
+  .ot-free .ot-controls {
+    grid-area: controls;
+  }
+
+  .ot-free .ot-rings {
+    grid-area: rings;
+    width: min(100%, 82svh);
   }
 
   .ot-free .ot-read {
     grid-area: read;
-  }
-
-  .ot-free .ot-lines {
-    grid-area: lines;
-    height: clamp(22rem, 64svh, 34rem);
-    max-height: none;
   }
 }
 

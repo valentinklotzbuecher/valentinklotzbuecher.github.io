@@ -1,11 +1,13 @@
-# spotify.csv: hours of music and of podcasts by quarter, made from a Spotify
-# export. You can run this on your own. Ask Spotify for your "Extended
-# streaming history"; it arrives as a folder of JSON files. Then:
+# Two small tables from a Spotify export. You can run this on your own. Ask
+# Spotify for your "Extended streaming history"; it arrives as a folder of
+# JSON files. Then:
 #
 #   Rscript spotify.R "Spotify Extended Streaming History"
 #
-# The table has four columns and nothing finer than a quarter: no days, no
-# songs, no artists.
+# spotify.csv: hours of music and of podcasts by quarter.
+# artists.csv: one row per artist, without the name.
+#
+# Neither holds a day, a song or a name.
 
 library(tidyverse)
 library(jsonlite)
@@ -45,3 +47,19 @@ spotify <- plays |>
   mutate(hours = round(hours, 1))
 
 write_csv(spotify, "spotify.csv")
+
+# One row per artist: the year of the first play of 30 seconds or more, and
+# the hours in all. The name is left behind.
+music <- plays |>
+  filter(kind == "music") |>
+  rename(artist = master_metadata_album_artist_name)
+
+artists <- music |>
+  filter(ms_played >= 30000) |>
+  summarise(first_year = min(year(day)), .by = artist) |>
+  left_join(summarise(music, hours = sum(ms_played) / 3600000, .by = artist),
+            by = "artist") |>
+  arrange(first_year, desc(hours)) |>
+  transmute(first_year, hours = round(hours, 1))
+
+write_csv(artists, "artists.csv")
