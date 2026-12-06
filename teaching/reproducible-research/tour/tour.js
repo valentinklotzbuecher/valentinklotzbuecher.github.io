@@ -8,11 +8,13 @@
       play. The Observable chunks at the end of the page call it. They hand
       it the table (example/artists.csv, made by example/spotify.R) and, in
       the story, tell it when the reader has scrolled.
+   4. mapFigure() draws the map after it: a circle for each country the
+      music comes from (tour/world.json, made by _build/make-map.R).
 
    The sizes and colours are in the theme files ("Scrollytelling"): this
    script measures the boxes it is given and draws into them. It is loaded at
-   the end of the page and without `defer`, so that ringsFigure exists when
-   the chunks run. */
+   the end of the page and without `defer`, so that the two functions exist
+   when the chunks run. */
 (function () {
   'use strict';
 
@@ -514,6 +516,171 @@
     return root;
   }
   window.ringsFigure = ringsFigure;
+
+  // ------------------------------------------------------------------------
+  // 4. The map
+  // ------------------------------------------------------------------------
+  var SVG = 'http://www.w3.org/2000/svg';
+  function svg(name, attrs, parent) {
+    var e = document.createElementNS(SVG, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  // mapFigure(data) draws where the music comes from: the land in one colour
+  // and one circle for each country, as large as its hours. The reader can
+  // look at the world or at Europe and point at a circle.
+  function mapFigure(data) {
+    // the largest first: it lies at the bottom, the small ones on top
+    var places = data.countries.slice().sort(function (a, b) { return b.h - a.h; });
+    var most = places[0].h, total = data.hours;
+    var root = tag('div', 'ot-fig ot-atlas');
+    var head = tag('div', 'ot-head', root);
+    var nameEl = tag('span', 'ot-year', head);
+    var countEl = tag('span', 'ot-count', head);
+    var controls = tag('div', 'ot-controls', root);
+    var map = svg('svg', { 'class': 'ot-map', role: 'img', tabindex: '0',
+                           'aria-label': 'Map of the world with a circle for each country, as large as the hours ' +
+                                         'of music by its artists. The arrow keys step through the countries.' }, root);
+    svg('path', { 'class': 'ot-land', d: data.land }, map);
+    var layer = svg('g', {}, map);
+    var read = tag('div', 'ot-read', root);
+    read.setAttribute('aria-live', 'polite');
+    var HINT = 'Point at a circle, or tap it.';
+
+    var spots = places.map(function (p) {
+      return svg('circle', { 'class': 'ot-spot', cx: p.x, cy: p.y, r: 1 }, layer);
+    });
+    // the two largest carry their code: the plate's colour on the circle
+    var codes = places.map(function (p) {
+      var t = svg('text', { 'class': 'ot-code', x: p.x, y: p.y }, layer);
+      t.textContent = p.c;
+      return t;
+    });
+
+    // --- the view: a box of the map, widened to the shape of the drawing
+    var W = 0, H = 0, cam = null, camName = 'world', picked = -1;
+    function fit(name) {
+      var v = data.views[name], w = v[2] - v[0], h = v[3] - v[1];
+      var shape = W / H;
+      if (w / h < shape) { var w2 = h * shape; return [v[0] - (w2 - w) / 2, v[1], w2, h]; }
+      var h2 = w / shape;
+      return [v[0], v[1] - (h2 - h) / 2, w, h2];
+    }
+    function between(a, b, t) { return a.map(function (v, i) { return v + (b[i] - v) * t; }); }
+    function reach(p) { return Math.max(1.8, clamp(W * 0.11, 26, 64) * Math.sqrt(p.h / most)); }   // on the screen
+    function look(c) {
+      cam = c;
+      map.setAttribute('viewBox', c.map(function (v) { return v.toFixed(2); }).join(' '));
+      var unit = c[2] / W;                 // map units to a pixel of the screen
+      places.forEach(function (p, i) {
+        var r = reach(p);
+        spots[i].setAttribute('r', (r * unit).toFixed(3));
+        codes[i].style.display = r >= 15 ? '' : 'none';
+        codes[i].setAttribute('font-size', (11 * unit).toFixed(3));
+      });
+    }
+    function size() {
+      if (!map.clientWidth) return false;
+      W = map.clientWidth; H = map.clientHeight;
+      look(fit(camName));
+      return true;
+    }
+    function go(name) {
+      var a = cam, b = fit(name), t0 = null;
+      camName = name;
+      if (calm || !a) { look(b); return; }
+      function step(ts) {
+        if (t0 == null) t0 = ts;
+        var t = Math.min(1, (ts - t0) / 800);
+        if (camName !== name) return;
+        look(between(a, b, ease(t)));
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // --- one country, named
+    function name() {
+      read.textContent = '';
+      if (picked < 0) {
+        nameEl.textContent = places.length + ' countries';
+        countEl.textContent = count(total) + ' hours';
+        read.textContent = HINT;
+        return;
+      }
+      var p = places[picked];
+      nameEl.textContent = p.n;
+      countEl.textContent = (p.h / total >= 0.01 ? Math.round(p.h / total * 100) : '<1') + '% of the hours';
+      read.appendChild(document.createTextNode(count(p.a) + ' artists · ' + count(p.h) + (Math.round(p.h) === 1 ? ' hour' : ' hours')));
+    }
+    function pick(i) {
+      if (i === picked) return;
+      if (picked >= 0) spots[picked].classList.remove('is-picked');
+      picked = i;
+      root.classList.toggle('has-pick', i >= 0);
+      if (i >= 0) spots[i].classList.add('is-picked');
+      name();
+    }
+    // The pointer picks the circle whose middle it is nearest to, measured in
+    // that circle's own size. A small circle counts as a finger wide, so it
+    // can be hit where it lies on a large one.
+    function over(ev) {
+      if (!cam) return;
+      var box = map.getBoundingClientRect(), unit = cam[2] / W;
+      var px = ev.clientX - box.left, py = ev.clientY - box.top;
+      var best = -1, bestD = 1;
+      places.forEach(function (p, i) {
+        var dx = (p.x - cam[0]) / unit - px, dy = (p.y - cam[1]) / unit - py;
+        var d = Math.sqrt(dx * dx + dy * dy) / Math.max(reach(p), 10);
+        if (d <= bestD) { bestD = d; best = i; }
+      });
+      pick(best);
+    }
+    map.addEventListener('pointermove', function (ev) { if (ev.pointerType === 'mouse') over(ev); });
+    map.addEventListener('pointerdown', over);
+    map.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') pick(-1); });
+    // The same by keyboard: through the countries, from the most hours down
+    map.addEventListener('keydown', function (ev) {
+      var move = ev.key === 'ArrowDown' || ev.key === 'ArrowRight' ? 1
+        : ev.key === 'ArrowUp' || ev.key === 'ArrowLeft' ? -1 : 0;
+      if (ev.key === 'Escape') { ev.stopPropagation(); pick(-1); return; }
+      if (!move) return;
+      ev.preventDefault(); ev.stopPropagation();
+      pick(clamp((picked < 0 ? (move > 0 ? -1 : places.length) : picked) + move, 0, places.length - 1));
+    });
+
+    var row = tag('div', 'ot-chips', controls);
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'Map');
+    [['world', 'world'], ['europe', 'Europe']].forEach(function (it, n) {
+      var b = tag('button', '', row, it[1]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', n === 0 ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        each(row.children, function (c) { c.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        go(it[0]);
+      });
+    });
+
+    name();
+    if ('ResizeObserver' in window) {
+      var was = '';
+      new ResizeObserver(function () {
+        var is = map.clientWidth + ' ' + map.clientHeight;
+        if (is === was) return;
+        was = is;
+        size();
+      }).observe(root);
+    } else {
+      window.addEventListener('load', size);
+      window.addEventListener('resize', size);
+    }
+    return root;
+  }
+  window.mapFigure = mapFigure;
 
   function begin() { followLines(); pages(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin);

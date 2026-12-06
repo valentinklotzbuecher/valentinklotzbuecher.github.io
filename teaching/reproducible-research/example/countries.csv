@@ -1,0 +1,64 @@
+code,country,artists,hours
+US,United States,3098,2023.7
+GB,United Kingdom,1405,1225.0
+FR,France,409,273.2
+DE,Germany,380,139.9
+IT,Italy,177,100.0
+CA,Canada,228,99.2
+AU,Australia,178,90.7
+SE,Sweden,117,57.6
+BE,Belgium,86,41.0
+BR,Brazil,63,34.6
+NL,Netherlands,96,31.7
+AT,Austria,43,26.7
+JM,Jamaica,66,26.2
+NO,Norway,49,25.4
+DK,Denmark,42,23.4
+CH,Switzerland,63,22.7
+IE,Ireland,45,15.3
+CO,Colombia,31,12.7
+NG,Nigeria,14,12.6
+ES,Spain,38,12.4
+TR,Türkiye,19,10.6
+NZ,New Zealand,36,9.3
+FI,Finland,29,8.7
+ZM,Zambia,7,7.4
+GR,Greece,26,7.0
+MX,Mexico,11,6.9
+AR,Argentina,22,6.8
+RU,Russia,28,6.5
+IL,Israel,21,6.5
+IS,Iceland,10,6.0
+JP,Japan,28,5.3
+PT,Portugal,10,4.9
+KR,South Korea,16,4.7
+ML,Mali,10,4.6
+ZA,South Africa,12,3.7
+LT,Lithuania,4,3.6
+HU,Hungary,9,3.4
+PL,Poland,11,3.4
+PR,Puerto Rico,13,2.7
+LB,Lebanon,6,2.6
+HR,Croatia,4,2.6
+CL,Chile,10,2.5
+CU,Cuba,9,2.3
+MD,Moldova,6,2.3
+MA,Morocco,3,2.1
+GH,Ghana,5,1.9
+UA,Ukraine,9,1.6
+TT,Trinidad and Tobago,5,1.6
+IN,India,6,1.5
+IR,Iran,10,1.1
+RO,Romania,14,1.0
+CM,Cameroon,3,1.0
+KH,Cambodia,5,0.8
+TW,Taiwan,5,0.7
+BA,Bosnia and Herzegovina,3,0.6
+TH,Thailand,3,0.5
+RS,Serbia,3,0.5
+BJ,Benin,5,0.5
+PE,Peru,3,0.4
+UY,Uruguay,4,0.4
+ZW,Zimbabwe,3,0.4
+CI,Côte d'Ivoire,3,0.3
+,39 other countries,49,15.5
