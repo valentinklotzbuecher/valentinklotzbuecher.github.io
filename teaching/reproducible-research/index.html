@@ -111,8 +111,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:description" content="After a first R course: write the paper in Quarto, keep it in Git and let a coding agent run R for you. A tour in steps, with a figure to play with at the end.">
 <meta property="og:image" content="https://valentinklotzbuecher.github.io/teaching/reproducible-research/tour/paper-web.png">
 <meta property="og:site_name" content="Valentin Klotzbücher">
-<meta property="og:image:alt" content="The paper as a web page: the title, a sentence that gives the number of groups, a bar chart and a table.">
-<meta property="og:image:height" content="2231">
+<meta property="og:image:alt" content="The paper as a web page: the title, a sentence that gives the number of hours, a chart with a line for music and a line for podcasts, and a table.">
+<meta property="og:image:height" content="1901">
 <meta property="og:image:width" content="1300">
 </head>
 
@@ -357,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>You have taken a first course in R. You can open RStudio, read in a data set and draw a plot. Here is the next step, in three parts: write the paper itself in Quarto, keep it in Git and let a coding agent run R for you. The same three things make a report, slides, a thesis or a website. Scroll on.</p>
+<p>You have taken a first course in R. You can open RStudio, read in a data set and draw a plot. Here is the next step, in three parts: write the paper itself in Quarto, keep it in Git and let a coding agent run R for you. The same three things make a report, slides, a thesis or a website. The example is small and my own: what I have played on Spotify since 2014. Scroll on.</p>
 <section id="quarto" class="level2">
 <h2 data-anchor-id="quarto">Write the paper in Quarto</h2>
 <p>In a first course the results leave R by hand. Each figure is saved to a file, each table is copied into Word, each number is typed into the text. When the data change, all of it is done again. With Quarto there is nothing to export. The paper is one file that holds the text and the code. R fills in the results when the file is rendered.</p>
@@ -368,27 +368,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Here is a small paper, complete: one plain text file.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-focus-on="cr-file" data-highlight="1-7">
+<div class="trigger new-trigger" data-highlight="1-7" data-focus-on="cr-file">
 <div class="narrative">
 <p>The settings come first. <code>format: html</code> asks for a web page.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-focus-on="cr-file" data-highlight="9-13">
+<div class="trigger new-trigger" data-highlight="9-13" data-focus-on="cr-file">
 <div class="narrative">
-<p>Then the R you know. This chunk reads the data, as a script would.</p>
+<p>Then the R you know. This chunk reads the data, as a script would: my hours of music and of podcasts, quarter by quarter.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-focus-on="cr-file" data-highlight="15">
+<div class="trigger new-trigger" data-highlight="15-16" data-focus-on="cr-file">
 <div class="narrative">
 <p>A number in the text is computed, not typed.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-focus-on="cr-file" data-highlight="19-32">
+<div class="trigger new-trigger" data-highlight="20-36" data-focus-on="cr-file">
 <div class="narrative">
 <p>The figure is drawn where it belongs. So is the table. Neither is saved to a file and pasted in.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-focus-on="cr-file" data-highlight="16-17">
+<div class="trigger new-trigger" data-highlight="17-18" data-focus-on="cr-file">
 <div class="narrative">
 <p>The text refers to them by name. Quarto does the numbering.</p>
 </div>
@@ -413,9 +413,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Slides, a thesis and a website are written the same way. This page belongs to one.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-focus-on="cr-file-2" data-highlight="12-13">
+<div class="trigger new-trigger" data-highlight="12-13" data-focus-on="cr-file-2">
 <div class="narrative">
-<p>Now someone asks for the groups formed before 1914 only. It takes one more line.</p>
+<p>Now someone asks for the years from 2020 only. It takes one more line.</p>
 </div>
 </div>
 <div class="trigger new-trigger" data-focus-on="cr-web-2">
@@ -432,8 +432,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><strong>paper.qmd</strong></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="paper.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Terror groups: a first look"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Data: Tschantret (2019)"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Twelve years of listening"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Data: my Spotify history"</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
@@ -442,31 +442,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>groups <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"groups.csv"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>spotify <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"spotify.csv"</span>)</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>The data cover <span class="in">`r nrow(groups)`</span> groups.</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>@fig-formed shows when they formed,</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>@tbl-ideology their ideologies.</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-formed</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Groups formed per year"</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(groups, <span class="fu">aes</span>(start)) <span class="sc">+</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-ideology</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Groups by ideology"</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>groups <span class="sc">|&gt;</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(ideology) <span class="sc">|&gt;</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>The data cover</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="in">`r round(sum(spotify$hours))`</span> hours.</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>@fig-hours shows them by quarter,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>@tbl-kind by kind.</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-hours</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Hours a day"</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spotify,</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(quarter, hours <span class="sc">/</span> days,</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>           <span class="at">colour =</span> kind)) <span class="sc">+</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>()</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-kind</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Hours by kind"</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>spotify <span class="sc">|&gt;</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(kind) <span class="sc">|&gt;</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">hours =</span> <span class="fu">sum</span>(hours)) <span class="sc">|&gt;</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="cr-web" class="sticky">
-<p><a href="example/paper.html"><img src="tour/paper-web.png" class="tour-scroll img-fluid" alt="The paper as a web page: the title, a sentence that gives the number of groups, a bar chart and a table."></a></p>
+<p><a href="example/paper.html"><img src="tour/paper-web.png" class="tour-scroll img-fluid" alt="The paper as a web page: the title, a sentence that gives the number of hours, a chart with a line for music and a line for podcasts, and a table."></a></p>
 </div>
 <div id="cr-pdf" class="sticky">
 <p><a href="example/paper.pdf"><img src="tour/paper-pdf.png" class="img-fluid" alt="The same paper as a page of a PDF."></a></p>
@@ -483,8 +487,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><strong>paper.qmd</strong></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="paper.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Terror groups: a first look"</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Data: Tschantret (2019)"</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Twelve years of listening"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Data: my Spotify history"</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
@@ -493,37 +497,41 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>groups <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"groups.csv"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(start <span class="sc">&lt;</span> <span class="dv">1914</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>spotify <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"spotify.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">year</span>(quarter) <span class="sc">&gt;=</span> <span class="dv">2020</span>)</span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>The data cover <span class="in">`r nrow(groups)`</span> groups.</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>@fig-formed shows when they formed,</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>@tbl-ideology their ideologies.</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-formed</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Groups formed per year"</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(groups, <span class="fu">aes</span>(start)) <span class="sc">+</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-ideology</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Groups by ideology"</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>groups <span class="sc">|&gt;</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(ideology) <span class="sc">|&gt;</span></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>The data cover</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="in">`r round(sum(spotify$hours))`</span> hours.</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>@fig-hours shows them by quarter,</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>@tbl-kind by kind.</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-hours</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Hours a day"</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(spotify,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>       <span class="fu">aes</span>(quarter, hours <span class="sc">/</span> days,</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>           <span class="at">colour =</span> kind)) <span class="sc">+</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>()</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-kind</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Hours by kind"</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>spotify <span class="sc">|&gt;</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(kind) <span class="sc">|&gt;</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">hours =</span> <span class="fu">sum</span>(hours)) <span class="sc">|&gt;</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="cr-web-2" class="sticky">
-<p><img src="tour/paper-web-1914.png" class="tour-scroll img-fluid" alt="The web page again. The number of groups, the bar chart and the table are framed: all three now show the groups formed before 1914."></p>
+<p><img src="tour/paper-web-2020.png" class="tour-scroll img-fluid" alt="The web page again. The number of hours, the chart and the table are framed: all three now show the years from 2020 only."></p>
 </div>
 </div>
 </div>
 </div>
-<p>To try it, install <a href="https://quarto.org/docs/get-started/">Quarto</a> next to R and RStudio. Work through Quarto’s own first tutorial, <a href="https://quarto.org/docs/get-started/hello/rstudio.html">Hello, Quarto</a>. Then take this paper apart: its files are the first of the <a href="#examples">examples</a>.</p>
+<p>To try it, install <a href="https://quarto.org/docs/get-started/">Quarto</a> next to R and RStudio. Work through Quarto’s own first tutorial, <a href="https://quarto.org/docs/get-started/hello/rstudio.html">Hello, Quarto</a>. Then take this paper apart: its files are the first of the <a href="#examples">examples</a>. The data can be your own. Spotify sends everyone <a href="https://support.spotify.com/us/article/understanding-your-data/">their history</a> on request. A script among the paper’s files turns it into the table that the paper reads.</p>
 </section>
 <section id="git" class="level2">
 <h2 data-anchor-id="git">Keep it in Git</h2>
@@ -549,17 +557,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Ask for one thing, in plain words.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-focus-on="cr-log" data-highlight="1-3">
+<div class="trigger new-trigger" data-highlight="1-3" data-focus-on="cr-log">
 <div class="narrative">
 <p>The agent reads the files and writes the code.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-focus-on="cr-log" data-highlight="4-5">
+<div class="trigger new-trigger" data-highlight="4-6" data-focus-on="cr-log">
 <div class="narrative">
-<p>It renders the paper, so R runs. One mean comes out as <code>NA</code>.</p>
+<p>It renders the paper, so R runs. A message from R lands in the page.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-focus-on="cr-log" data-highlight="6-9">
+<div class="trigger new-trigger" data-highlight="7-10" data-focus-on="cr-log">
 <div class="narrative">
 <p>It changes the code and renders again. Then it pushes the change to GitHub as a branch of its own.</p>
 </div>
@@ -569,9 +577,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>These are the changed lines: a new table and a sentence that points to it.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-focus-on="cr-diff" data-highlight="11">
+<div class="trigger new-trigger" data-highlight="11" data-focus-on="cr-diff">
 <div class="narrative">
-<p>Read them before you accept them. This is how the <code>NA</code> went away: the line leaves out a group whose end year is unknown. Is that what you want?</p>
+<p>Read them before you accept them. R had nothing to say about this line. But the data start in April 2014 and stop in September 2026.</p>
 </div>
 </div>
 <div class="trigger new-trigger" data-focus-on="cr-reply">
@@ -581,7 +589,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="trigger new-trigger" data-focus-on="cr-merged">
 <div class="narrative">
-<p>When the change is right, merge it. The paper has its new table. The text says what the table leaves out.</p>
+<p>When the change is right, merge it. The paper has its new table. For 2026 it shows 2.0 hours of podcasts a day, where the first version had 1.5.</p>
 </div>
 </div>
 </div>
@@ -591,7 +599,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="tour-setup">
 <div class="tour-slip">
 <p><span class="tour-slip-label">GitHub</span></p>
-<p>Your repository: <code>paper.qmd</code> and <code>groups.csv</code></p>
+<p>Your repository: <code>paper.qmd</code> and <code>spotify.csv</code></p>
 </div>
 <div class="tour-link is-off">
 <p>the files come down, a branch with the change goes back</p>
@@ -613,7 +621,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="tour-setup">
 <div class="tour-slip">
 <p><span class="tour-slip-label">GitHub</span></p>
-<p>Your repository: <code>paper.qmd</code> and <code>groups.csv</code></p>
+<p>Your repository: <code>paper.qmd</code> and <code>spotify.csv</code></p>
 </div>
 <div class="tour-link">
 <p>the files come down, a branch with the change goes back</p>
@@ -634,7 +642,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cr-ask" class="sticky">
 <div class="tour-slip">
 <p><span class="tour-slip-label">You ask</span></p>
-<p>Add a table of how long the groups lasted, by ideology, to <code>paper.qmd</code> and refer to it in the text. Render the paper and fix any errors.</p>
+<p>Add a table of hours a day by year, for music and for podcasts, to <code>paper.qmd</code> and refer to it in the text. Render the paper and fix any errors.</p>
 </div>
 </div>
 <div id="cr-log" class="sticky">
@@ -643,14 +651,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><strong>The session, shortened</strong></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="The session, shortened"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Read   paper.qmd</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Read   groups.csv</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Read   spotify.csv</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Edit   paper.qmd</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>Run    quarto render paper.qmd</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>       |Nationalist |    NA|</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>Edit   paper.qmd</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>Run    quarto render paper.qmd</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>       Output created: paper.html</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>Push   a branch with the change</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>       `summarise()` has regrouped</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>       the output.</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>Edit   paper.qmd</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>Run    quarto render paper.qmd</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>       Output created: paper.html</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>Push   a branch with the change</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="cr-diff" class="sticky">
@@ -663,27 +672,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="va">+</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="va">+```{r}</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="va">+#| label: tbl-years</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="va">+#| tbl-cap: "Years active, by ideology"</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="va">+groups |&gt;</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="va">+  group_by(ideology) |&gt;</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="va">+  summarise(</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="va">+    years = mean(end - start,</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="va">+                 na.rm = TRUE)</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="va">+  ) |&gt;</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="va">+  knitr::kable(digits = 1)</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="va">+```</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="va">+</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="va">+@tbl-years gives the mean by ideology.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="va">+#| tbl-cap: "Hours a day, by year"</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="va">+spotify |&gt;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="va">+  group_by(year = year(quarter),</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="va">+           kind) |&gt;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="va">+  summarise(</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="va">+    hours = sum(hours) / 365,</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="va">+    .groups = "drop"</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="va">+  ) |&gt;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="va">+  pivot_wider(names_from = kind,</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="va">+              values_from = hours) |&gt;</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="va">+  knitr::kable(digits = 1)</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="va">+```</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="va">+</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="va">+@tbl-years gives the hours a day.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="cr-reply" class="sticky">
 <div class="tour-slip">
 <p><span class="tour-slip-label">You answer</span></p>
-<p>How many groups does each mean leave out? Say so in the text under the table.</p>
+<p>2014 and 2026 are not full years. Divide by the days the data cover. Say so under the table.</p>
 </div>
 </div>
 <div id="cr-merged" class="sticky">
-<p><img src="tour/paper-web-agent.png" class="tour-scroll img-fluid" alt="The end of the paper as a web page. The new table of years active by ideology and the sentence below it are framed. The sentence says that the table leaves out one group whose end year is unknown."></p>
+<p><img src="tour/paper-web-agent.png" class="tour-scroll img-fluid" alt="The end of the paper as a web page. The new table of hours a day by year, for music and for podcasts, and the sentence below it are framed. The sentence says that 2014 and 2026 are not full years in the data and that the table divides by the days they cover."></p>
 </div>
 </div>
 </div>
@@ -701,45 +713,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="further" class="level2">
 <h2 data-anchor-id="further">And further</h2>
-<p>A page made with Quarto is a web page, so it can hold whatever a browser can run. Quarto has <a href="https://quarto.org/docs/interactive/ojs/">chunks for JavaScript</a> as it has for R. The figure below is one. It draws the 173 groups of the paper once more, with a script that a coding agent wrote. Each line is one group, from the year it formed to the year it ended. Each dot marks the place where it formed. Scroll through the years.</p>
+<p>A page made with Quarto is a web page, so it can hold whatever a browser can run. Quarto has <a href="https://quarto.org/docs/interactive/ojs/">chunks for JavaScript</a> as it has for R. The figure below is one. Its data come from my research: 173 terror groups that formed between 1860 and 1950. A coding agent wrote the script that draws them. Each line is one group, from the year it formed to the year it ended. Each dot marks the place where it formed. Scroll through the years.</p>
 <div class="cr-section tour-figure cr-column-screen sidebar-left">
 <div class="narrative-col">
-<div class="trigger new-trigger" data-year="1862" data-focus-on="cr-groups" data-view="world">
+<div class="trigger new-trigger" data-view="world" data-year="1862" data-focus-on="cr-groups">
 <div class="narrative">
 <p>The data begin in the 1860s. Each new group adds a dot to the map and a line to the chart.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-year="1899" data-focus-on="cr-groups" data-view="world">
+<div class="trigger new-trigger" data-view="world" data-year="1899" data-focus-on="cr-groups">
 <div class="narrative">
 <p>By 1899, 43 groups have formed: twelve in Russia, eight in the United States and eight in the Ottoman Empire.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-year="1905" data-mark="1905" data-focus-on="cr-groups" data-view="europe">
+<div class="trigger new-trigger" data-focus-on="cr-groups" data-view="europe" data-year="1905" data-mark="1905">
 <div class="narrative">
 <p>1905 is the busiest year. Twelve groups form, eight of them in Russia.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-year="1907" data-focus-on="cr-groups" data-view="europe">
+<div class="trigger new-trigger" data-view="europe" data-year="1907" data-focus-on="cr-groups">
 <div class="narrative">
 <p>In 1907, twenty anarchist and leftist groups are active at once. It is their peak.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-year="1914" data-focus-on="cr-groups" data-view="world">
+<div class="trigger new-trigger" data-view="world" data-year="1914" data-focus-on="cr-groups">
 <div class="narrative">
 <p>After 1913 the mix changes. Of the 70 groups still to come, 46 are neither anarchist nor leftist.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-year="1931" data-mark="1931" data-focus-on="cr-groups" data-view="asia">
+<div class="trigger new-trigger" data-focus-on="cr-groups" data-view="asia" data-year="1931" data-mark="1931">
 <div class="narrative">
 <p>1931: nine new groups, six of them in Shanghai.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-year="1950" data-focus-on="cr-groups" data-view="world">
+<div class="trigger new-trigger" data-view="world" data-year="1950" data-focus-on="cr-groups">
 <div class="narrative">
 <p>The last group in the data forms in 1950. Nine are still active that year.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-year="1970" data-focus-on="cr-groups" data-view="world">
+<div class="trigger new-trigger" data-view="world" data-year="1970" data-focus-on="cr-groups">
 <div class="narrative">
 <p>The last line ends in 1969.</p>
 </div>
@@ -749,8 +761,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="sticky-col-stack">
 <div id="cr-groups" class="sticky">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="402" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 401;"><span id="cb5-402"><a href="#cb5-402" aria-hidden="true" tabindex="-1"></a><span class="co">// The figure in the tour. groupsFigure() is in tour/tour.js</span></span>
-<span id="cb5-403"><a href="#cb5-403" aria-hidden="true" tabindex="-1"></a>story <span class="op">=</span> <span class="fu">groupsFigure</span>(groups<span class="op">,</span> {<span class="dt">story</span><span class="op">:</span> <span class="kw">true</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="420" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 419;"><span id="cb5-420"><a href="#cb5-420" aria-hidden="true" tabindex="-1"></a><span class="co">// The figure in the tour. groupsFigure() is in tour/tour.js</span></span>
+<span id="cb5-421"><a href="#cb5-421" aria-hidden="true" tabindex="-1"></a>story <span class="op">=</span> <span class="fu">groupsFigure</span>(groups<span class="op">,</span> {<span class="dt">story</span><span class="op">:</span> <span class="kw">true</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-1" data-nodetype="declaration">
 
@@ -762,9 +774,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell hidden">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="414" data-source-offset="-45"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 413;"><span id="cb6-414"><a href="#cb6-414" aria-hidden="true" tabindex="-1"></a>groups <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"tour/old-terror.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
-<span id="cb6-415"><a href="#cb6-415" aria-hidden="true" tabindex="-1"></a><span class="co">// closeread says how far the reader has scrolled: the figure follows</span></span>
-<span id="cb6-416"><a href="#cb6-416" aria-hidden="true" tabindex="-1"></a>following <span class="op">=</span> story<span class="op">.</span><span class="fu">follow</span>(crTriggerIndex<span class="op">,</span> crTriggerProgress)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="432" data-source-offset="-45"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 431;"><span id="cb6-432"><a href="#cb6-432" aria-hidden="true" tabindex="-1"></a>groups <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"tour/old-terror.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
+<span id="cb6-433"><a href="#cb6-433" aria-hidden="true" tabindex="-1"></a><span class="co">// closeread says how far the reader has scrolled: the figure follows</span></span>
+<span id="cb6-434"><a href="#cb6-434" aria-hidden="true" tabindex="-1"></a>following <span class="op">=</span> story<span class="op">.</span><span class="fu">follow</span>(crTriggerIndex<span class="op">,</span> crTriggerProgress)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display hidden">
 <div>
 <div id="ojs-cell-2-1" data-nodetype="declaration">
@@ -782,8 +794,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Now it is yours. Play the years, pick an ideology or a region, tap a line.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="422" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 421;"><span id="cb7-422"><a href="#cb7-422" aria-hidden="true" tabindex="-1"></a><span class="co">// The reader's copy, with its controls</span></span>
-<span id="cb7-423"><a href="#cb7-423" aria-hidden="true" tabindex="-1"></a><span class="fu">groupsFigure</span>(groups)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="440" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 439;"><span id="cb7-440"><a href="#cb7-440" aria-hidden="true" tabindex="-1"></a><span class="co">// The reader's copy, with its controls</span></span>
+<span id="cb7-441"><a href="#cb7-441" aria-hidden="true" tabindex="-1"></a><span class="fu">groupsFigure</span>(groups)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-3" data-nodetype="expression">
 
@@ -791,7 +803,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="tour-note">
-<p>Data: J. Tschantret, <a href="https://doi.org/10.1080/03050629.2019.1649259">“The old terrorism: a dataset, 1860–1969”</a>, <em>International Interactions</em> 45(5), 2019. These are the 173 groups formed up to 1950, as used in <a href="https://doi.org/10.1080/10242694.2021.1940456">“Class warfare”</a> with T. Krieger and D. Meierrieks. The table behind the figure is <a href="example/groups.csv">groups.csv</a>. Groups that formed in one city are drawn side by side. The script that prepares the figure computes every number in the steps above. It stops if one of them no longer holds.</p>
+<p>Data: J. Tschantret, <a href="https://doi.org/10.1080/03050629.2019.1649259">“The old terrorism: a dataset, 1860–1969”</a>, <em>International Interactions</em> 45(5), 2019. These are the 173 groups formed up to 1950, as used in <a href="https://doi.org/10.1080/10242694.2021.1940456">“Class warfare”</a> with T. Krieger and D. Meierrieks. The table behind the figure is <a href="tour/groups.csv">groups.csv</a>. Groups that formed in one city are drawn side by side. The script that prepares the figure computes every number in the steps above. It stops if one of them no longer holds.</p>
 </div>
 </section>
 <section id="examples" class="level2">
@@ -800,7 +812,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="ledger">
 <ul>
 <li><p><span class="ledger-label">Tour</span> <strong>The paper of this tour</strong></p>
-<p>One file and its data, with the web page, the PDF and the Word file that it renders to.</p>
+<p>One file and its data, with the web page, the PDF and the Word file that it renders to. The source also holds the script that makes the data from a Spotify export.</p>
 <div class="ledger-links">
 <p><a href="example/paper.html">Web page</a> | <a href="example/paper.pdf">PDF</a> | <a href="example/paper.docx">Word</a> | <a href="example/paper-source.zip">Source</a></p>
 </div></li>
