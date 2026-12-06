@@ -421,6 +421,8 @@ $measure: 38em;
    plate's own steps, not the light ones turned round. */
 $tour-ring-a: #AF73EC;
 $tour-ring-b: #27A9B8;
+/* The land of the map in the same part, as on the home page's map */
+$tour-land: #2A332C;
 
 /* Scrollytelling (closeread) - the three tours of the tour page. The
    section takes the paper's colour and the body's width, the steps sit closer
@@ -979,6 +981,90 @@ main .cr-section.cr-column-screen {
 
   .ot-free .ot-read {
     grid-area: read;
+  }
+}
+
+/* The map after the rings: the land in one colour and a circle for each
+   country. A circle keeps its size on the screen when the view changes, so
+   the circles of Europe come apart in the closer view. */
+.ot-controls button[aria-pressed="true"] {
+  border-color: $ink;
+  background: $ink;
+  color: $paper-raised;
+}
+
+.ot-chips {
+  display: inline-flex;
+
+  button + button {
+    margin-left: -1px;
+  }
+}
+
+.ot-atlas {
+  margin: 1.1rem 0 0.7rem;
+}
+
+/* A country's name is longer than a year */
+.ot-atlas .ot-year {
+  font-size: clamp(1.25rem, 3.2vw, 1.9rem);
+  line-height: 1.15;
+}
+
+.ot-map {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.ot-map:focus {
+  outline: none;
+}
+
+.ot-map:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+
+.ot-land {
+  fill: $tour-land;
+}
+
+/* A circle wears a ring of the plate's colour, which keeps neighbours apart */
+.ot-spot {
+  fill: var(--ot-a);
+  fill-opacity: 0.8;
+  stroke: $paper-raised;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  transition: fill-opacity 0.2s linear;
+}
+
+.ot-atlas.has-pick .ot-spot:not(.is-picked) {
+  fill-opacity: 0.3;
+}
+
+.ot-spot.is-picked {
+  fill-opacity: 1;
+  stroke: $ink;
+  stroke-width: 1.5px;
+}
+
+/* The code of a large country, in the plate's colour on its circle */
+.ot-code {
+  fill: $paper-raised;
+  font-family: $font-family-monospace;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+@media (max-width: 575.98px) {
+  .ot-map {
+    aspect-ratio: 1.45 / 1;
   }
 }
 
