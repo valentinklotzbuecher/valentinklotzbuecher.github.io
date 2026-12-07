@@ -527,6 +527,7 @@ days with data. Explain this below the table.
 :::
 
 The task shown here is invented. This website, however, is made in this way.
+The [end of the page](#made) says more.
 
 ### What you gain
 
@@ -575,18 +576,22 @@ The task shown here is invented. This website, however, is made in this way.
    [thesis template](https://github.com/valentinklotzbuecher/ufr_thesis) has
    [an example](https://github.com/valentinklotzbuecher/ufr_thesis/blob/master/AGENTS.md).
 
-## Extra: interactive figures {#further}
+## Extra: what you could not program yourself {#further}
 
-A paper rendered to HTML is a web page. It can contain everything that a
-browser can run. Quarto has
+Once a project is set up in this way, you can ask the agent for things that
+you could not program yourself with reasonable effort. This part shows two
+examples. Both answer the second question: what did I listen to?
+
+The first example is a figure that changes as you scroll. It is written in
+JavaScript, the programming language of web pages. A paper rendered to HTML
+is a web page. It can contain everything that a browser can run. Quarto has
 [code chunks for JavaScript](https://quarto.org/docs/interactive/ojs/), as
-it has for R. The two figures below are made in this way. A coding agent
-wrote their script. They answer the second question: what did I listen to?
+it has for R. The agent wrote the script of the figure.
 
-In the first figure, every dot is an artist. The larger the dot, the more
-hours I listened to this artist. All artists that I played for the first
-time in the same year form a ring. Each ring lies around the rings of the
-earlier years. Scroll to go through the years.
+In the figure, every dot is an artist. The larger the dot, the more hours I
+listened to this artist. All artists that I played for the first time in the
+same year form a ring. Each ring lies around the rings of the earlier years.
+Scroll to go through the years.
 
 :::{.cr-section .tour-figure}
 
@@ -639,13 +644,15 @@ anywhere.
 ringsFigure(artists)
 ```
 
-The second figure is a map. It shows the countries that the artists come
-from. The Spotify data name the artist but not the country.
+The second example is a map of the countries that the artists come from.
+The Spotify data name the artist but not the country.
 [MusicBrainz](https://musicbrainz.org/), a public catalogue of music, lists
-a country for most artists. Its tables can be downloaded as a whole. So
-nothing about my listening was sent to MusicBrainz. The tables give a
-country for 94% of the hours of music. The United States and the United
-Kingdom together have 73% of these hours.
+a country for most artists. The agent downloaded the complete tables of the
+catalogue. Then it wrote a script that matches the 8,235 artists by name.
+The matching runs on the downloaded tables, so nothing about my listening
+was sent to MusicBrainz. The script finds a country for 94% of the hours of
+music. The United States and the United Kingdom together have 73% of these
+hours.
 
 ```{ojs}
 //| echo: false
@@ -673,6 +680,14 @@ the same name, the one with the most information in the catalogue is used.
 This is sometimes the wrong artist. A script computes every number in this
 part of the page. It stops if a number is no longer correct.
 :::
+
+## How this website is made {#made}
+
+This website and this tour are made in the way that [step 3](#agents) shows.
+I describe what I want. A coding agent writes it, renders the pages and
+checks them. I read the result and ask for changes. The agent is Claude
+Code. This tour was made in December 2026 with the model Claude Fable 5.2.
+The content is my responsibility.
 
 ## Examples {#examples}
 
