@@ -41,13 +41,13 @@ listening$music_peak <- format(quarter[spotify$kind == "music"][which.max(rate[s
 listening$podcasts_ahead <- names(which(by_year("podcast") > by_year("music")))
 str(listening)
 stopifnot(
-  listening$music_peak == "2017",                        # "Music peaks in 2017"
-  identical(listening$podcasts_ahead, c("2025", "2026")),   # "In 2025 the podcasts overtake it"
+  listening$music_peak == "2017",                        # "I listened to the most music in 2017"
+  identical(listening$podcasts_ahead, c("2025", "2026")),   # "Since 2025 ... more podcasts than music"
   listening$first_quarter == "2014-04-01",   # "the data start in April 2014"
-  substr(listening$last_day, 1, 7) == "2026-09",   # "and stop in September 2026"
+  substr(listening$last_day, 1, 7) == "2026-09",   # "and end in September 2026"
   listening$years > 12, listening$years < 13,      # the paper's title: twelve years
-  listening$podcasts_2026_by_365 == 1.5,     # "where the first version had 1.5"
-  listening$podcasts_2026_by_days == 2.0     # "2.0 hours of podcasts a day"
+  listening$podcasts_2026_by_365 == 1.5,     # "The first version showed 1.5"
+  listening$podcasts_2026_by_days == 2.0     # "2.0 hours of podcasts per day"
 )
 
 # --- example/artists.csv: one row for each artist, without the name -----------
@@ -84,16 +84,16 @@ rings <- list(
 str(rings)
 stopifnot(
   rings$first_year == 2014, rings$last_year == 2026,
-  rings$new_2014 == 124,                    # "It starts in 2014 with 124 artists"
-  rings$by_2016 == 1948,                    # "By the end of 2016 there are 1,948"
+  rings$new_2014 == 124,                    # "The data start in 2014 with 124 artists"
+  rings$by_2016 == 1948,                    # "At the end of 2016 there are 1,948 artists"
   rings$most_music == "2017",               # "2017 is the year with the most music"
   rings$new_2017 == 1093,                   # "It adds 1,093 artists"
-  rings$new_2021 == 246,                    # "2021 adds 246,
-  rings$fewest_full_year == "2021",         #  the fewest of any full year"
+  rings$new_2021 == 246,                    # "2021 adds 246 artists,
+  rings$fewest_full_year == "2021",         #  the smallest number of a complete year"
   rings$new_2023 == 994,                    # "994 new artists"
-  rings$artists == 8235,                    # "By September 2026 there are 8,235"
-  rings$first_three_share == 59,            # "the first three rings got 59% of all the hours"
-  abs(rings$under_nine_minutes - 0.5) < 0.01   # "Half of the artists got less than nine minutes"
+  rings$artists == 8235,                    # "In September 2026 there are 8,235 artists"
+  rings$first_three_share == 59,            # "The first three rings have 59% of all hours"
+  abs(rings$under_nine_minutes - 0.5) < 0.01   # "Half of the artists have less than nine minutes"
 )
 
 # --- example/countries.csv: hours of music by the artist's country ------------
@@ -122,6 +122,6 @@ str(map)
 stopifnot(
   map$others == 39,              # "one row for the 39 other countries together"
   map$share_of_music == 94,      # "a country for 94% of the hours of music"
-  map$us_and_uk == 73            # "The United States and the United Kingdom have 73% of those"
+  map$us_and_uk == 73            # "The United States and the United Kingdom together have 73%"
 )
 cat("All statements hold.\n")

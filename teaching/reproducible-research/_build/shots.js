@@ -26,7 +26,7 @@ const DSF = 2.6;                 // 500 px wide pages give pictures 1300 px wide
       let top = 0;
       if (v === 'v2') {
         // the number, the figure and the table have followed the new sample
-        const p = [...document.querySelectorAll('main p')].find(e => e.textContent.includes('The data cover'));
+        const p = [...document.querySelectorAll('main p')].find(e => e.textContent.includes('The data contain'));
         p.innerHTML = p.innerHTML.replace(/(\d+) hours/, '<span id="num">$1</span> hours');
         mark(document.getElementById('num'), 3);
         mark(document.querySelector('.cell-output-display img'), 2);
@@ -37,7 +37,7 @@ const DSF = 2.6;                 // 500 px wide pages give pictures 1300 px wide
         const t1 = document.querySelector('#tbl-kind') || document.querySelector('table');
         top = Math.max(0, Math.round(t1.getBoundingClientRect().top + scrollY - 14));
         mark(document.querySelector('#tbl-years'), 4);
-        mark([...document.querySelectorAll('main p')].find(e => e.textContent.includes('gives the hours a day')), 4);
+        mark([...document.querySelectorAll('main p')].find(e => e.textContent.includes('the number of days with data')), 4);
       }
       return { top, bottom: Math.round(main.bottom + scrollY + 14) };
     }, v);

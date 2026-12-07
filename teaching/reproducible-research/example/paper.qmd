@@ -12,10 +12,10 @@ library(tidyverse)
 spotify <- read_csv("spotify.csv")
 ```
 
-The data cover
+The data contain
 `r round(sum(spotify$hours))` hours.
-@fig-hours shows them by quarter,
-@tbl-kind by kind.
+@fig-hours shows the hours per day.
+@tbl-kind shows the total hours.
 
 ```{r}
 #| label: fig-hours
@@ -27,7 +27,7 @@ ggplot(spotify,
   scale_colour_manual(
     values = c("#7040A0", "#008C9E")
   ) +
-  labs(x = NULL, y = "Hours a day",
+  labs(x = NULL, y = "Hours per day",
        colour = NULL) +
   theme_minimal(base_size = 13) +
   theme(legend.position = "top")

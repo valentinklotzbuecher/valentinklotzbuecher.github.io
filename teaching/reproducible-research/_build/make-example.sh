@@ -60,7 +60,7 @@ open(f"{work}/v2/paper.qmd", "w", encoding="utf-8").write(base.replace(old, new)
 add = '''
 ```{r}
 #| label: tbl-years
-#| tbl-cap: "Hours a day, by year"
+#| tbl-cap: "Hours per day, by year"
 spotify |>
   group_by(year = year(quarter),
            kind) |>
@@ -73,8 +73,8 @@ spotify |>
   knitr::kable(digits = 1)
 ```
 
-@tbl-years gives the hours a day. 2014 and 2026 are not full years in the
-data: the table divides by the days they cover.
+@tbl-years shows the hours per day. In 2014 and 2026 the data do not cover
+the full year. The table divides by the number of days with data.
 '''
 open(f"{work}/v3/paper.qmd", "w", encoding="utf-8").write(base + add)
 EOF
