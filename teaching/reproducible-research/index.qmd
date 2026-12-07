@@ -576,17 +576,19 @@ The [end of the page](#made) says more.
    [thesis template](https://github.com/valentinklotzbuecher/ufr_thesis) has
    [an example](https://github.com/valentinklotzbuecher/ufr_thesis/blob/master/AGENTS.md).
 
-## Extra: what you could not program yourself {#further}
+## Extra: what you would not program yourself {#further}
 
-Once a project is set up in this way, you can ask the agent for things that
-you could not program yourself with reasonable effort. This part shows two
-examples. Both answer the second question: what did I listen to?
+Once a project is set up in this way, you can ask the agent for more: for
+things that you would not program yourself. This part shows two examples.
+Both answer the second question: what did I listen to?
 
 The first example is a figure that changes as you scroll. It is written in
-JavaScript, the programming language of web pages. A paper rendered to HTML
-is a web page. It can contain everything that a browser can run. Quarto has
+JavaScript, the programming language of web pages. I could not have
+programmed it with reasonable effort. The agent wrote its script. A paper
+rendered to HTML is a web page, so it can contain everything that a browser
+can run. Quarto has
 [code chunks for JavaScript](https://quarto.org/docs/interactive/ojs/), as
-it has for R. The agent wrote the script of the figure.
+it has for R.
 
 In the figure, every dot is an artist. The larger the dot, the more hours I
 listened to this artist. All artists that I played for the first time in the
@@ -647,12 +649,14 @@ ringsFigure(artists)
 The second example is a map of the countries that the artists come from.
 The Spotify data name the artist but not the country.
 [MusicBrainz](https://musicbrainz.org/), a public catalogue of music, lists
-a country for most artists. The agent downloaded the complete tables of the
-catalogue. Then it wrote a script that matches the 8,235 artists by name.
-The matching runs on the downloaded tables, so nothing about my listening
-was sent to MusicBrainz. The script finds a country for 94% of the hours of
-music. The United States and the United Kingdom together have 73% of these
-hours.
+a country for most artists. I could have programmed the matching of the two
+myself. I would not have done it for an analysis that is only for fun. The
+agent did it on the day I asked for it. It downloaded the complete tables of
+the catalogue. Then it wrote a script that matches the 8,235 artists by
+name. The matching runs on the downloaded tables, so nothing about my
+listening was sent to MusicBrainz. The script finds a country for 94% of the
+hours of music. The United States and the United Kingdom together have 73%
+of these hours.
 
 ```{ojs}
 //| echo: false
@@ -666,6 +670,11 @@ world = FileAttachment("tour/world.json").json()
 // The map, with its two views
 mapFigure(world)
 ```
+
+A match by name is not certain: different artists can have the same name.
+The agent pointed this out without being asked. It also reported how much is
+in doubt: a small part of the hours. For an analysis like this one I accept
+the uncertainty. In a study I would check the matches.
 
 ::: {.tour-note}
 Data: my Spotify history. The first figure uses the table
@@ -683,11 +692,17 @@ part of the page. It stops if a number is no longer correct.
 
 ## How this website is made {#made}
 
-This website and this tour are made in the way that [step 3](#agents) shows.
-I describe what I want. A coding agent writes it, renders the pages and
-checks them. I read the result and ask for changes. The agent is Claude
-Code. This tour was made in December 2026 with the model Claude Fable 5.2.
-The content is my responsibility.
+This website is built with Quarto, like the paper of step 1. Its source is
+public on
+[GitHub](https://github.com/valentinklotzbuecher/valentinklotzbuecher.github.io).
+You can *fork* it there: this makes a copy in your own account, as a start
+for a website of your own. I now edit the website almost only in the way
+that [step 3](#agents) shows, with Claude Code. This tour was made in
+December 2026 with the model Claude Fable\ 5.2.
+
+In this way you can plan more than you could program yourself. You do not
+have to be an experienced programmer for it. You have to know what you want
+to find out. You have to check what you get.
 
 ## Examples {#examples}
 
