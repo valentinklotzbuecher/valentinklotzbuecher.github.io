@@ -20,3 +20,7 @@ Source of my website, <https://valentinklotzbuecher.github.io>, built with
 
 `quarto render` builds the site into `_site/`; `quarto publish gh-pages`
 publishes it. The home page needs Python with pandas and plotly.
+
+Licence: my text, figures and teaching materials are under CC BY 4.0, my code
+is under the MIT licence. Parts made by others keep their own terms. See
+`LICENSE.md`.
