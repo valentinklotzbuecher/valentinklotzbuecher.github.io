@@ -222,7 +222,7 @@
     if (!story) canvas.tabIndex = 0;
     var read = tag('div', 'ot-read', root);
     read.setAttribute('aria-live', 'polite');
-    var HINT = story ? '' : 'Point at a ring, or tap it.';
+    var HINT = story ? '' : 'Point at a ring or tap it.';
     read.textContent = HINT;
 
     // --- the data. Every artist has a seat on a sunflower, in the order of
@@ -427,7 +427,7 @@
       var range = tag('input', 'ot-range', controls);
       range.type = 'range'; range.step = 1;
       range.setAttribute('aria-label', 'Year');
-      var own = tag('label', 'ot-own', controls, 'Your own table');
+      var own = tag('label', 'ot-own', controls, 'Open your table');
       var file = tag('input', '', own);
       file.type = 'file'; file.accept = '.csv,text/csv';
 
@@ -480,7 +480,7 @@
           var rows = readTable(reader.result);
           file.value = '';
           if (!rows) {
-            read.textContent = 'This is not the table of artists the script writes: it needs the columns first_year and hours.';
+            read.textContent = 'This file is not the table of artists. It needs the columns first_year and hours.';
             return;
           }
           stop(); picked = -1;
@@ -547,7 +547,7 @@
     var layer = svg('g', {}, map);
     var read = tag('div', 'ot-read', root);
     read.setAttribute('aria-live', 'polite');
-    var HINT = 'Point at a circle, or tap it.';
+    var HINT = 'Point at a circle or tap it.';
 
     var spots = places.map(function (p) {
       return svg('circle', { 'class': 'ot-spot', cx: p.x, cy: p.y, r: 1 }, layer);

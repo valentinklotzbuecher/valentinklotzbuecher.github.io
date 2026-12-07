@@ -1,6 +1,6 @@
 ---
 title: "Reproducible research with R, Quarto and coding agents"
-subtitle: "A tour · made with AI, based on my seminar materials"
+subtitle: "A tour in three steps · made with AI, based on my seminar materials"
 # No hover anchors, as on the other pages
 anchor-sections: false
 # The two guides this page replaced keep their addresses
@@ -8,8 +8,8 @@ aliases:
   - /resources/r-quarto.html
   - /resources/coding-agents.html
 open-graph:
-  description: "After a first R course: write the paper in Quarto, keep it in Git and let a coding agent run R for you. A tour in steps, with a figure to play with at the end."
-# The three tours are closeread sections: the panel stays put while the text
+  description: "Three steps after a first R course: write the paper in Quarto, store the project on GitHub and work with a coding agent. One example from start to end, with the steps to do it yourself."
+# The four tours are closeread sections: the panel stays put while the text
 # scrolls past. Everything between and below them is an ordinary page.
 format:
   closeread-html:
@@ -31,59 +31,80 @@ format:
         <script src="tour/tour.js"></script>
 ---
 
-Spotify keeps a record of every play. I asked for mine: twelve years of music
-and podcasts. The task of this page is a small analysis of it. How much did I
-listen, to what, and how did that change?
+Spotify keeps a list of everything that a user plays: every song and every
+podcast episode. I asked Spotify for my data: twelve years of listening. This
+page analyses them. How much did I listen? What did I listen to? How did this
+change over the years?
 
-You can do this after a first course in R. You can open RStudio, read in a
-data set and draw a plot. The page takes the next steps along the way: it
-writes the paper itself in Quarto, keeps it in Git and lets a coding agent
-run R. The same steps make a report, slides, a thesis or a website. Scroll
-on.
+The analysis is only the example, here as a short paper. A report, slides or
+a thesis are made in the same way. The topic is how to work with R so that an
+analysis can be repeated at any time: by you, by your co-authors and by
+reviewers. The page shows this in three steps.
 
-## Write the paper in Quarto {#quarto}
+::: {.ledger}
 
-In a first course the results leave R by hand. Each figure is saved to a
-file, each table is copied into Word, each number is typed into the text.
-When the data change, all of it is done again. With Quarto there is nothing
-to export. The paper is one file that holds the text and the code. R fills
-in the results when the file is rendered.
+* [Step 1]{.ledger-label} **[Write the paper in Quarto](#quarto)**
+
+  Text, R code and results are in one file. When the data change, the paper
+  is made again with one click.
+
+* [Step 2]{.ledger-label} **[Other formats and GitHub](#git)**
+
+  The same file becomes a PDF, a Word file or slides. The project is stored
+  on GitHub, where every change is saved.
+
+* [Step 3]{.ledger-label} **[Work with a coding agent](#agents)**
+
+  An AI assistant writes and runs R code in the project. You check its work.
+
+:::
+
+You need a first course in R: you can open RStudio, import a data set and
+draw a plot. Each step first shows the idea with the example. Then it says
+what you gain and lists what to do yourself. As a course, each step would be
+one day.
+
+## Step 1: Write the paper in Quarto {#quarto}
+
+After a first R course, most people work like this. The analysis is an R
+script. Each figure is saved as a file. Each table and each number is copied
+into Word by hand. When the data change, all of this is done again.
+
+With Quarto, the paper is one text file that contains the text and the R
+code. To *render* the file means that R runs the code and Quarto builds the
+paper from the text and the results. Nothing is copied by hand.
 
 :::{.cr-section}
 
-Start with R as you know it: a script. It reads my hours of music and of
-podcasts by quarter. Then it draws them. @cr-script
+Start with what you know: an R script. It reads a table with my hours of
+music and of podcasts per quarter. Then it draws a plot. @cr-script
 
-Run it. The plot appears in RStudio. @cr-plot
+Run the script in RStudio. The plot appears. @cr-plot
 
-It answers the first question. Music peaks in 2017. In 2025 the podcasts
-overtake it. @cr-plot
+The plot answers the first question. I listened to the most music in 2017.
+Since 2025 I have listened to more podcasts than music. @cr-plot
 
-Now the paper: one plain text file. The code of the script is in it, in two
-chunks. [@cr-file]{highlight="9,10,11,12,13,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34"}
+Now the paper. It is a text file, `paper.qmd`. It contains the code of the
+script, in two blocks called *chunks*. [@cr-file]{highlight="9,10,11,12,13,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34"}
 
-The settings come first. `format: html` asks for a web page. [@cr-file]{highlight="1-7"}
+The file starts with the settings. `format: html` means that the result is
+a web page. [@cr-file]{highlight="1-7"}
 
-Then the text. A number in it is computed, not typed. [@cr-file]{highlight="15-16"}
+Then comes the text. This number is not typed. R computes it. [@cr-file]{highlight="15-16"}
 
-The figure is drawn where it belongs. So is the table. Neither is saved to
-a file and pasted in. [@cr-file]{highlight="20-43"}
+The figure and the table are made inside the paper, at the place where they
+appear. You do not save them as files and insert them by hand. [@cr-file]{highlight="20-43"}
 
-The text refers to them by name. Quarto does the numbering. [@cr-file]{highlight="17,18,21,37"}
+Both have a label. The text refers to the label. Quarto inserts the number. [@cr-file]{highlight="17,18,21,37"}
 
-Click *Render* in RStudio. R runs the code and the paper appears as a web
+Click *Render* in RStudio. R runs the code. The paper appears as a web
 page. @cr-web
 
-Change `html` to `typst` in the settings. The same file is now a PDF. @cr-pdf
+Now a co-author asks for the years from 2020 only. This needs one more line
+of code. [@cr-file-2]{highlight="12-13"}
 
-Or to `docx`, for the co-author who works in Word. @cr-word
-
-More formats are one word away. A thesis, a book and a website are several
-such files: this page belongs to one. @cr-formats
-
-Now someone asks for the years from 2020 only. It takes one more line. [@cr-file-2]{highlight="12-13"}
-
-Render again. The number, the figure and the table have followed. @cr-web-2
+Render again. The number, the figure and the table have changed with the
+data. Nothing was copied by hand. @cr-web-2
 
 :::{#cr-script}
 ```{.r filename="plot.R"}
@@ -97,7 +118,7 @@ ggplot(spotify,
   scale_colour_manual(
     values = c("#7040A0", "#008C9E")
   ) +
-  labs(x = NULL, y = "Hours a day",
+  labs(x = NULL, y = "Hours per day",
        colour = NULL) +
   theme_minimal(base_size = 13) +
   theme(legend.position = "top")
@@ -105,7 +126,7 @@ ggplot(spotify,
 :::
 
 :::{#cr-plot}
-![](tour/plot.png){fig-alt="The plot the script draws: hours a day by quarter, with a line for music and a line for podcasts."}
+![](tour/plot.png){fig-alt="The plot that the script draws: hours per day by quarter, with one line for music and one line for podcasts."}
 :::
 
 :::{#cr-file}
@@ -124,10 +145,10 @@ library(tidyverse)
 spotify <- read_csv("spotify.csv")
 ```
 
-The data cover
+The data contain
 `r round(sum(spotify$hours))` hours.
-@fig-hours shows them by quarter,
-@tbl-kind by kind.
+@fig-hours shows the hours per day.
+@tbl-kind shows the total hours.
 
 ```{{r}}
 #| label: fig-hours
@@ -139,7 +160,7 @@ ggplot(spotify,
   scale_colour_manual(
     values = c("#7040A0", "#008C9E")
   ) +
-  labs(x = NULL, y = "Hours a day",
+  labs(x = NULL, y = "Hours per day",
        colour = NULL) +
   theme_minimal(base_size = 13) +
   theme(legend.position = "top")
@@ -160,26 +181,6 @@ spotify |>
 [![](tour/paper-web.png){.tour-scroll fig-alt="The paper as a web page: the title, a sentence that gives the number of hours, a chart with a line for music and a line for podcasts, and a table."}](example/paper.html)
 :::
 
-:::{#cr-pdf}
-[![](tour/paper-pdf.png){fig-alt="The same paper as a page of a PDF."}](example/paper.pdf)
-:::
-
-:::{#cr-word}
-[![](tour/paper-word.png){fig-alt="The same paper as a Word document."}](example/paper.docx)
-:::
-
-:::{#cr-formats}
-```{.default filename="format:"}
-html        a web page
-typst       a PDF
-pdf         a PDF, by LaTeX
-docx        a Word file
-pptx        PowerPoint slides
-revealjs    slides in the browser
-dashboard   a dashboard
-```
-:::
-
 :::{#cr-file-2}
 ````{.markdown filename="paper.qmd"}
 ---
@@ -197,10 +198,10 @@ spotify <- read_csv("spotify.csv") |>
   filter(year(quarter) >= 2020)
 ```
 
-The data cover
+The data contain
 `r round(sum(spotify$hours))` hours.
-@fig-hours shows them by quarter,
-@tbl-kind by kind.
+@fig-hours shows the hours per day.
+@tbl-kind shows the total hours.
 
 ```{{r}}
 #| label: fig-hours
@@ -212,7 +213,7 @@ ggplot(spotify,
   scale_colour_manual(
     values = c("#7040A0", "#008C9E")
   ) +
-  labs(x = NULL, y = "Hours a day",
+  labs(x = NULL, y = "Hours per day",
        colour = NULL) +
   theme_minimal(base_size = 13) +
   theme(legend.position = "top")
@@ -235,59 +236,167 @@ spotify |>
 
 :::
 
-To try it, install [Quarto](https://quarto.org/docs/get-started/) next to R
-and RStudio. Work through Quarto's own first tutorial,
-[Hello, Quarto](https://quarto.org/docs/get-started/hello/rstudio.html). Then
-take this paper apart: its files are the first of the [examples](#examples).
-The data can be your own. Spotify sends everyone
-[their history](https://support.spotify.com/us/article/understanding-your-data/)
-on request. A script among the paper's files turns it into the table that the
-paper reads.
+### What you gain
 
-## Keep it in Git {#git}
+- **Text and results always match.** Every number, figure and table is
+  computed from the data each time the paper is rendered.
+- **Changes are easy.** With new data or a new request, you change the code
+  and render again.
+- **The analysis can be checked and repeated.** The file shows how each
+  result was made. You can run it again next year. A co-author or a reviewer
+  can run it too.
 
-A paper made of text files can be kept in Git, which records every version
-of every file. GitHub stores the project online. There you see what changed
-between two versions, line by line. A change that was wrong can be taken
-back. It is worth setting up even if you work alone.
-[Happy Git and GitHub for the useR](https://happygitwithr.com/) explains how,
-from RStudio. GitHub's own
-[Hello World](https://docs.github.com/en/get-started/using-github/hello-world)
-walks through a first repository.
+### Do it yourself
 
-## Let an agent run R for you {#agents}
+1. Install R, RStudio and [Quarto](https://quarto.org/docs/get-started/),
+   each in its current version.
+2. Install two packages. Run these lines in R:
 
-The next question is how many hours a day that was, year by year. This time
-a coding agent does the work. A coding agent is an AI assistant that works on
-the files of a project. It reads them, changes them and runs the code. With
-the project on GitHub it does not need your computer for that.
+   ```r
+   install.packages("tidyverse")
+   install.packages("rmarkdown")
+   ```
+
+   The paper uses the first package. Quarto needs the second to run R code.
+3. Download the [files of the paper](example/paper-source.zip) and unpack
+   them. Open `paper.qmd` in RStudio and click *Render* (Ctrl/Cmd + Shift +
+   K).
+4. Change something, for example the title, a colour or the years. Render
+   again.
+5. Start a document of your own: *File / New File / Quarto Document*.
+
+Quarto's own tutorial,
+[Hello, Quarto](https://quarto.org/docs/get-started/hello/rstudio.html),
+explains more. If you use Spotify, you can run the paper on your own data.
+Spotify sends every user
+[their data](https://support.spotify.com/us/article/understanding-your-data/)
+on request. The script `spotify.R` among the files of the paper turns them
+into the table that the paper reads.
+
+## Step 2: Other formats and GitHub {#git}
+
+This step has two parts. First the same paper is rendered to other formats.
+Then the project is stored on GitHub.
 
 :::{.cr-section}
 
-Your project is a repository on GitHub: the paper and its data. @cr-setup-1
+Write `typst` instead of `html` in the settings. Render again. The same
+paper is now a PDF. @cr-pdf
 
-Start a session on it, from a browser or a phone. The agent works on a copy
-of the repository, on a computer in the cloud. A setup script installs R and
-Quarto there. @cr-setup-2
+Write `docx`. Now it is a Word file, for example for a co-author who works
+in Word. @cr-word
 
-Ask for one thing, in plain words. @cr-ask
+Other formats work in the same way, for example slides. A thesis, a book or
+a website consists of several such files. This website is made in this
+way. @cr-formats
 
-The agent reads the files and writes the code. [@cr-log]{highlight="1-3"}
+:::{#cr-pdf}
+[![](tour/paper-pdf.png){fig-alt="The same paper as a page of a PDF."}](example/paper.pdf)
+:::
 
-It renders the paper, so R runs. A message from R lands in the page. [@cr-log]{highlight="4-6"}
+:::{#cr-word}
+[![](tour/paper-word.png){fig-alt="The same paper as a Word document."}](example/paper.docx)
+:::
 
-It changes the code and renders again. Then it pushes the change to GitHub
-as a branch of its own. [@cr-log]{highlight="7-10"}
+:::{#cr-formats}
+```{.default filename="format:"}
+html        a web page
+typst       a PDF
+pdf         a PDF, by LaTeX
+docx        a Word file
+pptx        PowerPoint slides
+revealjs    slides in the browser
+dashboard   a dashboard
+```
+:::
 
-These are the changed lines: a new table and a sentence that points to it. @cr-diff
+:::
 
-Read them before you accept them. R had nothing to say about this line. But
-the data start in April 2014 and stop in September 2026. [@cr-diff]{highlight="11"}
+Now the second part. Git is a program that saves every version of the files
+in a project. [GitHub](https://github.com/) is a website that stores such a
+project online, as a *repository*. A paper in Quarto consists of text files.
+For text files, Git shows exactly which lines have changed.
 
-So answer, as you would a colleague. @cr-reply
+### What you gain
 
-When the change is right, merge it. The paper has its new table. For 2026 it
-shows 2.0 hours of podcasts a day, where the first version had 1.5. @cr-merged
+- **One file, many formats.** You write the content once. A web page, a PDF,
+  a Word file and slides are made from it.
+- **Every version is saved**, with the date and a short message. You see
+  what has changed, line by line. You can go back to an earlier version.
+  Copies such as `paper_final_v3` are no longer needed.
+- **A second copy.** The project is on your computer and on GitHub.
+- **Working together.** Co-authors work on the same project. They can review
+  a change before it is merged.
+- **A coding agent can work on the project.** This is step 3.
+
+### Do it yourself
+
+1. Create an account on [github.com](https://github.com/). The free plan is
+   enough.
+2. Create a new repository: click **+** at the top of the page, then *New
+   repository*. Give it a name and choose *Private*.
+3. Put the files of the project into the repository: `paper.qmd` and
+   `spotify.csv`. To start, the browser is enough: *Add file / Upload
+   files*, then a short message that says what you added.
+4. For regular work, connect RStudio with the repository. Install Git and
+   connect it with your GitHub account. This is needed once. Then choose
+   *File / New Project / Version Control / Git* in RStudio and paste the
+   address of the repository. The project is now also a folder on your
+   computer.
+5. After each piece of work, save a version. In the *Git* tab of RStudio,
+   tick the changed files, click *Commit* and write a short message. Then
+   click *Push* to send the version to GitHub.
+
+[Happy Git and GitHub for the useR](https://happygitwithr.com/) explains
+point 4 in detail. GitHub's own
+[Hello World](https://docs.github.com/en/get-started/using-github/hello-world)
+shows a first repository in the browser.
+
+Take care with data. The table of this example contains only sums of my own
+listening. Do not put patient data or other personal data on GitHub. Follow
+the rules of your institution.
+
+## Step 3: Work with a coding agent {#agents}
+
+A coding agent is an AI assistant that works on the files of a project. It
+reads the files, changes them and runs the code. Two such tools are Claude
+Code and Codex. When the project is on GitHub, the agent can work on a
+computer in the cloud. You do not need your own computer for this.
+
+The next task of the example is a table of the hours per day in each year.
+This time the agent writes the code.
+
+:::{.cr-section}
+
+The project is a repository on GitHub. It contains the paper and the
+data. @cr-setup-1
+
+You start a session. The agent works on a copy of the repository, on a
+computer in the cloud. A setup script installs R and Quarto there. @cr-setup-2
+
+You write the task in normal language. Give one task at a time. @cr-ask
+
+The agent reads the files. Then it writes the code. [@cr-log]{highlight="1-3"}
+
+It renders the paper, so the R code runs. A message from R appears in the
+rendered paper. It does not belong there. [@cr-log]{highlight="4-6"}
+
+The agent corrects the code and renders again. Then it sends the change to
+GitHub as a *branch*, a separate version. Your paper is not changed
+yet. [@cr-log]{highlight="7-10"}
+
+These are the changed lines. Each new line starts with a plus sign: a table
+and a sentence that refers to it. @cr-diff
+
+Read the changes before you accept them. This line divides by 365 days. R
+reports no error. But the data start in April 2014 and end in September
+2026. [@cr-diff]{highlight="11"}
+
+So you reply, as you would reply to a colleague. @cr-reply
+
+When the change is correct, you *merge* it: it becomes part of your paper.
+The new table shows 2.0 hours of podcasts per day for 2026. The first
+version showed 1.5. @cr-merged
 
 :::{#cr-setup-1}
 ::: {.tour-setup}
@@ -295,11 +404,11 @@ shows 2.0 hours of podcasts a day, where the first version had 1.5. @cr-merged
 ::: {.tour-slip}
 [GitHub]{.tour-slip-label}
 
-Your repository: `paper.qmd` and `spotify.csv`
+The repository: `paper.qmd` and `spotify.csv`
 :::
 
 ::: {.tour-link .is-off}
-the files come down, a branch with the change goes back
+the agent gets a copy of the files and sends its changes back
 :::
 
 ::: {.tour-slip .is-off}
@@ -309,7 +418,7 @@ A copy of the repository, R, Quarto and the agent
 :::
 
 ::: {.tour-link .is-off}
-you ask, the agent reports
+you write the task, the agent reports
 :::
 
 ::: {.tour-slip .is-off}
@@ -327,11 +436,11 @@ A browser or a phone
 ::: {.tour-slip}
 [GitHub]{.tour-slip-label}
 
-Your repository: `paper.qmd` and `spotify.csv`
+The repository: `paper.qmd` and `spotify.csv`
 :::
 
 ::: {.tour-link}
-the files come down, a branch with the change goes back
+the agent gets a copy of the files and sends its changes back
 :::
 
 ::: {.tour-slip}
@@ -341,7 +450,7 @@ A copy of the repository, R, Quarto and the agent
 :::
 
 ::: {.tour-link}
-you ask, the agent reports
+you write the task, the agent reports
 :::
 
 ::: {.tour-slip}
@@ -355,10 +464,11 @@ A browser or a phone
 
 :::{#cr-ask}
 ::: {.tour-slip}
-[You ask]{.tour-slip-label}
+[Your task]{.tour-slip-label}
 
-Add a table of hours a day by year, for music and for podcasts, to
-`paper.qmd` and refer to it in the text. Render the paper and fix any errors.
+Add a table to `paper.qmd`: the hours per day in each year, for music and
+for podcasts. Refer to the table in the text. Render the paper and correct
+any errors.
 :::
 :::
 
@@ -384,7 +494,7 @@ Push   a branch with the change
 +
 +```{{r}}
 +#| label: tbl-years
-+#| tbl-cap: "Hours a day, by year"
++#| tbl-cap: "Hours per day, by year"
 +spotify |>
 +  group_by(year = year(quarter),
 +           kind) |>
@@ -397,74 +507,105 @@ Push   a branch with the change
 +  knitr::kable(digits = 1)
 +```
 +
-+@tbl-years gives the hours a day.
++@tbl-years shows the hours per day.
 ````
 :::
 
 :::{#cr-reply}
 ::: {.tour-slip}
-[You answer]{.tour-slip-label}
+[Your reply]{.tour-slip-label}
 
-2014 and 2026 are not full years. Divide by the days the data cover. Say so
-under the table.
+The data do not cover the full years 2014 and 2026. Divide by the number of
+days with data. Explain this below the table.
 :::
 :::
 
 :::{#cr-merged}
-![](tour/paper-web-agent.png){.tour-scroll fig-alt="The end of the paper as a web page. The new table of hours a day by year, for music and for podcasts, and the sentence below it are framed. The sentence says that 2014 and 2026 are not full years in the data and that the table divides by the days they cover."}
+![](tour/paper-web-agent.png){.tour-scroll fig-alt="The end of the paper as a web page. The new table of hours per day by year, for music and for podcasts, and the sentences below it are framed. They say that the data do not cover the full years 2014 and 2026 and that the table divides by the number of days with data."}
 :::
 
 :::
 
-This website is built that way; the task shown here is made up. I use
-[Claude Code](https://code.claude.com/docs/en/claude-code-on-the-web), which
-runs such sessions from a browser or a phone. OpenAI's
-[Codex](https://learn.chatgpt.com/docs/cloud) and GitHub's
-[Copilot](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)
-work along the same lines. These tools generally need a paid plan.
+The task shown here is invented. This website, however, is made in this way.
 
-Describe the project once, in a short file of notes that the agent reads
-every time it starts: how to build and check the work and what to ask about
-first. My [thesis template](https://github.com/valentinklotzbuecher/ufr_thesis)
-has [one to adapt](https://github.com/valentinklotzbuecher/ufr_thesis/blob/master/AGENTS.md).
+### What you gain
 
-## What stays with you {#judgement}
+- **A first version in minutes.** The agent writes the code, also for things
+  that you have not done before.
+- **The agent tests its own work.** The paper is a Quarto file, so the agent
+  can render it. It sees errors and corrects them.
+- **You see every change.** The project is on GitHub, so the work of the
+  agent arrives as changed lines on a separate branch. Your paper changes
+  only when you merge.
+- **You can work from anywhere.** You give a task and read the result in a
+  browser or on a phone.
 
-- **The decisions.** The question, the sample, the model and what the results
-  mean. An agent will propose answers to all of them; they are yours to make
-  and to defend.
-- **The checking.** Read every change and rerun the analysis yourself. Agents
-  are fast and sound sure of themselves when they are wrong.
-- **The data.** What an agent reads is sent to its provider. Keep personal
-  data, such as patient data, out of its reach. Follow your institution's
-  rules, including those on declaring the use of AI.
+### What stays with you {#judgement}
 
-## And further {#further}
+- **The decisions.** The question, the data, the model and the
+  interpretation of the results. An agent will suggest all of them. You
+  decide. You are responsible for the results.
+- **The checking.** Read every change and rerun the analysis yourself. An
+  agent works fast. It also sounds certain when it is wrong.
+- **The data.** The agent can read the files of the project. What it reads
+  is sent to its provider. Keep patient data and other personal data out of
+  its reach. Follow the rules of your institution, also on declaring the use
+  of AI.
 
-A page made with Quarto is a web page, so it can hold whatever a browser can
-run. Quarto has [chunks for JavaScript](https://quarto.org/docs/interactive/ojs/)
-as it has for R. The figure below is one, drawn by a script that a coding
-agent wrote. It turns to the question of what I listened to. Every dot is an
-artist, as large as the hours I gave it. The artists first played in one year
-form a ring around those of the years before. Scroll through the years.
+### Do it yourself
+
+1. Choose a tool:
+   [Claude Code](https://code.claude.com/docs/en/claude-code-on-the-web) or
+   [Codex](https://learn.chatgpt.com/docs/cloud). A paid plan is usually
+   needed.
+2. Sign in and connect the tool with your GitHub account. Choose the
+   repository.
+3. The computer in the cloud needs R and Quarto. Both tools let you save a
+   script that installs software at the start of a session. The agent can
+   write this script for you.
+4. Write a small first task, for example the one shown above. Read the
+   changed lines. Ask for corrections in the same session.
+5. When the change is correct, let the tool create a *pull request* on
+   GitHub. This is a proposal to merge the branch. Merge it there. Then
+   click *Pull* in RStudio to get the new version onto your computer.
+6. Describe the project once, in a file that the agent reads at the start of
+   every session: `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex. Write
+   there how to render the paper, how to check the results and what the
+   agent must ask before it changes something. My
+   [thesis template](https://github.com/valentinklotzbuecher/ufr_thesis) has
+   [an example](https://github.com/valentinklotzbuecher/ufr_thesis/blob/master/AGENTS.md).
+
+## Extra: interactive figures {#further}
+
+A paper rendered to HTML is a web page. It can contain everything that a
+browser can run. Quarto has
+[code chunks for JavaScript](https://quarto.org/docs/interactive/ojs/), as
+it has for R. The two figures below are made in this way. A coding agent
+wrote their script. They answer the second question: what did I listen to?
+
+In the first figure, every dot is an artist. The larger the dot, the more
+hours I listened to this artist. All artists that I played for the first
+time in the same year form a ring. Each ring lies around the rings of the
+earlier years. Scroll to go through the years.
 
 :::{.cr-section .tour-figure}
 
-It starts in 2014 with 124 artists. They are the centre. [@cr-rings]{year="2014"}
+The data start in 2014 with 124 artists. They are in the centre. [@cr-rings]{year="2014"}
 
-Each year lays a ring around the last. By the end of 2016 there are 1,948
-artists. [@cr-rings]{year="2016"}
+Each year adds a ring. At the end of 2016 there are 1,948 artists. [@cr-rings]{year="2016"}
 
 2017 is the year with the most music. It adds 1,093 artists. [@cr-rings]{year="2017" mark="2017"}
 
-Then the rings get thinner. 2021 adds 246, the fewest of any full year. [@cr-rings]{year="2021" mark="2021"}
+After that the rings become thinner. 2021 adds 246 artists, the smallest
+number of a complete year. [@cr-rings]{year="2021" mark="2021"}
 
-2023 is wide again: 994 new artists. [@cr-rings]{year="2023" mark="2023"}
+2023 is wide again, with 994 new artists. [@cr-rings]{year="2023" mark="2023"}
 
-By September 2026 there are 8,235. The large dots sit near the centre: the
-first three rings got 59% of all the hours. [@cr-rings]{year="2026" mark="2014,2015,2016"}
+In September 2026 there are 8,235 artists. The large dots are near the
+centre. The first three rings have 59% of all hours. [@cr-rings]{year="2026" mark="2014,2015,2016"}
 
-Most dots are small. Half of the artists got less than nine minutes. [@cr-rings]{year="2026"}
+Most dots are small. Half of the artists have less than nine minutes in
+total. [@cr-rings]{year="2026"}
 
 :::{#cr-rings}
 ```{ojs}
@@ -486,9 +627,11 @@ artists = FileAttachment("example/artists.csv").text()
 following = story.follow(crTriggerIndex, crTriggerProgress)
 ```
 
-Now it is yours. Play the years or tap a ring. If you have run the script on
-your own export, open your `artists.csv` here. It is read in your browser and
-sent nowhere.
+Below is the same figure with controls. Click *Play* or move the slider to
+go through the years. Point at a ring or tap it to see its numbers. If you
+have made the tables from your own Spotify data, you can open your
+`artists.csv` here. The file is read in your browser. It is not sent
+anywhere.
 
 ```{ojs}
 //| echo: false
@@ -496,11 +639,13 @@ sent nowhere.
 ringsFigure(artists)
 ```
 
-Where does the music come from? The export names an artist but no country.
-[MusicBrainz](https://musicbrainz.org/), a public catalogue of music, has one
-for most artists. Its tables can be downloaded whole, so nothing about my
-listening was sent to it. It gives a country for 94% of the hours of music.
-The United States and the United Kingdom have 73% of those.
+The second figure is a map. It shows the countries that the artists come
+from. The Spotify data name the artist but not the country.
+[MusicBrainz](https://musicbrainz.org/), a public catalogue of music, lists
+a country for most artists. Its tables can be downloaded as a whole. So
+nothing about my listening was sent to MusicBrainz. The tables give a
+country for 94% of the hours of music. The United States and the United
+Kingdom together have 73% of these hours.
 
 ```{ojs}
 //| echo: false
@@ -516,31 +661,33 @@ mapFigure(world)
 ```
 
 ::: {.tour-note}
-Data: my Spotify history once more. The rings draw the table
+Data: my Spotify history. The first figure uses the table
 [artists.csv](example/artists.csv). It has one row for each artist and no
-names: the year of the first play of 30 seconds or more, and the hours in
-all. Within a ring the artists with the most hours come first. The map draws
-[countries.csv](example/countries.csv): one row for each country with at
-least three artists, and one row for the 39 other countries together. A
-country is the one that MusicBrainz, whose data are in the public domain,
-gives for an artist of that name. Where several artists share a name, the
-one it knows most about is taken. That is sometimes the wrong one. A script
-computes every number in this part. It stops if one of them no longer holds.
+names: the year of the first play of at least 30 seconds and the total
+hours. Within a ring, the artists with the most hours come first. The map
+uses [countries.csv](example/countries.csv). It has one row for each country
+with at least three artists and one row for the 39 other countries together.
+The country is the one that MusicBrainz lists for an artist of this name.
+The data of MusicBrainz are in the public domain. If several artists have
+the same name, the one with the most information in the catalogue is used.
+This is sometimes the wrong artist. A script computes every number in this
+part of the page. It stops if a number is no longer correct.
 :::
 
 ## Examples {#examples}
 
-The paper of this tour, then examples from a seminar I taught at the
-University of Freiburg in the winter term 2024/25, *Reproducible Research
-Pipelines with R and Quarto*.
+The first entry is the paper of this tour. The others are from a seminar
+that I taught at the University of Freiburg in the winter term 2024/25,
+*Reproducible Research Pipelines with R and Quarto*.
 
 ::: {.ledger}
 
 * [Tour]{.ledger-label} **The paper of this tour**
 
   One file and its data, with the web page, the PDF and the Word file that
-  it renders to. The source also holds the script that makes the data from a
-  Spotify export, for the paper and for the figure above.
+  Quarto makes from it. The source also contains the script that makes the
+  tables from a Spotify export: the table of the paper and the table of the
+  figure with the rings.
 
   ::: {.ledger-links}
   [Web page](example/paper.html) | [PDF](example/paper.pdf) | [Word](example/paper.docx) | [Source](example/paper-source.zip)
@@ -548,8 +695,8 @@ Pipelines with R and Quarto*.
 
 * [Report]{.ledger-label} **A first report**
 
-  A Quarto document built step by step, with a summary table, a figure,
-  cross-references and citations.
+  A Quarto document that is built step by step, with a summary table, a
+  figure, cross-references and citations.
 
   ::: {.ledger-links}
   [Handout](handouts/getting-started.html) | [Source](source/getting-started.zip)
@@ -575,8 +722,8 @@ Pipelines with R and Quarto*.
 
 * [Slides]{.ledger-label} **Slides**
 
-  Simulated data, estimates and figures on slides, here on how to read p-values
-  and confidence intervals.
+  Simulated data, estimates and figures on slides. The topic is how to read
+  p-values and confidence intervals.
 
   ::: {.ledger-links}
   [Slides](slides/interpreting-estimates.html) | [Source](source/interpreting-estimates.zip)
@@ -584,8 +731,8 @@ Pipelines with R and Quarto*.
 
 * [Paper]{.ledger-label} []{#template}**A paper or thesis**
 
-  A project that sets up the title page, numbered sections, cross-references
-  and a bibliography, as web pages and as a PDF.
+  A project with a title page, numbered sections, cross-references and a
+  bibliography, as web pages and as a PDF.
 
   ::: {.ledger-links}
   [Template (.zip)](template/quarto-template.zip) | [Example PDF](template/example.pdf)
@@ -593,8 +740,8 @@ Pipelines with R and Quarto*.
 
 :::
 
-The seminar's source bundles come without data; each says where to download
-it.
+The source files of the seminar do not include the data. Each says where to
+download them.
 
 ## Where to learn more {#reading}
 
