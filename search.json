@@ -1,59 +1,227 @@
 [
   {
+    "objectID": "teaching/reproducible-research/course/day-3.html",
+    "href": "teaching/reproducible-research/course/day-3.html",
+    "title": "Day 3: Work with a coding agent",
+    "section": "",
+    "text": "The tour | The course | Day 1 | Day 2 | Day 3\nThis day is step 3 of the tour. You connect a coding agent with the repository of day 2. You give it a task, check what it did and take the result over."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-3.html#what",
+    "href": "teaching/reproducible-research/course/day-3.html#what",
+    "title": "Day 3: Work with a coding agent",
+    "section": "1. What a coding agent is",
+    "text": "1. What a coding agent is\nA coding agent is an AI assistant that works on the files of a project. It reads the files, changes them and runs the code.\n\nWhere it works. In the cloud, on a computer of its provider. It gets a copy of your repository from GitHub.\nHow its work comes back. As a branch: a separate line of versions in the repository. Your own version does not change until you accept the branch. This is called a merge.\nWhich tools there are. This page uses Claude Code and names the steps for Codex where they differ. Both usually need a paid plan.\n\nOne rule comes first. What the agent reads is sent to its provider. A repository with patient data or other personal data is not for an agent. Follow the rules of your institution."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-3.html#connect",
+    "href": "teaching/reproducible-research/course/day-3.html#connect",
+    "title": "Day 3: Work with a coding agent",
+    "section": "2. Connect the tool with GitHub",
+    "text": "2. Connect the tool with GitHub\nWith Claude Code:\n\nGo to claude.ai/code and sign in.\nThe page asks you to connect GitHub. Follow it.\nYour repository is private. So install the Claude GitHub App for your GitHub account when the page offers it.\nChoose the repository listening.\n\nWith Codex: sign in to ChatGPT, start a chat and choose Work in / Cloud. Connect your GitHub account there and choose the repository.\nCheck. The tool shows your repository and a field for a task."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-3.html#setup",
+    "href": "teaching/reproducible-research/course/day-3.html#setup",
+    "title": "Day 3: Work with a coding agent",
+    "section": "3. Give the agent R and Quarto",
+    "text": "3. Give the agent R and Quarto\nWith Claude Code, the computer in the cloud starts without R and without Quarto. A setup script installs them. It runs each time a new session starts, before the agent begins.\nIn Claude Code, open the settings of the environment and choose the row Setup script. Enter this script:\n\n\nSetup script\n\n#!/bin/bash\n# R, its packages and Quarto\napt-get update\napt-get install -y r-base-core \\\n  r-cran-tidyverse r-cran-rmarkdown\npip install quarto-cli\n\nThis script was tried in a session of Claude Code in December 2026. It ran for a few minutes. After that the paper rendered.\nThe computer in the cloud reaches only some servers. The package servers of Ubuntu and of Python are among them, so the script takes R and its packages from Ubuntu. There the package tidyverse is called r-cran-tidyverse. The versions are somewhat older than on your computer.\nIn Codex, the environment has a field Install script for the same purpose. If the script does not work there, ask the agent to write one. It can try the commands in its session.\nCheck. Start a new session and write: Which versions of R and of Quarto are installed? The agent answers with two version numbers."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-3.html#first",
+    "href": "teaching/reproducible-research/course/day-3.html#first",
+    "title": "Day 3: Work with a coding agent",
+    "section": "4. A first task",
+    "text": "4. A first task\nStart small. Write:\n\nRender paper.qmd and tell me whether it works.\n\nThe agent reads the file, runs quarto render paper.qmd and reports.\nCheck. The agent says that the paper was rendered. If it says that something is missing, go back to step 3."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-3.html#task",
+    "href": "teaching/reproducible-research/course/day-3.html#task",
+    "title": "Day 3: Work with a coding agent",
+    "section": "5. A real task",
+    "text": "5. A real task\nNow the task of the tour:\n\nAdd a table to paper.qmd: the hours per day in each year, for music and for podcasts. Refer to the table in the text. Render the paper and correct any errors.\n\nA good task says three things: what you want, in which file and how the agent can check its work. Give one task at a time.\nThe agent reads the files, writes the code and renders the paper. If R reports an error or a warning, it changes the code and renders again. Then it sends its changes to GitHub as a branch.\nCheck. The session shows a summary of what the agent did. It also shows the changed lines."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-3.html#read",
+    "href": "teaching/reproducible-research/course/day-3.html#read",
+    "title": "Day 3: Work with a coding agent",
+    "section": "6. Read what changed",
+    "text": "6. Read what changed\nRead every changed line before you accept it. In Claude Code the session shows a card Changes. Click the line counts on it to see the lines. A line with a plus sign is new. A line with a minus sign is removed.\nTry it. This is the change from the tour. The code runs and R reports no error. One line is still wrong for these data. Which one?\n\n\npaper.qmd\n\n   knitr::kable()\n ```\n+\n+```{r}\n+#| label: tbl-years\n+#| tbl-cap: \"Hours per day, by year\"\n+spotify |&gt;\n+  group_by(year = year(quarter),\n+           kind) |&gt;\n+  summarise(\n+    hours = sum(hours) / 365,\n+    .groups = \"drop\"\n+  ) |&gt;\n+  pivot_wider(names_from = kind,\n+              values_from = hours) |&gt;\n+  knitr::kable(digits = 1)\n+```\n+\n+@tbl-years shows the hours per day.\n\n\n\n\n\n\n\nNoteSolution\n\n\n\n\n\nThe line hours = sum(hours) / 365 divides each year by 365 days. The data start in April 2014 and end in September 2026. So the first and the last year are not complete. Their values come out too small. For 2026 the table shows 1.5 hours of podcasts per day. The right value is 2.0.\nThe table spotify.csv has the column days for this reason. The right line is hours = sum(hours) / sum(days)."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-3.html#reply",
+    "href": "teaching/reproducible-research/course/day-3.html#reply",
+    "title": "Day 3: Work with a coding agent",
+    "section": "7. Reply",
+    "text": "7. Reply\nWrite to the agent in the same session, as you would write to a colleague:\n\nThe data do not cover the full years 2014 and 2026. Divide by the number of days with data. Explain this below the table.\n\nThe agent changes the code, renders again and sends the new version to the same branch.\nCheck. The changed lines now divide by sum(days). A sentence below the table explains it."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-3.html#merge",
+    "href": "teaching/reproducible-research/course/day-3.html#merge",
+    "title": "Day 3: Work with a coding agent",
+    "section": "8. Take the result over",
+    "text": "8. Take the result over\n\nIn Claude Code, click Create PR. This makes a pull request on GitHub: a proposal to merge the branch.\nOpen the pull request on GitHub. Look at the changed files once more.\nClick Merge pull request and confirm.\nIn RStudio, click Pull. The new version is now on your computer.\n\nCheck. Your paper.qmd contains the new table. Render the paper yourself. Table 2 shows 2.0 hours of podcasts per day for 2026."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-3.html#notes",
+    "href": "teaching/reproducible-research/course/day-3.html#notes",
+    "title": "Day 3: Work with a coding agent",
+    "section": "9. Describe the project once",
+    "text": "9. Describe the project once\nAn agent starts every session without knowing your project. Write down what it has to know in a file named AGENTS.md, in the main folder of the repository. Codex reads this file at the start of every session. Claude Code reads it too, as long as the repository has no file CLAUDE.md.\n\n\nAGENTS.md\n\n# Notes for the agent\n\nA short paper in Quarto, `paper.qmd`,\non the data in `spotify.csv`.\n\n## Build and check\n- `quarto render paper.qmd` renders the\n  paper. Render after every change.\n- The rendered paper must not show\n  messages or warnings from R.\n\n## Rules\n- No number is typed into the text.\n  R computes it.\n- The first and the last year of the data\n  are not complete. Divide by the column\n  `days`, never by 365.\n\n## Ask me before you\n- change which data are used,\n- delete a file.\n\nKeep the file short. When the agent makes the same mistake twice, add a line. My thesis template has a longer example.\nTry it. Add the file to your repository. Start a new session and ask: What do you know about this project?\nCheck. The agent names the rules from the file."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-3.html#judgement",
+    "href": "teaching/reproducible-research/course/day-3.html#judgement",
+    "title": "Day 3: Work with a coding agent",
+    "section": "10. What stays with you",
+    "text": "10. What stays with you\n\nThe decisions. The question, the data, the model and the interpretation of the results. An agent will suggest all of them. You decide. You are responsible for the results.\nThe checking. Read every change and rerun the analysis yourself. An agent works fast. It also sounds certain when it is wrong.\nThe data. The agent can read the files of the project. What it reads is sent to its provider. Keep patient data and other personal data out of its reach.\nThe rules. Universities, journals and employers have rules on the use of AI. Find out which apply to you. Say how you used AI."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-3.html#more",
+    "href": "teaching/reproducible-research/course/day-3.html#more",
+    "title": "Day 3: Work with a coding agent",
+    "section": "11. Ask for more",
+    "text": "11. Ask for more\nWhen this works, you can ask for things that you would not program yourself. The last part of the tour shows two: a figure in JavaScript and a map for which the agent matched 8,235 artists with a public catalogue.\nFor a larger task:\n\nSay what the result is for, which data it may use and what must not happen. For the map this was: no name of an artist may be sent to another service.\nAsk for a plan first. Agree on it before the agent writes code.\nAsk what is uncertain in the result. For the map, the agent reported that a match by name is sometimes wrong."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-3.html#problems",
+    "href": "teaching/reproducible-research/course/day-3.html#problems",
+    "title": "Day 3: Work with a coding agent",
+    "section": "If something does not work",
+    "text": "If something does not work\n\nThe agent says that R or Quarto is not installed. The setup script is missing or has failed. Check step 3. A change to the script counts from the next new session.\nThe agent does not see the repository. The connection with GitHub is missing, or the Claude GitHub App is not installed for a private repository. Check step 2.\nA package cannot be installed. The computer in the cloud does not reach the usual server for R packages. Many packages exist under an Ubuntu name: r-cran- and the name of the package in small letters. Add this name to the setup script. For other packages, ask the agent.\nThe changes are not on GitHub. Ask the agent to push its branch.\n\nThe documentation of Claude Code on the web and of Codex has the current steps of each tool.\n\nBack to the tour or to the course"
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-1.html",
+    "href": "teaching/reproducible-research/course/day-1.html",
+    "title": "Day 1: Write the paper in Quarto",
+    "section": "",
+    "text": "The tour | The course | Day 1 | Day 2 | Day 3\nThis day is step 1 of the tour. At the end you have a paper that reads its data, computes its numbers and draws its figure and its table each time it is rendered. Then you start a paper of your own."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-1.html#setup",
+    "href": "teaching/reproducible-research/course/day-1.html#setup",
+    "title": "Day 1: Write the paper in Quarto",
+    "section": "1. Set up",
+    "text": "1. Set up\n\nInstall R, RStudio and Quarto, each in its current version.\nInstall two packages. Run these lines in the R console:\ninstall.packages(\"tidyverse\")\ninstall.packages(\"rmarkdown\")\nThe paper uses the first package. Quarto needs the second to run R code.\nDownload the files of the paper. Unpack them into a new folder, for example listening.\nMake the folder a project. In RStudio choose File / New Project / Existing Directory and select the folder. From now on you open this project to work on the paper. R then starts in the folder and finds the data there.\n\nCheck. The Files pane of RStudio shows paper.qmd, spotify.csv and spotify.R."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-1.html#script",
+    "href": "teaching/reproducible-research/course/day-1.html#script",
+    "title": "Day 1: Write the paper in Quarto",
+    "section": "2. Start from a script",
+    "text": "2. Start from a script\nA first course in R ends with a script like this one. It reads a table and draws a plot. Make a new script with File / New File / R Script, copy the lines into it and run them.\n\n\nplot.R\n\nlibrary(tidyverse)\nspotify &lt;- read_csv(\"spotify.csv\")\n\nggplot(spotify,\n       aes(quarter, hours / days,\n           colour = kind)) +\n  geom_line(linewidth = 0.8) +\n  scale_colour_manual(\n    values = c(\"#7040A0\", \"#008C9E\")\n  ) +\n  labs(x = NULL, y = \"Hours per day\",\n       colour = NULL) +\n  theme_minimal(base_size = 13) +\n  theme(legend.position = \"top\")\n\nThe table has one row for each quarter and each kind of listening: music and podcasts. hours is the time that I listened. days is the number of days of the quarter that the data cover. So hours / days is the hours per day.\nCheck. The Plots pane shows two lines from 2014 to 2026, one for music and one for podcasts.\nTo use this plot in a paper, you would now save it as a file and insert it into Word. You would do this again after every change. With Quarto this step is not needed."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-1.html#render",
+    "href": "teaching/reproducible-research/course/day-1.html#render",
+    "title": "Day 1: Write the paper in Quarto",
+    "section": "3. Render the paper",
+    "text": "3. Render the paper\nOpen paper.qmd. It is a text file. It contains the text of a short paper and the code of the script. Click Render (Ctrl/Cmd + Shift + K). R runs the code. Quarto builds the paper from the text and the results. RStudio shows the paper next to the editor.\nCheck. The paper has a title, a sentence that says “The data contain 6549 hours”, a figure and a table. The folder has a new file, paper.html."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-1.html#parts",
+    "href": "teaching/reproducible-research/course/day-1.html#parts",
+    "title": "Day 1: Write the paper in Quarto",
+    "section": "4. The three parts of the file",
+    "text": "4. The three parts of the file\nThis is the beginning of paper.qmd:\n\n\npaper.qmd\n\n---\ntitle: \"Twelve years of listening\"\nsubtitle: \"Data: my Spotify history\"\nformat: html\nexecute:\n  echo: false\n---\n\n```{r}\n#| include: false\nlibrary(tidyverse)\nspotify &lt;- read_csv(\"spotify.csv\")\n```\n\nThe data contain\n`r round(sum(spotify$hours))` hours.\n\n\nThe settings are between the two lines ---. Here they give the title, the format and echo: false. The format html is a web page. echo: false hides the code in the rendered paper.\nThe text is written as plain text. A few signs give it structure: ## Data is a heading, *word* is italic and **word** is bold.\nThe code is in blocks called chunks. A chunk starts with a line of three backticks and {r}. It ends with a line of three backticks. A line that starts with #| is an option of the chunk. include: false means: run this chunk, but show nothing of it in the paper.\n\nTry it. Change the title. Add the heading ## Data above the first sentence. Render again.\nCheck. The paper shows the new title and the heading."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-1.html#number",
+    "href": "teaching/reproducible-research/course/day-1.html#number",
+    "title": "Day 1: Write the paper in Quarto",
+    "section": "5. A number that R computes",
+    "text": "5. A number that R computes\nThe number in the first sentence is not typed. In the file the sentence reads:\nThe data contain\n`r round(sum(spotify$hours))` hours.\nThe part between the two backticks starts with r. What follows is R code. When the paper is rendered, R computes the value and Quarto writes it into the sentence.\nTry it. Add this sentence to the text and render:\nThe data cover\n`r n_distinct(spotify$quarter)` quarters.\nCheck. The paper says “The data cover 50 quarters.”"
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-1.html#chunks",
+    "href": "teaching/reproducible-research/course/day-1.html#chunks",
+    "title": "Day 1: Write the paper in Quarto",
+    "section": "6. Code chunks",
+    "text": "6. Code chunks\nA chunk is a piece of the script. You can run it in the editor: click the green arrow at its upper right corner, or put the cursor on a line and press Ctrl/Cmd + Enter. This is how you write and test the code.\nRender is different. It starts R anew and runs all chunks from top to bottom. So the paper must load its packages and its data itself. This is what makes it repeatable: the paper does not depend on what you happened to run before.\nTry it. In the settings, change echo: false to echo: true. Render.\nCheck. The code of the figure and of the table now appears in the paper. The first chunk stays hidden, because it has include: false. Change the setting back to echo: false."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-1.html#labels",
+    "href": "teaching/reproducible-research/course/day-1.html#labels",
+    "title": "Day 1: Write the paper in Quarto",
+    "section": "7. A figure and a table with labels",
+    "text": "7. A figure and a table with labels\nThe figure is made by a chunk, at the place where it appears in the paper:\n\n\npaper.qmd\n\n```{r}\n#| label: fig-hours\n#| fig-cap: \"Music and podcasts\"\nggplot(spotify,\n       aes(quarter, hours / days,\n           colour = kind)) +\n  geom_line(linewidth = 0.8) +\n  scale_colour_manual(\n    values = c(\"#7040A0\", \"#008C9E\")\n  ) +\n  labs(x = NULL, y = \"Hours per day\",\n       colour = NULL) +\n  theme_minimal(base_size = 13) +\n  theme(legend.position = \"top\")\n```\n\n\nlabel gives the chunk a name. A label that starts with fig- makes a numbered figure. A label that starts with tbl- makes a numbered table.\nfig-cap is the caption of the figure. For a table it is tbl-cap.\nIn the text, @fig-hours refers to the figure. Quarto writes “Figure 1” there. The numbers stay right when you add or move a figure.\n\nTry it. Add a second figure at the end of the file, with a sentence that refers to it:\n```{r}\n#| label: fig-kind\n#| fig-cap: \"Hours in total\"\nggplot(spotify, aes(kind, hours)) +\n  geom_col()\n```\n\n@fig-kind shows the total hours as bars.\nCheck. The paper has a second figure with two bars. The sentence reads “Figure 2 shows the total hours as bars.”"
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-1.html#change",
+    "href": "teaching/reproducible-research/course/day-1.html#change",
+    "title": "Day 1: Write the paper in Quarto",
+    "section": "8. Change the data",
+    "text": "8. Change the data\nNow a co-author asks for the years from 2020 only. Add one line to the first chunk:\nspotify &lt;- read_csv(\"spotify.csv\") |&gt;\n  filter(year(quarter) &gt;= 2020)\nRender again.\nCheck. The first sentence now says 4594 hours. The first figure starts in 2020. The table has changed too. You did not copy anything by hand.\nTake the line out again when you have seen this."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-1.html#own",
+    "href": "teaching/reproducible-research/course/day-1.html#own",
+    "title": "Day 1: Write the paper in Quarto",
+    "section": "9. A paper of your own",
+    "text": "9. A paper of your own\n\nChoose File / New File / Quarto Document and give it a title. RStudio opens a new file with example text. Delete everything below the settings and save the file in the folder of your data.\nTake a script of your own. Put the lines that load the packages and the data into a first chunk. A new chunk is made with Code / Insert Chunk.\nPut each figure and each table into a chunk of its own, with a label and a caption.\nWrite a few sentences. Where you would type a number, let R compute it.\nRender.\n\nCheck. The paper renders without an error. No number in the text is typed."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-1.html#spotify",
+    "href": "teaching/reproducible-research/course/day-1.html#spotify",
+    "title": "Day 1: Write the paper in Quarto",
+    "section": "10. With your own Spotify data",
+    "text": "10. With your own Spotify data\nIf you use Spotify, you can run the paper on your own data. Spotify sends every user their data on request. Ask for the Extended streaming history. It arrives as a folder of files.\nPut the folder next to spotify.R, under the name that it comes with: Spotify Extended Streaming History. Open spotify.R in RStudio and click Source.\nCheck. The script writes a new spotify.csv. Render the paper: it now describes your listening."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-1.html#problems",
+    "href": "teaching/reproducible-research/course/day-1.html#problems",
+    "title": "Day 1: Write the paper in Quarto",
+    "section": "If something does not work",
+    "text": "If something does not work\n\n“there is no package called …” The package is not installed. Run the two lines of step 1.\n“… does not exist in current working directory” R does not find the data. The data file must be in the same folder as the .qmd file, because R runs the code of a paper in the folder of the paper.\nAn error that names YAML. There is a slip in the settings. Each setting is on its own line. A space follows the colon. echo stands two spaces to the right, below execute.\n“Duplicate chunk label” Two chunks have the same label. Give each its own.\n?@fig-kind in the paper. The text refers to a label that no chunk has. Compare the spelling.\n\nQuarto’s own tutorial, Hello, Quarto, shows more. The Quarto guide is the reference for every option.\n\nNext: Day 2: Other formats and GitHub"
+  },
+  {
     "objectID": "teaching/reproducible-research/index.html",
     "href": "teaching/reproducible-research/index.html",
     "title": "Reproducible research with R, Quarto and coding agents",
     "section": "",
-    "text": "Spotify keeps a list of everything that a user plays: every song and every podcast episode. I asked Spotify for my data: twelve years of listening. This page analyses them. How much did I listen? What did I listen to? How did this change over the years?\nThe analysis is only the example, here as a short paper. A report, slides or a thesis are made in the same way. The topic is how to work with R so that an analysis can be repeated at any time: by you, by your co-authors and by reviewers. The page shows this in three steps.\nYou need a first course in R: you can open RStudio, import a data set and draw a plot. Each step first shows the idea with the example. Then it says what you gain and lists what to do yourself. As a course, each step would be one day."
+    "text": "Spotify keeps a list of everything that a user plays: every song and every podcast episode. I asked Spotify for my data: twelve years of listening. This page analyses them. How much did I listen? What did I listen to? How did this change over the years?\nThe analysis is only the example, here as a short paper. A report, slides or a thesis are made in the same way. The topic is how to work with R so that an analysis can be repeated at any time: by you, by your co-authors and by reviewers. The page shows this in three steps.\nThis page shows what is possible. It does not explain every step. The course does that: three days, one for each step, also for learning alone. You need a first course in R."
   },
   {
     "objectID": "teaching/reproducible-research/index.html#quarto",
     "href": "teaching/reproducible-research/index.html#quarto",
     "title": "Reproducible research with R, Quarto and coding agents",
     "section": "Step 1: Write the paper in Quarto",
-    "text": "Step 1: Write the paper in Quarto\nAfter a first R course, most people work like this. The analysis is an R script. Each figure is saved as a file. Each table and each number is copied into Word by hand. When the data change, all of this is done again.\nWith Quarto, the paper is one text file that contains the text and the R code. To render the file means that R runs the code and Quarto builds the paper from the text and the results. Nothing is copied by hand.\n\n\n\n\nStart with what you know: an R script. It reads a table with my hours of music and of podcasts per quarter. Then it draws a plot.\n\n\n\n\nRun the script in RStudio. The plot appears.\n\n\n\n\nThe plot answers the first question. I listened to the most music in 2017. Since 2025 I have listened to more podcasts than music.\n\n\n\n\nNow the paper. It is a text file, paper.qmd. It contains the code of the script, in two blocks called chunks.\n\n\n\n\nThe file starts with the settings. format: html means that the result is a web page.\n\n\n\n\nThen comes the text. This number is not typed. R computes it.\n\n\n\n\nThe figure and the table are made inside the paper, at the place where they appear. You do not save them as files and insert them by hand.\n\n\n\n\nBoth have a label. The text refers to the label. Quarto inserts the number.\n\n\n\n\nClick Render in RStudio. R runs the code. The paper appears as a web page.\n\n\n\n\nNow a co-author asks for the years from 2020 only. This needs one more line of code.\n\n\n\n\nRender again. The number, the figure and the table have changed with the data. Nothing was copied by hand.\n\n\n\n\n\n\n\n\nplot.R\n\nlibrary(tidyverse)\nspotify &lt;- read_csv(\"spotify.csv\")\n\nggplot(spotify,\n       aes(quarter, hours / days,\n           colour = kind)) +\n  geom_line(linewidth = 0.8) +\n  scale_colour_manual(\n    values = c(\"#7040A0\", \"#008C9E\")\n  ) +\n  labs(x = NULL, y = \"Hours per day\",\n       colour = NULL) +\n  theme_minimal(base_size = 13) +\n  theme(legend.position = \"top\")\n\n\n\n\n\n\n\n\npaper.qmd\n\n---\ntitle: \"Twelve years of listening\"\nsubtitle: \"Data: my Spotify history\"\nformat: html\nexecute:\n  echo: false\n---\n\n```{r}\n#| include: false\nlibrary(tidyverse)\nspotify &lt;- read_csv(\"spotify.csv\")\n```\n\nThe data contain\n`r round(sum(spotify$hours))` hours.\n@fig-hours shows the hours per day.\n@tbl-kind shows the total hours.\n\n```{r}\n#| label: fig-hours\n#| fig-cap: \"Music and podcasts\"\nggplot(spotify,\n       aes(quarter, hours / days,\n           colour = kind)) +\n  geom_line(linewidth = 0.8) +\n  scale_colour_manual(\n    values = c(\"#7040A0\", \"#008C9E\")\n  ) +\n  labs(x = NULL, y = \"Hours per day\",\n       colour = NULL) +\n  theme_minimal(base_size = 13) +\n  theme(legend.position = \"top\")\n```\n\n```{r}\n#| label: tbl-kind\n#| tbl-cap: \"Hours by kind\"\nspotify |&gt;\n  group_by(kind) |&gt;\n  summarise(hours = sum(hours)) |&gt;\n  knitr::kable()\n```\n\n\n\n\n\n\n\n\npaper.qmd\n\n---\ntitle: \"Twelve years of listening\"\nsubtitle: \"Data: my Spotify history\"\nformat: html\nexecute:\n  echo: false\n---\n\n```{r}\n#| include: false\nlibrary(tidyverse)\nspotify &lt;- read_csv(\"spotify.csv\") |&gt;\n  filter(year(quarter) &gt;= 2020)\n```\n\nThe data contain\n`r round(sum(spotify$hours))` hours.\n@fig-hours shows the hours per day.\n@tbl-kind shows the total hours.\n\n```{r}\n#| label: fig-hours\n#| fig-cap: \"Music and podcasts\"\nggplot(spotify,\n       aes(quarter, hours / days,\n           colour = kind)) +\n  geom_line(linewidth = 0.8) +\n  scale_colour_manual(\n    values = c(\"#7040A0\", \"#008C9E\")\n  ) +\n  labs(x = NULL, y = \"Hours per day\",\n       colour = NULL) +\n  theme_minimal(base_size = 13) +\n  theme(legend.position = \"top\")\n```\n\n```{r}\n#| label: tbl-kind\n#| tbl-cap: \"Hours by kind\"\nspotify |&gt;\n  group_by(kind) |&gt;\n  summarise(hours = sum(hours)) |&gt;\n  knitr::kable()\n```\n\n\n\n\n\n\n\n\n\nWhat you gain\n\nText and results always match. Every number, figure and table is computed from the data each time the paper is rendered.\nChanges are easy. With new data or a new request, you change the code and render again.\nThe analysis can be checked and repeated. The file shows how each result was made. You can run it again next year. A co-author or a reviewer can run it too.\n\n\n\nDo it yourself\n\nInstall R, RStudio and Quarto, each in its current version.\nInstall two packages. Run these lines in R:\ninstall.packages(\"tidyverse\")\ninstall.packages(\"rmarkdown\")\nThe paper uses the first package. Quarto needs the second to run R code.\nDownload the files of the paper and unpack them. Open paper.qmd in RStudio and click Render (Ctrl/Cmd + Shift + K).\nChange something, for example the title, a colour or the years. Render again.\nStart a document of your own: File / New File / Quarto Document.\n\nQuarto’s own tutorial, Hello, Quarto, explains more. If you use Spotify, you can run the paper on your own data. Spotify sends every user their data on request. The script spotify.R among the files of the paper turns them into the table that the paper reads."
+    "text": "Step 1: Write the paper in Quarto\nAfter a first R course, most people work like this. The analysis is an R script. Each figure is saved as a file. Each table and each number is copied into Word by hand. When the data change, all of this is done again.\nWith Quarto, the paper is one text file that contains the text and the R code. To render the file means that R runs the code and Quarto builds the paper from the text and the results. Nothing is copied by hand.\n\n\n\n\nStart with what you know: an R script. It reads a table with my hours of music and of podcasts per quarter. Then it draws a plot.\n\n\n\n\nRun the script in RStudio. The plot appears. It answers the first question: I listened to the most music in 2017. Since 2025 I have listened to more podcasts than music.\n\n\n\n\nNow the paper. It is a text file, paper.qmd. It contains the code of the script, in two blocks called chunks.\n\n\n\n\nThe text is in the same file. This number is not typed. R computes it.\n\n\n\n\nThe figure and the table are made inside the paper, at the place where they appear. You do not save them as files and insert them by hand.\n\n\n\n\nClick Render in RStudio. R runs the code. The paper appears as a web page.\n\n\n\n\nNow a co-author asks for the years from 2020 only. This needs one more line of code.\n\n\n\n\nRender again. The number, the figure and the table have changed with the data. Nothing was copied by hand.\n\n\n\n\n\n\n\n\nplot.R\n\nlibrary(tidyverse)\nspotify &lt;- read_csv(\"spotify.csv\")\n\nggplot(spotify,\n       aes(quarter, hours / days,\n           colour = kind)) +\n  geom_line(linewidth = 0.8) +\n  scale_colour_manual(\n    values = c(\"#7040A0\", \"#008C9E\")\n  ) +\n  labs(x = NULL, y = \"Hours per day\",\n       colour = NULL) +\n  theme_minimal(base_size = 13) +\n  theme(legend.position = \"top\")\n\n\n\n\n\n\n\n\npaper.qmd\n\n---\ntitle: \"Twelve years of listening\"\nsubtitle: \"Data: my Spotify history\"\nformat: html\nexecute:\n  echo: false\n---\n\n```{r}\n#| include: false\nlibrary(tidyverse)\nspotify &lt;- read_csv(\"spotify.csv\")\n```\n\nThe data contain\n`r round(sum(spotify$hours))` hours.\n@fig-hours shows the hours per day.\n@tbl-kind shows the total hours.\n\n```{r}\n#| label: fig-hours\n#| fig-cap: \"Music and podcasts\"\nggplot(spotify,\n       aes(quarter, hours / days,\n           colour = kind)) +\n  geom_line(linewidth = 0.8) +\n  scale_colour_manual(\n    values = c(\"#7040A0\", \"#008C9E\")\n  ) +\n  labs(x = NULL, y = \"Hours per day\",\n       colour = NULL) +\n  theme_minimal(base_size = 13) +\n  theme(legend.position = \"top\")\n```\n\n```{r}\n#| label: tbl-kind\n#| tbl-cap: \"Hours by kind\"\nspotify |&gt;\n  group_by(kind) |&gt;\n  summarise(hours = sum(hours)) |&gt;\n  knitr::kable()\n```\n\n\n\n\n\n\n\n\npaper.qmd\n\n---\ntitle: \"Twelve years of listening\"\nsubtitle: \"Data: my Spotify history\"\nformat: html\nexecute:\n  echo: false\n---\n\n```{r}\n#| include: false\nlibrary(tidyverse)\nspotify &lt;- read_csv(\"spotify.csv\") |&gt;\n  filter(year(quarter) &gt;= 2020)\n```\n\nThe data contain\n`r round(sum(spotify$hours))` hours.\n@fig-hours shows the hours per day.\n@tbl-kind shows the total hours.\n\n```{r}\n#| label: fig-hours\n#| fig-cap: \"Music and podcasts\"\nggplot(spotify,\n       aes(quarter, hours / days,\n           colour = kind)) +\n  geom_line(linewidth = 0.8) +\n  scale_colour_manual(\n    values = c(\"#7040A0\", \"#008C9E\")\n  ) +\n  labs(x = NULL, y = \"Hours per day\",\n       colour = NULL) +\n  theme_minimal(base_size = 13) +\n  theme(legend.position = \"top\")\n```\n\n```{r}\n#| label: tbl-kind\n#| tbl-cap: \"Hours by kind\"\nspotify |&gt;\n  group_by(kind) |&gt;\n  summarise(hours = sum(hours)) |&gt;\n  knitr::kable()\n```\n\n\n\n\n\n\n\n\n\nWhat you gain\n\nText and results always match. Every number, figure and table is computed from the data each time the paper is rendered.\nChanges are easy. With new data or a new request, you change the code and render again.\nThe analysis can be checked and repeated. The file shows how each result was made. You can run it again next year. A co-author or a reviewer can run it too.\n\n\nDo it yourself: Day 1 of the course"
   },
   {
     "objectID": "teaching/reproducible-research/index.html#git",
     "href": "teaching/reproducible-research/index.html#git",
     "title": "Reproducible research with R, Quarto and coding agents",
     "section": "Step 2: Other formats and GitHub",
-    "text": "Step 2: Other formats and GitHub\nThis step has two parts. First the same paper is rendered to other formats. Then the project is stored on GitHub.\n\n\n\n\nWrite typst instead of html in the settings. Render again. The same paper is now a PDF.\n\n\n\n\nWrite docx. Now it is a Word file, for example for a co-author who works in Word.\n\n\n\n\nOther formats work in the same way, for example slides. A thesis, a book or a website consists of several such files. This website is made in this way.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nformat:\n\nhtml        a web page\ntypst       a PDF\npdf         a PDF, by LaTeX\ndocx        a Word file\npptx        PowerPoint slides\nrevealjs    slides in the browser\ndashboard   a dashboard\n\n\n\n\n\nNow the second part. Git is a program that saves every version of the files in a project. GitHub is a website that stores such a project online, as a repository. A paper in Quarto consists of text files. For text files, Git shows exactly which lines have changed.\n\nWhat you gain\n\nOne file, many formats. You write the content once. A web page, a PDF, a Word file and slides are made from it.\nEvery version is saved, with the date and a short message. You see what has changed, line by line. You can go back to an earlier version. Copies such as paper_final_v3 are no longer needed.\nA second copy. The project is on your computer and on GitHub.\nWorking together. Co-authors work on the same project. They can review a change before it is merged.\nA coding agent can work on the project. This is step 3.\n\n\n\nDo it yourself\n\nCreate an account on github.com. The free plan is enough.\nCreate a new repository: click + at the top of the page, then New repository. Give it a name and choose Private.\nPut the files of the project into the repository: paper.qmd and spotify.csv. To start, the browser is enough: Add file / Upload files, then a short message that says what you added.\nFor regular work, connect RStudio with the repository. Install Git and connect it with your GitHub account. This is needed once. Then choose File / New Project / Version Control / Git in RStudio and paste the address of the repository. The project is now also a folder on your computer.\nAfter each piece of work, save a version. In the Git tab of RStudio, tick the changed files, click Commit and write a short message. Then click Push to send the version to GitHub.\n\nHappy Git and GitHub for the useR explains point 4 in detail. GitHub’s own Hello World shows a first repository in the browser.\nTake care with data. The table of this example contains only sums of my own listening. Do not put patient data or other personal data on GitHub. Follow the rules of your institution."
+    "text": "Step 2: Other formats and GitHub\nThis step has two parts. First the same paper is rendered to other formats. Then the project is stored on GitHub.\n\n\n\n\nWrite typst instead of html in the settings. Render again. The same paper is now a PDF.\n\n\n\n\nWrite docx. Now it is a Word file, for example for a co-author who works in Word.\n\n\n\n\nOther formats work in the same way, for example slides. A thesis, a book or a website consists of several such files. This website is made in this way.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nformat:\n\nhtml        a web page\ntypst       a PDF\npdf         a PDF, by LaTeX\ndocx        a Word file\npptx        PowerPoint slides\nrevealjs    slides in the browser\ndashboard   a dashboard\n\n\n\n\n\nNow the second part. Git is a program that saves every version of the files in a project. GitHub is a website that stores such a project online, as a repository. A paper in Quarto consists of text files. For text files, Git shows exactly which lines have changed.\n\nWhat you gain\n\nOne file, many formats. You write the content once. A web page, a PDF, a Word file and slides are made from it.\nEvery version is saved, with the date and a short message. You see what has changed, line by line. You can go back to an earlier version. Copies such as paper_final_v3 are no longer needed.\nWorking together. Co-authors work on the same project. They can review a change before it is merged.\nA coding agent can work on the project. This is step 3.\n\n\nDo it yourself: Day 2 of the course"
   },
   {
     "objectID": "teaching/reproducible-research/index.html#agents",
     "href": "teaching/reproducible-research/index.html#agents",
     "title": "Reproducible research with R, Quarto and coding agents",
     "section": "Step 3: Work with a coding agent",
-    "text": "Step 3: Work with a coding agent\nA coding agent is an AI assistant that works on the files of a project. It reads the files, changes them and runs the code. Two such tools are Claude Code and Codex. When the project is on GitHub, the agent can work on a computer in the cloud. You do not need your own computer for this.\nThe next task of the example is a table of the hours per day in each year. This time the agent writes the code.\n\n\n\n\nThe project is a repository on GitHub. It contains the paper and the data.\n\n\n\n\nYou start a session. The agent works on a copy of the repository, on a computer in the cloud. A setup script installs R and Quarto there.\n\n\n\n\nYou write the task in normal language. Give one task at a time.\n\n\n\n\nThe agent reads the files. Then it writes the code.\n\n\n\n\nIt renders the paper, so the R code runs. A message from R appears in the rendered paper. It does not belong there.\n\n\n\n\nThe agent corrects the code and renders again. Then it sends the change to GitHub as a branch, a separate version. Your paper is not changed yet.\n\n\n\n\nThese are the changed lines. Each new line starts with a plus sign: a table and a sentence that refers to it.\n\n\n\n\nRead the changes before you accept them. This line divides by 365 days. R reports no error. But the data start in April 2014 and end in September 2026.\n\n\n\n\nSo you reply, as you would reply to a colleague.\n\n\n\n\nWhen the change is correct, you merge it: it becomes part of your paper. The new table shows 2.0 hours of podcasts per day for 2026. The first version showed 1.5.\n\n\n\n\n\n\n\n\nGitHub\nThe repository: paper.qmd and spotify.csv\n\n\nthe agent gets a copy of the files and sends its changes back\n\n\nA computer in the cloud\nA copy of the repository, R, Quarto and the agent\n\n\nyou write the task, the agent reports\n\n\nYou\nA browser or a phone\n\n\n\n\n\n\nGitHub\nThe repository: paper.qmd and spotify.csv\n\n\nthe agent gets a copy of the files and sends its changes back\n\n\nA computer in the cloud\nA copy of the repository, R, Quarto and the agent\n\n\nyou write the task, the agent reports\n\n\nYou\nA browser or a phone\n\n\n\n\n\nYour task\nAdd a table to paper.qmd: the hours per day in each year, for music and for podcasts. Refer to the table in the text. Render the paper and correct any errors.\n\n\n\n\n\nThe session, shortened\n\nRead   paper.qmd\nRead   spotify.csv\nEdit   paper.qmd\nRun    quarto render paper.qmd\n       `summarise()` has regrouped\n       the output.\nEdit   paper.qmd\nRun    quarto render paper.qmd\n       Output created: paper.html\nPush   a branch with the change\n\n\n\n\n\npaper.qmd\n\n   knitr::kable()\n ```\n+\n+```{r}\n+#| label: tbl-years\n+#| tbl-cap: \"Hours per day, by year\"\n+spotify |&gt;\n+  group_by(year = year(quarter),\n+           kind) |&gt;\n+  summarise(\n+    hours = sum(hours) / 365,\n+    .groups = \"drop\"\n+  ) |&gt;\n+  pivot_wider(names_from = kind,\n+              values_from = hours) |&gt;\n+  knitr::kable(digits = 1)\n+```\n+\n+@tbl-years shows the hours per day.\n\n\n\n\nYour reply\nThe data do not cover the full years 2014 and 2026. Divide by the number of days with data. Explain this below the table.\n\n\n\n\n\n\n\n\nThe task shown here is invented. This website, however, is made in this way. The end of the page says more.\n\nWhat you gain\n\nA first version in minutes. The agent writes the code, also for things that you have not done before.\nThe agent tests its own work. The paper is a Quarto file, so the agent can render it. It sees errors and corrects them.\nYou see every change. The project is on GitHub, so the work of the agent arrives as changed lines on a separate branch. Your paper changes only when you merge.\nYou can work from anywhere. You give a task and read the result in a browser or on a phone.\n\n\n\nWhat stays with you\n\nThe decisions. The question, the data, the model and the interpretation of the results. An agent will suggest all of them. You decide. You are responsible for the results.\nThe checking. Read every change and rerun the analysis yourself. An agent works fast. It also sounds certain when it is wrong.\nThe data. The agent can read the files of the project. What it reads is sent to its provider. Keep patient data and other personal data out of its reach. Follow the rules of your institution, also on declaring the use of AI.\n\n\n\nDo it yourself\n\nChoose a tool: Claude Code or Codex. A paid plan is usually needed.\nSign in and connect the tool with your GitHub account. Choose the repository.\nThe computer in the cloud needs R and Quarto. Both tools let you save a script that installs software at the start of a session. The agent can write this script for you.\nWrite a small first task, for example the one shown above. Read the changed lines. Ask for corrections in the same session.\nWhen the change is correct, let the tool create a pull request on GitHub. This is a proposal to merge the branch. Merge it there. Then click Pull in RStudio to get the new version onto your computer.\nDescribe the project once, in a file that the agent reads at the start of every session: CLAUDE.md for Claude Code, AGENTS.md for Codex. Write there how to render the paper, how to check the results and what the agent must ask before it changes something. My thesis template has an example."
+    "text": "Step 3: Work with a coding agent\nA coding agent is an AI assistant that works on the files of a project. It reads the files, changes them and runs the code. Two such tools are Claude Code and Codex. When the project is on GitHub, the agent can work on a computer in the cloud. You do not need your own computer for this.\nThe next task of the example is a table of the hours per day in each year. This time the agent writes the code.\n\n\n\n\nThe project is a repository on GitHub. You start a session. The agent works on a copy of the repository, on a computer in the cloud. A setup script installs R and Quarto there.\n\n\n\n\nYou write the task in normal language. Give one task at a time.\n\n\n\n\nThe agent reads the files and writes the code. It renders the paper, so the R code runs. A message from R appears in the rendered paper. It does not belong there.\n\n\n\n\nThe agent corrects the code and renders again. Then it sends the change to GitHub as a branch, a separate version. Your paper is not changed yet.\n\n\n\n\nThese are the changed lines. Each new line starts with a plus sign: a table and a sentence that refers to it.\n\n\n\n\nRead the changes before you accept them. This line divides by 365 days. R reports no error. But the data start in April 2014 and end in September 2026.\n\n\n\n\nSo you reply, as you would reply to a colleague.\n\n\n\n\nWhen the change is correct, you merge it: it becomes part of your paper. The new table shows 2.0 hours of podcasts per day for 2026. The first version showed 1.5.\n\n\n\n\n\n\n\n\nGitHub\nThe repository: paper.qmd and spotify.csv\n\n\nthe agent gets a copy of the files and sends its changes back\n\n\nA computer in the cloud\nA copy of the repository, R, Quarto and the agent\n\n\nyou write the task, the agent reports\n\n\nYou\nA browser or a phone\n\n\n\n\n\nYour task\nAdd a table to paper.qmd: the hours per day in each year, for music and for podcasts. Refer to the table in the text. Render the paper and correct any errors.\n\n\n\n\n\nThe session, shortened\n\nRead   paper.qmd\nRead   spotify.csv\nEdit   paper.qmd\nRun    quarto render paper.qmd\n       `summarise()` has regrouped\n       the output.\nEdit   paper.qmd\nRun    quarto render paper.qmd\n       Output created: paper.html\nPush   a branch with the change\n\n\n\n\n\npaper.qmd\n\n   knitr::kable()\n ```\n+\n+```{r}\n+#| label: tbl-years\n+#| tbl-cap: \"Hours per day, by year\"\n+spotify |&gt;\n+  group_by(year = year(quarter),\n+           kind) |&gt;\n+  summarise(\n+    hours = sum(hours) / 365,\n+    .groups = \"drop\"\n+  ) |&gt;\n+  pivot_wider(names_from = kind,\n+              values_from = hours) |&gt;\n+  knitr::kable(digits = 1)\n+```\n+\n+@tbl-years shows the hours per day.\n\n\n\n\nYour reply\nThe data do not cover the full years 2014 and 2026. Divide by the number of days with data. Explain this below the table.\n\n\n\n\n\n\n\n\nThe task shown here is invented. This website, however, is made in this way. The end of the page says more.\n\nWhat you gain\n\nA first version in minutes. The agent writes the code, also for things that you have not done before.\nThe agent tests its own work. The paper is a Quarto file, so the agent can render it. It sees errors and corrects them.\nYou see every change. The project is on GitHub, so the work of the agent arrives as changed lines on a separate branch. Your paper changes only when you merge.\nYou can work from anywhere. You give a task and read the result in a browser or on a phone.\n\n\n\nWhat stays with you\n\nThe decisions. The question, the data, the model and the interpretation of the results. An agent will suggest all of them. You decide. You are responsible for the results.\nThe checking. Read every change and rerun the analysis yourself. An agent works fast. It also sounds certain when it is wrong.\nThe data. The agent can read the files of the project. What it reads is sent to its provider. Keep patient data and other personal data out of its reach. Follow the rules of your institution, also on declaring the use of AI.\n\n\nDo it yourself: Day 3 of the course"
   },
   {
     "objectID": "teaching/reproducible-research/index.html#further",
     "href": "teaching/reproducible-research/index.html#further",
     "title": "Reproducible research with R, Quarto and coding agents",
     "section": "Extra: what you would not program yourself",
-    "text": "Extra: what you would not program yourself\nOnce a project is set up in this way, you can ask the agent for more: for things that you would not program yourself. This part shows two examples. Both answer the second question: what did I listen to?\nThe first example is a figure that changes as you scroll. It is written in JavaScript, the programming language of web pages. I could not have programmed it with reasonable effort. The agent wrote its script. A paper rendered to HTML is a web page, so it can contain everything that a browser can run. Quarto has code chunks for JavaScript, as it has for R.\nIn the figure, every dot is an artist. The larger the dot, the more hours I listened to this artist. All artists that I played for the first time in the same year form a ring. Each ring lies around the rings of the earlier years. Scroll to go through the years.\n\n\n\n\nThe data start in 2014 with 124 artists. They are in the centre.\n\n\n\n\nEach year adds a ring. At the end of 2016 there are 1,948 artists.\n\n\n\n\n2017 is the year with the most music. It adds 1,093 artists.\n\n\n\n\nAfter that the rings become thinner. 2021 adds 246 artists, the smallest number of a complete year.\n\n\n\n\n2023 is wide again, with 994 new artists.\n\n\n\n\nIn September 2026 there are 8,235 artists. The large dots are near the centre. The first three rings have 59% of all hours.\n\n\n\n\nMost dots are small. Half of the artists have less than nine minutes in total.\n\n\n\n\n\n\n\n// The figure in the tour. ringsFigure() is in tour/tour.js\nstory = ringsFigure(artists, {story: true})\n\n\n\n\n\n\n\n\n\n\n\nartists = FileAttachment(\"example/artists.csv\").text()\n// closeread says how far the reader has scrolled: the figure follows\nfollowing = story.follow(crTriggerIndex, crTriggerProgress)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBelow is the same figure with controls. Click Play or move the slider to go through the years. Point at a ring or tap it to see its numbers. If you have made the tables from your own Spotify data, you can open your artists.csv here. The file is read in your browser. It is not sent anywhere.\n\n// The reader's copy, with its controls\nringsFigure(artists)\n\n\n\n\n\n\nThe second example is a map of the countries that the artists come from. The Spotify data name the artist but not the country. MusicBrainz, a public catalogue of music, lists a country for most artists. I could have programmed the matching of the two myself. I would not have done it for an analysis that is only for fun. The agent did it on the day I asked for it. It downloaded the complete tables of the catalogue. Then it wrote a script that matches the 8,235 artists by name. The matching runs on the downloaded tables, so nothing about my listening was sent to MusicBrainz. The script finds a country for 94% of the hours of music. The United States and the United Kingdom together have 73% of these hours.\n\n// The map's shapes and its countries, made by _build/make-map.R\nworld = FileAttachment(\"tour/world.json\").json()\n\n\n\n\n\n\n\n// The map, with its two views\nmapFigure(world)\n\n\n\n\n\n\nA match by name is not certain: different artists can have the same name. The agent pointed this out without being asked. It also reported how much is in doubt: a small part of the hours. For an analysis like this one I accept the uncertainty. In a study I would check the matches.\n\nData: my Spotify history. The first figure uses the table artists.csv. It has one row for each artist and no names: the year of the first play of at least 30 seconds and the total hours. Within a ring, the artists with the most hours come first. The map uses countries.csv. It has one row for each country with at least three artists and one row for the 39 other countries together. The country is the one that MusicBrainz lists for an artist of this name. The data of MusicBrainz are in the public domain. If several artists have the same name, the one with the most information in the catalogue is used. This is sometimes the wrong artist. A script computes every number in this part of the page. It stops if a number is no longer correct."
+    "text": "Extra: what you would not program yourself\nOnce a project is set up in this way, you can ask the agent for more: for things that you would not program yourself. This part shows two examples. Both answer the second question: what did I listen to?\nThe first example is a figure that changes as you scroll. It is written in JavaScript, the programming language of web pages. I could not have programmed it with reasonable effort. The agent wrote its script. A paper rendered to HTML is a web page, so it can contain everything that a browser can run. Quarto has code chunks for JavaScript, as it has for R.\nIn the figure, every dot is an artist. The larger the dot, the more hours I listened to this artist. All artists that I played for the first time in the same year form a ring. Each ring lies around the rings of the earlier years. Scroll to go through the years.\n\n\n\n\nThe data start in 2014 with 124 artists. They are in the centre.\n\n\n\n\nEach year adds a ring. At the end of 2016 there are 1,948 artists.\n\n\n\n\n2017 is the year with the most music. It adds 1,093 artists.\n\n\n\n\nAfter that the rings become thinner. 2021 adds 246 artists, the smallest number of a complete year.\n\n\n\n\nIn September 2026 there are 8,235 artists. The large dots are near the centre. The first three rings have 59% of all hours.\n\n\n\n\nMost dots are small. Half of the artists have less than nine minutes in total.\n\n\n\n\n\n\n\n// The figure in the tour. ringsFigure() is in tour/tour.js\nstory = ringsFigure(artists, {story: true})\n\n\n\n\n\n\n\n\n\n\n\nartists = FileAttachment(\"example/artists.csv\").text()\n// closeread says how far the reader has scrolled: the figure follows\nfollowing = story.follow(crTriggerIndex, crTriggerProgress)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBelow is the same figure with controls. Click Play or move the slider to go through the years. Point at a ring or tap it to see its numbers. If you have made the tables from your own Spotify data, you can open your artists.csv here. The file is read in your browser. It is not sent anywhere.\n\n// The reader's copy, with its controls\nringsFigure(artists)\n\n\n\n\n\n\nThe second example is a map of the countries that the artists come from. The Spotify data name the artist but not the country. MusicBrainz, a public catalogue of music, lists a country for most artists. I could have programmed the matching of the two myself. I would not have done it for an analysis that is only for fun. The agent did it on the day I asked for it. It downloaded the complete tables of the catalogue. Then it wrote a script that matches the 8,235 artists by name. The matching runs on the downloaded tables, so nothing about my listening was sent to MusicBrainz. The script finds a country for 94% of the hours of music. The United States and the United Kingdom together have 73% of these hours.\n\n// The map's shapes and its countries, made by _build/make-map.R\nworld = FileAttachment(\"tour/world.json\").json()\n\n\n\n\n\n\n\n// The map, with its two views\nmapFigure(world)\n\n\n\n\n\n\nA match by name is not certain: different artists can have the same name. The agent pointed this out without being asked. It also reported how much is in doubt: a small part of the hours. For an analysis like this one I accept the uncertainty. In a study I would check the matches.\n\nData: my Spotify history. The first figure uses the table artists.csv. It has one row for each artist and no names: the year of the first play of at least 30 seconds and the total hours. Within a ring, the artists with the most hours come first. The map uses countries.csv. It has one row for each country with at least three artists and one row for the 39 other countries together. The country is the one that MusicBrainz lists for an artist of this name. The data of MusicBrainz are in the public domain. If several artists have the same name, the one with the most information in the catalogue is used. This is sometimes the wrong artist. A script computes every number in this part of the page. It stops if a number is no longer correct."
   },
   {
     "objectID": "teaching/reproducible-research/index.html#made",
     "href": "teaching/reproducible-research/index.html#made",
     "title": "Reproducible research with R, Quarto and coding agents",
     "section": "How this website is made",
-    "text": "How this website is made\nThis website is built with Quarto, like the paper of step 1. Its source is public on GitHub. You can fork it there: this makes a copy in your own account, as a start for a website of your own. I now edit the website almost only in the way that step 3 shows, with Claude Code. This tour was made in December 2026 with the model Claude Fable 5.2.\nIn this way you can plan more than you could program yourself. You do not have to be an experienced programmer for it. You have to know what you want to find out. You have to check what you get."
+    "text": "How this website is made\nThis website is built with Quarto, like the paper of step 1. Its source is public on GitHub. You can fork it there: this makes a copy in your own account, as a start for a website of your own. I now edit the website almost only in the way that step 3 shows, with Claude Code. This tour was made in December 2026 with the model Claude Fable 5.2. I also have GPT Pro review things in a chat.\nIn this way you can plan more than you could program yourself. You do not have to be an experienced programmer for it. You have to know what you want to find out. You have to check what you get."
   },
   {
-    "objectID": "teaching/reproducible-research/index.html#examples",
-    "href": "teaching/reproducible-research/index.html#examples",
+    "objectID": "teaching/reproducible-research/index.html#course",
+    "href": "teaching/reproducible-research/index.html#course",
     "title": "Reproducible research with R, Quarto and coding agents",
-    "section": "Examples",
-    "text": "Examples\nThe first entry is the paper of this tour. The others are from a seminar that I taught at the University of Freiburg in the winter term 2024/25, Reproducible Research Pipelines with R and Quarto.\n\n\nTour The paper of this tour\nOne file and its data, with the web page, the PDF and the Word file that Quarto makes from it. The source also contains the script that makes the tables from a Spotify export: the table of the paper and the table of the figure with the rings.\n\nWeb page | PDF | Word | Source\n\nReport A first report\nA Quarto document that is built step by step, with a summary table, a figure, cross-references and citations.\n\nHandout | Source\n\nFormats One source, three formats\nThe same report as a web page with an interactive figure and as a PDF. The source also renders to Word.\n\nWeb page | PDF | Source\n\nMaps Maps\nMaps of migration with ggplot2 and sf, an interactive map with leaflet, and two data sets merged by name and by location.\n\nSlides | Source\n\nSlides Slides\nSimulated data, estimates and figures on slides. The topic is how to read p-values and confidence intervals.\n\nSlides | Source\n\nPaper A paper or thesis\nA project with a title page, numbered sections, cross-references and a bibliography, as web pages and as a PDF.\n\nTemplate (.zip) | Example PDF\n\n\n\nThe source files of the seminar do not include the data. Each says where to download them."
-  },
-  {
-    "objectID": "teaching/reproducible-research/index.html#reading",
-    "href": "teaching/reproducible-research/index.html#reading",
-    "title": "Reproducible research with R, Quarto and coding agents",
-    "section": "Where to learn more",
-    "text": "Where to learn more\n\nR for Data Science by H. Wickham, M. Çetinkaya-Rundel and G. Grolemund, and the Quarto guide\nGrant McDermott’s Data science for economists and Frank Harrell’s R Workflow\nOn coding agents, the Claude Code documentation on instruction files and best practices\nOn research design, The Effect by N. Huntington-Klein\nThe Big Book of R, for nearly everything else"
+    "section": "The course",
+    "text": "The course\nThe course explains the three steps one by one, with a task and a check after each block. It is made for three days. You can also work through it alone.\n\n\nDay 1 Write the paper in Quarto\nDay 2 Other formats and GitHub\nDay 3 Work with a coding agent\n\n\nThe paper of this tour, with the files that Quarto makes from it:\n\nWeb page | PDF | Word | Source\n\nMore examples and further reading are on the first page of the course."
   },
   {
     "objectID": "index.html",
@@ -89,5 +257,145 @@
     "title": "Valentin Klotzbücher",
     "section": " Get in touch",
     "text": "Get in touch\n\n\n valentin.klotzbuecher@unibas.ch\n Department of Clinical Research University of Basel | University Hospital Basel\n\n\n\n GitHub\n Google Scholar\n Twitter\n LinkedIn"
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/index.html",
+    "href": "teaching/reproducible-research/course/index.html",
+    "title": "The course in three days",
+    "section": "",
+    "text": "The tour | The course | Day 1 | Day 2 | Day 3\nThe tour shows what is possible. This course explains how to do it, step by step. Each day covers one step of the tour."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/index.html#how",
+    "href": "teaching/reproducible-research/course/index.html#how",
+    "title": "The course in three days",
+    "section": "How to use the course",
+    "text": "How to use the course\n\nAlone. Work through the page of a day from top to bottom. Each block ends with a task and a check. The check says what you see when the task has worked. The last section of each page lists common problems.\nIn a room. One page is one day. The tasks are the exercises.\n\nThe steps describe the programs as they were in December 2026. Menus and buttons change. Where a step does not match what you see, the linked documentation has the current steps."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/index.html#need",
+    "href": "teaching/reproducible-research/course/index.html#need",
+    "title": "The course in three days",
+    "section": "What you need",
+    "text": "What you need\n\nA first course in R. You can open RStudio, import a data set and draw a plot.\nA laptop on which you may install programs: R, RStudio and Quarto, from day 2 also Git.\nFrom day 2: an account on GitHub. The free plan is enough.\nFor day 3: a plan for Claude or for ChatGPT that includes the coding agent. This usually costs money."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/index.html#example",
+    "href": "teaching/reproducible-research/course/index.html#example",
+    "title": "The course in three days",
+    "section": "The example",
+    "text": "The example\nThe course uses the example of the tour: my Spotify data, twelve years of listening, as hours of music and of podcasts per quarter. The files are small. You download them on day 1.\nYou can use your own data instead at any point: your own Spotify data, or an analysis from your work. Do not use patient data or other personal data for the tasks of day 2 and day 3. On these days the files go to GitHub and to the provider of the agent."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/index.html#examples",
+    "href": "teaching/reproducible-research/course/index.html#examples",
+    "title": "The course in three days",
+    "section": "More examples",
+    "text": "More examples\nThese are from a seminar that I taught at the University of Freiburg in the winter term 2024/25, Reproducible Research Pipelines with R and Quarto.\n\n\nReport A first report\nA Quarto document that is built step by step, with a summary table, a figure, cross-references and citations.\n\nHandout | Source\n\nFormats One source, three formats\nThe same report as a web page with an interactive figure and as a PDF. The source also renders to Word.\n\nWeb page | PDF | Source\n\nMaps Maps\nMaps of migration with ggplot2 and sf, an interactive map with leaflet, and two data sets merged by name and by location.\n\nSlides | Source\n\nSlides Slides\nSimulated data, estimates and figures on slides. The topic is how to read p-values and confidence intervals.\n\nSlides | Source\n\nPaper A paper or thesis\nA project with a title page, numbered sections, cross-references and a bibliography, as web pages and as a PDF.\n\nTemplate (.zip) | Example PDF\n\n\n\nThe source files of the seminar do not include the data. Each says where to download them."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/index.html#reading",
+    "href": "teaching/reproducible-research/course/index.html#reading",
+    "title": "The course in three days",
+    "section": "Where to learn more",
+    "text": "Where to learn more\n\nR for Data Science by H. Wickham, M. Çetinkaya-Rundel and G. Grolemund, and the Quarto guide\nHappy Git and GitHub for the useR by J. Bryan, for Git with RStudio\nGrant McDermott’s Data science for economists and Frank Harrell’s R Workflow\nOn coding agents, the Claude Code documentation on instruction files and best practices\nOn research design, The Effect by N. Huntington-Klein\nThe Big Book of R, for nearly everything else"
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html",
+    "href": "teaching/reproducible-research/course/day-2.html",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "",
+    "text": "The tour | The course | Day 1 | Day 2 | Day 3\nThis day is step 2 of the tour. It has two parts. First you render the paper of day 1 in other formats. Then you put the project on GitHub and save your work there in versions."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html#pdf",
+    "href": "teaching/reproducible-research/course/day-2.html#pdf",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "1. A PDF",
+    "text": "1. A PDF\nIn the settings of paper.qmd, write typst instead of html:\nformat: typst\nRender. Typst is a program that makes PDF files. It comes with Quarto, so you do not install anything.\nCheck. The folder has a new file, paper.pdf. It has the same sentence, the same figure and the same table as the web page.\nAnother way to a PDF is format: pdf. It uses LaTeX, which you would have to install first."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html#word",
+    "href": "teaching/reproducible-research/course/day-2.html#word",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "2. A Word file",
+    "text": "2. A Word file\nWrite docx:\nformat: docx\nRender.\nCheck. The folder has a new file, paper.docx. It opens in Word.\nA Word file is useful for a co-author who works in Word. What they change in the Word file does not come back into paper.qmd by itself. You enter their changes there."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html#several",
+    "href": "teaching/reproducible-research/course/day-2.html#several",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "3. Several formats at once",
+    "text": "3. Several formats at once\nThe settings can list several formats:\nformat:\n  html: default\n  typst: default\n  docx: default\nOpen the Terminal tab of RStudio and run:\nquarto render paper.qmd\nCheck. The folder has paper.html, paper.pdf and paper.docx. All three are made from the same file.\nTo make only one of them, name it: quarto render paper.qmd --to docx."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html#slides",
+    "href": "teaching/reproducible-research/course/day-2.html#slides",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "4. Slides",
+    "text": "4. Slides\nSlides are a format too. Save a copy of paper.qmd as slides.qmd. Change two things in the copy.\nWrite revealjs as the format:\nformat: revealjs\nThen put a heading before each part. Each heading with ## starts a new slide:\n## The data\n\nThe data contain\n`r round(sum(spotify$hours))` hours.\nPut ## Hours per day before the chunk of the figure and ## Total hours before the chunk of the table. Render.\nCheck. slides.html opens as slides: a title slide and three more. The arrow keys move from slide to slide.\nThese are the formats that you will need most often:\n\n\n\nIn the settings\nWhat you get\n\n\n\n\nhtml\na web page\n\n\ntypst\na PDF\n\n\npdf\na PDF, made with LaTeX\n\n\ndocx\na Word file\n\n\npptx\nPowerPoint slides\n\n\nrevealjs\nslides in the browser\n\n\ndashboard\na dashboard\n\n\n\nA thesis, a book or a website consists of several .qmd files. This website is made in this way."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html#git",
+    "href": "teaching/reproducible-research/course/day-2.html#git",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "5. What Git and GitHub do",
+    "text": "5. What Git and GitHub do\nUntil now the paper exists once, on your computer. Git and GitHub change this.\n\nGit is a program on your computer. It saves versions of the files in a folder.\nA repository is a project folder in which Git saves the versions.\nA commit is one saved version. It has a short message that says what changed.\nGitHub is a website that keeps a copy of the repository. Push sends your commits to GitHub. Pull fetches commits from GitHub to your computer.\n\nA paper in Quarto consists of text files. For text files Git shows exactly which lines have changed between two versions."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html#repository",
+    "href": "teaching/reproducible-research/course/day-2.html#repository",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "6. An account and a repository",
+    "text": "6. An account and a repository\n\nCreate an account on github.com. The free plan is enough.\nClick + at the top of the page, then New repository.\nGive the repository a name, for example listening. Choose Private. Let GitHub add a README file.\nClick Create repository.\n\nCheck. The page of the repository shows its name, the word Private and one file, README.md."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html#upload",
+    "href": "teaching/reproducible-research/course/day-2.html#upload",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "7. The quick way: upload in the browser",
+    "text": "7. The quick way: upload in the browser\n\nOn the page of the repository, click Add file, then Upload files.\nDrag paper.qmd and spotify.csv into the page.\nWrite a short message that says what you added. Then commit.\n\nCheck. The repository lists both files. Click paper.qmd: GitHub shows its text.\nThis is enough to try day 3. For regular work, connect RStudio with the repository. This is what the next steps do."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html#connect",
+    "href": "teaching/reproducible-research/course/day-2.html#connect",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "8. Connect RStudio with GitHub",
+    "text": "8. Connect RStudio with GitHub\nYou do this once on each computer.\n\nInstall Git. Happy Git says how, for Windows, macOS and Linux.\nTell Git your name and the e-mail address of your GitHub account. Run in the R console, with your own name and address:\ninstall.packages(c(\"usethis\", \"gitcreds\"))\nusethis::use_git_config(\n  user.name = \"Your Name\",\n  user.email = \"you@example.org\"\n)\nCreate a token. A token is a password that GitHub makes for a program, here for RStudio.\nusethis::create_github_token()\nThis opens GitHub in the browser. Create the token there and copy it. Then run:\ngitcreds::gitcreds_set()\nPaste the token when R asks for it.\n\nHappy Git explains these steps in detail, in the chapters Introduce yourself to Git and Personal access token for HTTPS."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html#clone",
+    "href": "teaching/reproducible-research/course/day-2.html#clone",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "9. Get the repository onto your computer",
+    "text": "9. Get the repository onto your computer\n\nOn the page of the repository on GitHub, click the green Code button and copy the HTTPS address.\nIn RStudio choose File / New Project / Version Control / Git.\nPaste the address into Repository URL and click Create Project.\n\nCheck. RStudio opens the project. The Files pane shows the files from GitHub. RStudio has a new tab, Git.\nIf you did not upload the files in step 7, copy paper.qmd and spotify.csv into this folder now."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html#routine",
+    "href": "teaching/reproducible-research/course/day-2.html#routine",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "10. The routine",
+    "text": "10. The routine\nFrom now on, every piece of work goes like this:\n\nPull. Click the blue arrow in the Git tab. This fetches what is new on GitHub.\nWork. Change the files and render the paper.\nCommit. The Git tab lists the files that have changed. Tick the box Staged for each file that belongs to this version. Click Commit. Write a short message that says what you changed. Click Commit again.\nPush. Click the green arrow. This sends the version to GitHub.\n\nTry it. Change one sentence in paper.qmd. Commit it with the message “Reword the first sentence”. Push.\nCheck. On GitHub, the repository shows your message next to paper.qmd. Click the message: GitHub shows the line that you removed and the line that you added."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html#history",
+    "href": "teaching/reproducible-research/course/day-2.html#history",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "11. Look at earlier versions",
+    "text": "11. Look at earlier versions\n\nIn RStudio, the Git tab has a button with a clock. It opens the history: all commits, with what each one changed.\nThe button Diff in the same tab shows what you have changed since the last commit.\nOn GitHub, the page of the repository links to the list of commits. From there you can open every earlier version of every file.\n\nTry it. Open the history. Find your commit from step 10."
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html#not",
+    "href": "teaching/reproducible-research/course/day-2.html#not",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "12. What does not go into the repository",
+    "text": "12. What does not go into the repository\n\nPatient data and other personal data. Keep them where your institution allows it. The paper can read them from there. This also holds for a private repository.\nPasswords and tokens.\nLarge files. GitHub accepts no file of more than 100 MB.\n\nA file named .gitignore in the project folder tells Git what to leave out. Each line names a file or a folder. RStudio enters its own working folder there. A folder with data that must stay on your computer gets a line too:\n\n\n.gitignore\n\n.Rproj.user\ndata/"
+  },
+  {
+    "objectID": "teaching/reproducible-research/course/day-2.html#problems",
+    "href": "teaching/reproducible-research/course/day-2.html#problems",
+    "title": "Day 2: Other formats and GitHub",
+    "section": "If something does not work",
+    "text": "If something does not work\n\nRStudio offers no Git. Version Control is missing under New Project, or the project has no Git tab. RStudio does not find Git. Happy Git has a chapter for this: Detect Git from RStudio.\nPush asks for a password or is refused. The token is missing or no longer valid. Do step 8.3 again.\nPush is rejected. GitHub has commits that your computer does not have. Pull first, then push.\n\nHappy Git and GitHub for the useR is the reference for all of this. GitHub’s own Hello World shows a first repository in the browser.\n\nNext: Day 3: Work with a coding agent"
   }
 ]

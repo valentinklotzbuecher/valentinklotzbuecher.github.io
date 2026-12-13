@@ -1,8 +1,11 @@
 # Two small tables from a Spotify export. You can run this on your own. Ask
 # Spotify for your "Extended streaming history"; it arrives as a folder of
-# JSON files. Then:
+# JSON files. Put the folder next to this script. Then run the script: in
+# RStudio with Source, or in a terminal:
 #
 #   Rscript spotify.R "Spotify Extended Streaming History"
+#
+# The name of the folder can be left out if it is the one above.
 #
 # spotify.csv: hours of music and of podcasts by quarter.
 # artists.csv: one row per artist, without the name.
@@ -12,8 +15,10 @@
 library(tidyverse)
 library(jsonlite)
 
+# The folder of the export: named on the command line, or under the name
+# that the export comes with
 folder <- commandArgs(trailingOnly = TRUE)[1]
-if (is.na(folder)) stop("Give the folder of the export, in quotes.")
+if (is.na(folder)) folder <- "Spotify Extended Streaming History"
 files <- list.files(folder, "^Streaming_History.*json$", full.names = TRUE)
 if (length(files) == 0) stop("No Streaming_History files in ", folder)
 

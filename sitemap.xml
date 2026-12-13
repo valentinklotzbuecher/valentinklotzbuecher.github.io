@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://valentinklotzbuecher.github.io/teaching/reproducible-research/course/day-3.html</loc>
+    <lastmod>2026-12-13T12:57:09.334Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valentinklotzbuecher.github.io/teaching/reproducible-research/course/day-1.html</loc>
+    <lastmod>2026-12-13T12:57:09.330Z</lastmod>
+  </url>
+  <url>
     <loc>https://valentinklotzbuecher.github.io/teaching/reproducible-research/index.html</loc>
-    <lastmod>2026-12-07T12:35:47.434Z</lastmod>
+    <lastmod>2026-12-13T12:57:09.334Z</lastmod>
   </url>
   <url>
     <loc>https://valentinklotzbuecher.github.io/index.html</loc>
     <lastmod>2026-12-06T08:53:57.534Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valentinklotzbuecher.github.io/teaching/reproducible-research/course/index.html</loc>
+    <lastmod>2026-12-13T12:57:09.334Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valentinklotzbuecher.github.io/teaching/reproducible-research/course/day-2.html</loc>
+    <lastmod>2026-12-13T12:57:09.334Z</lastmod>
   </url>
 </urlset>
