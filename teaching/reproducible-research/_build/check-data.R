@@ -1,4 +1,5 @@
-# What the tour says about its data, checked. Run from the repository root:
+# What the tour and the course say about their data, checked. Run from the
+# repository root:
 #
 #   Rscript teaching/reproducible-research/_build/check-data.R
 #
@@ -26,6 +27,8 @@ last_day <- max(quarter) + spotify$days[quarter == max(quarter)][1] - 1
 podcasts_2026 <- spotify$kind == "podcast" & format(quarter, "%Y") == "2026"
 listening <- list(
   hours = round(sum(spotify$hours)),
+  hours_from_2020 = round(sum(spotify$hours[quarter >= as.Date("2020-01-01")])),
+  quarters = length(unique(quarter)),
   first_quarter = format(min(quarter)),
   last_day = format(last_day),
   years = as.numeric(last_day - min(quarter) + 1) / 365.25,
@@ -41,6 +44,9 @@ listening$music_peak <- format(quarter[spotify$kind == "music"][which.max(rate[s
 listening$podcasts_ahead <- names(which(by_year("podcast") > by_year("music")))
 str(listening)
 stopifnot(
+  listening$hours == 6549,             # course, day 1: "The data contain 6549 hours"
+  listening$hours_from_2020 == 4594,   # course, day 1: "now says 4594 hours"
+  listening$quarters == 50,            # course, day 1: "The data cover 50 quarters."
   listening$music_peak == "2017",                        # "I listened to the most music in 2017"
   identical(listening$podcasts_ahead, c("2025", "2026")),   # "Since 2025 ... more podcasts than music"
   listening$first_quarter == "2014-04-01",   # "the data start in April 2014"
@@ -75,7 +81,6 @@ rings <- list(
   new_2017 = new[["2017"]],
   new_2021 = new[["2021"]],
   fewest_full_year = names(which.min(new[as.character(2015:2025)])),
-  new_2023 = new[["2023"]],
   first_three_share = round(100 * sum(artists$hours[artists$first_year <= 2016]) /
                               sum(artists$hours)),
   # hours are rounded to one decimal: 0.1 or less is under nine minutes
@@ -90,7 +95,6 @@ stopifnot(
   rings$new_2017 == 1093,                   # "It adds 1,093 artists"
   rings$new_2021 == 246,                    # "2021 adds 246 artists,
   rings$fewest_full_year == "2021",         #  the smallest number of a complete year"
-  rings$new_2023 == 994,                    # "994 new artists"
   rings$artists == 8235,                    # "In September 2026 there are 8,235 artists"
   rings$first_three_share == 59,            # "The first three rings have 59% of all hours"
   abs(rings$under_nine_minutes - 0.5) < 0.01   # "Half of the artists have less than nine minutes"

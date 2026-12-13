@@ -3,6 +3,11 @@ project:
   render:
     - index.qmd
     - teaching/reproducible-research/index.qmd
+    # The course that the tour leads to: an overview and one page for each day
+    - teaching/reproducible-research/course/index.qmd
+    - teaching/reproducible-research/course/day-1.qmd
+    - teaching/reproducible-research/course/day-2.qmd
+    - teaching/reproducible-research/course/day-3.qmd
     # research and contact live on the landing page; these are kept for a
     # possible return to more pages
     # - cv.qmd
@@ -38,7 +43,7 @@ website:
   title: "Valentin Klotzb&uuml;cher"
   site-url: https://valentinklotzbuecher.github.io
   favicon: logo.jpg
-  # No search: the site has two pages
+  # No search: the site has a home page, the tour and the course's four pages
   search: false
   open-graph: true
   sidebar: false

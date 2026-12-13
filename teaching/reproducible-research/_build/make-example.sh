@@ -18,7 +18,9 @@
 #
 # The tour begins with the paper's code as a plain R script and the plot it
 # draws. That script is taken out of the paper here, so the two cannot
-# differ, and the tour's page must show it word for word.
+# differ, and the tour's page must show it word for word. So must the first
+# day of the course, which also shows the paper's beginning and the chunk of
+# its figure.
 #
 # Needs R with tidyverse and knitr, Quarto (with Typst), LibreOffice
 # (soffice), pdftoppm, Node with Playwright and Python with Pillow.
@@ -37,9 +39,9 @@ cp "$tour/example/spotify.csv" "$work/v2/"
 cp "$tour/example/spotify.csv" "$work/v3/"
 cp "$tour/example/spotify.csv" "$work/plot/"
 
-python3 - "$work" "$tour/index.qmd" <<'EOF'
+python3 - "$work" "$tour/index.qmd" "$tour/course/day-1.qmd" <<'EOF'
 import re, sys
-work, page = sys.argv[1], sys.argv[2]
+work, page, day1 = sys.argv[1], sys.argv[2], sys.argv[3]
 base = open(f"{work}/v1/paper.qmd", encoding="utf-8").read()
 # The script of the tour's first step: the code of the paper's first two
 # chunks, without their options
@@ -48,6 +50,12 @@ code = lambda chunk: "\n".join(l for l in chunk.splitlines() if not l.startswith
 script = code(chunks[0]) + "\n\n" + code(chunks[1]) + "\n"
 assert script.startswith("library(tidyverse)") and "ggplot(" in script
 assert script in open(page, encoding="utf-8").read(), "the tour's page does not show this script"
+# The course's first day shows the script, the paper's beginning and the
+# chunk of its figure: all three as they are in the paper
+shown = open(day1, encoding="utf-8").read().replace("{{r}}", "{r}")
+assert script in shown, "day 1 of the course does not show this script"
+assert base[:base.index("@fig-hours")] in shown, "day 1 does not show the paper's beginning as it is"
+assert "```{r}\n" + chunks[1] + "```" in shown, "day 1 does not show the figure's chunk as it is"
 open(f"{work}/plot/plot.R", "w", encoding="utf-8").write(script)
 # v2: the sample changes, one more line
 old = 'spotify <- read_csv("spotify.csv")\n'

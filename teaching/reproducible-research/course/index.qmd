@@ -1,0 +1,139 @@
+---
+title: "The course in three days"
+subtitle: "Reproducible research with R, Quarto and coding agents · made with AI, based on my seminar materials"
+# No hover anchors, as on the other pages
+anchor-sections: false
+# The course pages show code as text: nothing on them is run
+engine: markdown
+open-graph:
+  description: "A course in three days, also for self-study: write the paper in Quarto, put the project on GitHub, work with a coding agent. Each step with a task and a check."
+---
+
+::: {.ledger-links .course-nav}
+[The tour](../index.qmd) | The course | [Day 1](day-1.qmd) | [Day 2](day-2.qmd) | [Day 3](day-3.qmd)
+:::
+
+The [tour](../index.qmd) shows what is possible. This course explains how to
+do it, step by step. Each day covers one step of the tour.
+
+::: {.ledger}
+
+* [Day 1]{.ledger-label} **[Write the paper in Quarto](day-1.qmd)**
+
+  You install the tools and render a paper that computes its own numbers,
+  its figure and its table. Then you start a paper of your own.
+
+* [Day 2]{.ledger-label} **[Other formats and GitHub](day-2.qmd)**
+
+  You render the same paper as a PDF, as a Word file and as slides. Then you
+  put the project on GitHub and save your work there in versions.
+
+* [Day 3]{.ledger-label} **[Work with a coding agent](day-3.qmd)**
+
+  You connect a coding agent with the project, give it a task, check its
+  work and take the result over.
+
+:::
+
+## How to use the course {#how}
+
+- **Alone.** Work through the page of a day from top to bottom. Each block
+  ends with a task and a check. The check says what you see when the task
+  has worked. The last section of each page lists common problems.
+- **In a room.** One page is one day. The tasks are the exercises.
+
+The steps describe the programs as they were in December 2026. Menus and
+buttons change. Where a step does not match what you see, the linked
+documentation has the current steps.
+
+## What you need {#need}
+
+- A first course in R. You can open RStudio, import a data set and draw a
+  plot.
+- A laptop on which you may install programs: R, RStudio and Quarto, from
+  day 2 also Git.
+- From day 2: an account on GitHub. The free plan is enough.
+- For day 3: a plan for Claude or for ChatGPT that includes the coding
+  agent. This usually costs money.
+
+## The example {#example}
+
+The course uses the example of the tour: my Spotify data, twelve years of
+listening, as hours of music and of podcasts per quarter. The files are
+small. You download them on day 1.
+
+You can use your own data instead at any point: your own Spotify data, or an
+analysis from your work. Do not use patient data or other personal data for
+the tasks of day 2 and day 3. On these days the files go to GitHub and to
+the provider of the agent.
+
+## More examples {#examples}
+
+These are from a seminar that I taught at the University of Freiburg in the
+winter term 2024/25, *Reproducible Research Pipelines with R and Quarto*.
+
+::: {.ledger}
+
+* [Report]{.ledger-label} **A first report**
+
+  A Quarto document that is built step by step, with a summary table, a
+  figure, cross-references and citations.
+
+  ::: {.ledger-links}
+  [Handout](../handouts/getting-started.html) | [Source](../source/getting-started.zip)
+  :::
+
+* [Formats]{.ledger-label} **One source, three formats**
+
+  The same report as a web page with an interactive figure and as a PDF. The
+  source also renders to Word.
+
+  ::: {.ledger-links}
+  [Web page](../handouts/first-report.html) | [PDF](../handouts/first-report.pdf) | [Source](../source/first-report.zip)
+  :::
+
+* [Maps]{.ledger-label} **Maps**
+
+  Maps of migration with ggplot2 and sf, an interactive map with leaflet, and
+  two data sets merged by name and by location.
+
+  ::: {.ledger-links}
+  [Slides](../slides/maps-and-merging.html) | [Source](../source/maps-and-merging.zip)
+  :::
+
+* [Slides]{.ledger-label} **Slides**
+
+  Simulated data, estimates and figures on slides. The topic is how to read
+  p-values and confidence intervals.
+
+  ::: {.ledger-links}
+  [Slides](../slides/interpreting-estimates.html) | [Source](../source/interpreting-estimates.zip)
+  :::
+
+* [Paper]{.ledger-label} []{#template}**A paper or thesis**
+
+  A project with a title page, numbered sections, cross-references and a
+  bibliography, as web pages and as a PDF.
+
+  ::: {.ledger-links}
+  [Template (.zip)](../template/quarto-template.zip) | [Example PDF](../template/example.pdf)
+  :::
+
+:::
+
+The source files of the seminar do not include the data. Each says where to
+download them.
+
+## Where to learn more {#reading}
+
+* [R for Data Science](https://r4ds.hadley.nz/) by H. Wickham, M. &Ccedil;etinkaya-Rundel and G. Grolemund, and the [Quarto guide](https://quarto.org/docs/guide/)
+
+* [Happy Git and GitHub for the useR](https://happygitwithr.com/) by J. Bryan, for Git with RStudio
+
+* Grant McDermott's [Data science for economists](https://github.com/uo-ec607/lectures) and Frank Harrell's [R Workflow](https://hbiostat.org/rflow/)
+
+* On coding agents, the Claude Code documentation on [instruction files](https://code.claude.com/docs/en/memory) and [best practices](https://code.claude.com/docs/en/best-practices)
+
+* On research design, [The Effect](https://theeffectbook.net/) by N. Huntington-Klein
+
+* The [Big Book of R](https://www.bigbookofr.com/), for nearly everything else

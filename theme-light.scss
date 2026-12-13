@@ -1329,6 +1329,19 @@ pre {
   padding: 0;
 }
 
+/* A block of changed lines (class diff), on the course's pages. The
+   highlighting would colour a new line red and a removed line green, the
+   wrong way round for a reader. Here a new line is in the ink of the code,
+   as in the tour's panel, and a removed line in the soft ink. The plus and
+   the minus sign say which is which. */
+pre.sourceCode.diff code span.va {
+  color: inherit;
+}
+
+pre.sourceCode.diff code span.st {
+  color: $ink-soft;
+}
+
 pre code {
   border: none;
 }
