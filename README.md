@@ -6,8 +6,9 @@ Source of my website, <https://valentinklotzbuecher.github.io>, built with
 - `index.qmd`: home page, with the interactive figures
 - `teaching/reproducible-research/`: the tour *Reproducible research with R,
   Quarto and coding agents*, with its example paper (`example/`), its figure
-  (`tour/`) and the examples from the seminar *Reproducible Research
-  Pipelines with R and Quarto*. The home page links to it under Resources.
+  (`tour/`), the course in three days that it leads to (`course/`) and the
+  examples from the seminar *Reproducible Research Pipelines with R and
+  Quarto*. The home page links to it under Resources.
   Its data are my Spotify history as three small tables in `example/`: hours
   by quarter (`spotify.csv`), one row for each artist without the name
   (`artists.csv`) and hours by the artist's country (`countries.csv`). They

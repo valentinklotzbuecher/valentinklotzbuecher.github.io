@@ -1,0 +1,285 @@
+---
+title: "Day 1: Write the paper in Quarto"
+subtitle: "The course · made with AI, based on my seminar materials"
+# No hover anchors, as on the other pages
+anchor-sections: false
+# The page shows code as text: nothing on it is run
+engine: markdown
+# The guide that this day replaces keeps its address
+aliases:
+  - /resources/r-quarto.html
+open-graph:
+  description: "Day 1 of the course: install the tools, render a paper that computes its own numbers, figure and table, and start a paper of your own."
+---
+
+::: {.ledger-links .course-nav}
+[The tour](../index.qmd) | [The course](index.qmd) | Day 1 | [Day 2](day-2.qmd) | [Day 3](day-3.qmd)
+:::
+
+This day is step 1 of the tour. At the end you have a paper that reads its
+data, computes its numbers and draws its figure and its table each time it
+is rendered. Then you start a paper of your own.
+
+## 1. Set up {#setup}
+
+1. Install [R](https://cloud.r-project.org/),
+   [RStudio](https://posit.co/download/rstudio-desktop/) and
+   [Quarto](https://quarto.org/docs/get-started/), each in its current
+   version.
+2. Install two packages. Run these lines in the R console:
+
+   ```r
+   install.packages("tidyverse")
+   install.packages("rmarkdown")
+   ```
+
+   The paper uses the first package. Quarto needs the second to run R code.
+3. Download the [files of the paper](../example/paper-source.zip). Unpack
+   them into a new folder, for example `listening`.
+4. Make the folder a project. In RStudio choose *File / New Project /
+   Existing Directory* and select the folder. From now on you open this
+   project to work on the paper. R then starts in the folder and finds the
+   data there.
+
+**Check.** The *Files* pane of RStudio shows `paper.qmd`, `spotify.csv` and
+`spotify.R`.
+
+## 2. Start from a script {#script}
+
+A first course in R ends with a script like this one. It reads a table and
+draws a plot. Make a new script with *File / New File / R Script*, copy the
+lines into it and run them.
+
+```{.r filename="plot.R"}
+library(tidyverse)
+spotify <- read_csv("spotify.csv")
+
+ggplot(spotify,
+       aes(quarter, hours / days,
+           colour = kind)) +
+  geom_line(linewidth = 0.8) +
+  scale_colour_manual(
+    values = c("#7040A0", "#008C9E")
+  ) +
+  labs(x = NULL, y = "Hours per day",
+       colour = NULL) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "top")
+```
+
+The table has one row for each quarter and each kind of listening: music
+and podcasts. `hours` is the time that I listened. `days` is the number of
+days of the quarter that the data cover. So `hours / days` is the hours per
+day.
+
+**Check.** The *Plots* pane shows two lines from 2014 to 2026, one for music
+and one for podcasts.
+
+To use this plot in a paper, you would now save it as a file and insert it
+into Word. You would do this again after every change. With Quarto this
+step is not needed.
+
+## 3. Render the paper {#render}
+
+Open `paper.qmd`. It is a text file. It contains the text of a short paper
+and the code of the script. Click *Render* (Ctrl/Cmd + Shift + K). R runs
+the code. Quarto builds the paper from the text and the results. RStudio
+shows the paper next to the editor.
+
+**Check.** The paper has a title, a sentence that says "The data contain
+6549 hours", a figure and a table. The folder has a new file, `paper.html`.
+
+## 4. The three parts of the file {#parts}
+
+This is the beginning of `paper.qmd`:
+
+````{.markdown filename="paper.qmd"}
+---
+title: "Twelve years of listening"
+subtitle: "Data: my Spotify history"
+format: html
+execute:
+  echo: false
+---
+
+```{{r}}
+#| include: false
+library(tidyverse)
+spotify <- read_csv("spotify.csv")
+```
+
+The data contain
+`r round(sum(spotify$hours))` hours.
+````
+
+- **The settings** are between the two lines `---`. Here they give the
+  title, the format and `echo: false`. The format `html` is a web page.
+  `echo: false` hides the code in the rendered paper.
+- **The text** is written as plain text. A few signs give it structure:
+  `## Data` is a heading, `*word*` is italic and `**word**` is bold.
+- **The code** is in blocks called *chunks*. A chunk starts with a line of
+  three backticks and `{r}`. It ends with a line of three backticks. A line
+  that starts with `#|` is an option of the chunk. `include: false` means:
+  run this chunk, but show nothing of it in the paper.
+
+**Try it.** Change the title. Add the heading `## Data` above the first
+sentence. Render again.
+
+**Check.** The paper shows the new title and the heading.
+
+## 5. A number that R computes {#number}
+
+The number in the first sentence is not typed. In the file the sentence
+reads:
+
+```{.markdown}
+The data contain
+`r round(sum(spotify$hours))` hours.
+```
+
+The part between the two backticks starts with `r`. What follows is R code.
+When the paper is rendered, R computes the value and Quarto writes it into
+the sentence.
+
+**Try it.** Add this sentence to the text and render:
+
+```{.markdown}
+The data cover
+`r n_distinct(spotify$quarter)` quarters.
+```
+
+**Check.** The paper says "The data cover 50 quarters."
+
+## 6. Code chunks {#chunks}
+
+A chunk is a piece of the script. You can run it in the editor: click the
+green arrow at its upper right corner, or put the cursor on a line and
+press Ctrl/Cmd + Enter. This is how you write and test the code.
+
+*Render* is different. It starts R anew and runs all chunks from top to
+bottom. So the paper must load its packages and its data itself. This is
+what makes it repeatable: the paper does not depend on what you happened to
+run before.
+
+**Try it.** In the settings, change `echo: false` to `echo: true`. Render.
+
+**Check.** The code of the figure and of the table now appears in the
+paper. The first chunk stays hidden, because it has `include: false`.
+Change the setting back to `echo: false`.
+
+## 7. A figure and a table with labels {#labels}
+
+The figure is made by a chunk, at the place where it appears in the paper:
+
+````{.markdown filename="paper.qmd"}
+```{{r}}
+#| label: fig-hours
+#| fig-cap: "Music and podcasts"
+ggplot(spotify,
+       aes(quarter, hours / days,
+           colour = kind)) +
+  geom_line(linewidth = 0.8) +
+  scale_colour_manual(
+    values = c("#7040A0", "#008C9E")
+  ) +
+  labs(x = NULL, y = "Hours per day",
+       colour = NULL) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "top")
+```
+````
+
+- `label` gives the chunk a name. A label that starts with `fig-` makes a
+  numbered figure. A label that starts with `tbl-` makes a numbered table.
+- `fig-cap` is the caption of the figure. For a table it is `tbl-cap`.
+- In the text, `@fig-hours` refers to the figure. Quarto writes "Figure 1"
+  there. The numbers stay right when you add or move a figure.
+
+**Try it.** Add a second figure at the end of the file, with a sentence
+that refers to it:
+
+````{.markdown}
+```{{r}}
+#| label: fig-kind
+#| fig-cap: "Hours in total"
+ggplot(spotify, aes(kind, hours)) +
+  geom_col()
+```
+
+@fig-kind shows the total hours as bars.
+````
+
+**Check.** The paper has a second figure with two bars. The sentence reads
+"Figure 2 shows the total hours as bars."
+
+## 8. Change the data {#change}
+
+Now a co-author asks for the years from 2020 only. Add one line to the
+first chunk:
+
+```r
+spotify <- read_csv("spotify.csv") |>
+  filter(year(quarter) >= 2020)
+```
+
+Render again.
+
+**Check.** The first sentence now says 4594 hours. The first figure starts
+in 2020. The table has changed too. You did not copy anything by hand.
+
+Take the line out again when you have seen this.
+
+## 9. A paper of your own {#own}
+
+1. Choose *File / New File / Quarto Document* and give it a title. RStudio
+   opens a new file with example text. Delete everything below the
+   settings and save the file in the folder of your data.
+2. Take a script of your own. Put the lines that load the packages and the
+   data into a first chunk. A new chunk is made with *Code / Insert
+   Chunk*.
+3. Put each figure and each table into a chunk of its own, with a label and
+   a caption.
+4. Write a few sentences. Where you would type a number, let R compute it.
+5. Render.
+
+**Check.** The paper renders without an error. No number in the text is
+typed.
+
+## 10. With your own Spotify data {#spotify}
+
+If you use Spotify, you can run the paper on your own data. Spotify sends
+every user
+[their data](https://support.spotify.com/us/article/understanding-your-data/)
+on request. Ask for the *Extended streaming history*. It arrives as a
+folder of files.
+
+Put the folder next to `spotify.R`, under the name that it comes with:
+`Spotify Extended Streaming History`. Open `spotify.R` in RStudio and click
+*Source*.
+
+**Check.** The script writes a new `spotify.csv`. Render the paper: it now
+describes your listening.
+
+## If something does not work {#problems}
+
+- **"there is no package called ..."** The package is not installed. Run
+  the two lines of step 1.
+- **"... does not exist in current working directory"** R does not find the
+  data. The data file must be in the same folder as the `.qmd` file,
+  because R runs the code of a paper in the folder of the paper.
+- **An error that names YAML.** There is a slip in the settings. Each
+  setting is on its own line. A space follows the colon. `echo` stands two
+  spaces to the right, below `execute`.
+- **"Duplicate chunk label"** Two chunks have the same label. Give each its
+  own.
+- **`?@fig-kind` in the paper.** The text refers to a label that no chunk
+  has. Compare the spelling.
+
+Quarto's own tutorial,
+[Hello, Quarto](https://quarto.org/docs/get-started/hello/rstudio.html),
+shows more. The [Quarto guide](https://quarto.org/docs/guide/) is the
+reference for every option.
+
+::: {.ledger-links .course-next}
+Next: [Day 2: Other formats and GitHub](day-2.qmd)
+:::

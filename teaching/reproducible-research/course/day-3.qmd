@@ -1,0 +1,275 @@
+---
+title: "Day 3: Work with a coding agent"
+subtitle: "The course · made with AI, based on my seminar materials"
+# No hover anchors, as on the other pages
+anchor-sections: false
+# The page shows code as text: nothing on it is run
+engine: markdown
+# The guide that this day replaces keeps its address
+aliases:
+  - /resources/coding-agents.html
+open-graph:
+  description: "Day 3 of the course: connect a coding agent with the repository, give it a task, check what it did and take the result over."
+---
+
+::: {.ledger-links .course-nav}
+[The tour](../index.qmd) | [The course](index.qmd) | [Day 1](day-1.qmd) | [Day 2](day-2.qmd) | Day 3
+:::
+
+This day is step 3 of the tour. You connect a coding agent with the
+repository of day 2. You give it a task, check what it did and take the
+result over.
+
+## 1. What a coding agent is {#what}
+
+A coding agent is an AI assistant that works on the files of a project. It
+reads the files, changes them and runs the code.
+
+- **Where it works.** In the cloud, on a computer of its provider. It gets
+  a copy of your repository from GitHub.
+- **How its work comes back.** As a *branch*: a separate line of versions
+  in the repository. Your own version does not change until you accept the
+  branch. This is called a *merge*.
+- **Which tools there are.** This page uses
+  [Claude Code](https://code.claude.com/docs/en/claude-code-on-the-web) and
+  names the steps for [Codex](https://learn.chatgpt.com/docs/cloud) where
+  they differ. Both usually need a paid plan.
+
+One rule comes first. What the agent reads is sent to its provider. A
+repository with patient data or other personal data is not for an agent.
+Follow the rules of your institution.
+
+## 2. Connect the tool with GitHub {#connect}
+
+With Claude Code:
+
+1. Go to [claude.ai/code](https://claude.ai/code) and sign in.
+2. The page asks you to connect GitHub. Follow it.
+3. Your repository is private. So install the Claude GitHub App for your
+   GitHub account when the page offers it.
+4. Choose the repository `listening`.
+
+With Codex: sign in to ChatGPT, start a chat and choose *Work in / Cloud*.
+Connect your GitHub account there and choose the repository.
+
+**Check.** The tool shows your repository and a field for a task.
+
+## 3. Give the agent R and Quarto {#setup}
+
+With Claude Code, the computer in the cloud starts without R and without
+Quarto. A *setup script* installs them. It runs each time a new session
+starts, before the agent begins.
+
+In Claude Code, open the settings of the environment and choose the row
+*Setup script*. Enter this script:
+
+```{.bash filename="Setup script"}
+#!/bin/bash
+# R, its packages and Quarto
+apt-get update
+apt-get install -y r-base-core \
+  r-cran-tidyverse r-cran-rmarkdown
+pip install quarto-cli
+```
+
+This script was tried in a session of Claude Code in December 2026. It ran
+for a few minutes. After that the paper rendered.
+
+The computer in the cloud reaches only some servers. The package servers of
+Ubuntu and of Python are among them, so the script takes R and its packages
+from Ubuntu. There the package tidyverse is called `r-cran-tidyverse`. The
+versions are somewhat older than on your computer.
+
+In Codex, the environment has a field *Install script* for the same
+purpose. If the script does not work there, ask the agent to write one. It
+can try the commands in its session.
+
+**Check.** Start a new session and write: *Which versions of R and of
+Quarto are installed?* The agent answers with two version numbers.
+
+## 4. A first task {#first}
+
+Start small. Write:
+
+> Render `paper.qmd` and tell me whether it works.
+
+The agent reads the file, runs `quarto render paper.qmd` and reports.
+
+**Check.** The agent says that the paper was rendered. If it says that
+something is missing, go back to step 3.
+
+## 5. A real task {#task}
+
+Now the task of the tour:
+
+> Add a table to `paper.qmd`: the hours per day in each year, for music and
+> for podcasts. Refer to the table in the text. Render the paper and
+> correct any errors.
+
+A good task says three things: what you want, in which file and how the
+agent can check its work. Give one task at a time.
+
+The agent reads the files, writes the code and renders the paper. If R
+reports an error or a warning, it changes the code and renders again. Then
+it sends its changes to GitHub as a branch.
+
+**Check.** The session shows a summary of what the agent did. It also shows
+the changed lines.
+
+## 6. Read what changed {#read}
+
+Read every changed line before you accept it. In Claude Code the session
+shows a card *Changes*. Click the line counts on it to see the lines. A
+line with a plus sign is new. A line with a minus sign is removed.
+
+**Try it.** This is the change from the tour. The code runs and R reports
+no error. One line is still wrong for these data. Which one?
+
+````{.diff filename="paper.qmd"}
+   knitr::kable()
+ ```
++
++```{{r}}
++#| label: tbl-years
++#| tbl-cap: "Hours per day, by year"
++spotify |>
++  group_by(year = year(quarter),
++           kind) |>
++  summarise(
++    hours = sum(hours) / 365,
++    .groups = "drop"
++  ) |>
++  pivot_wider(names_from = kind,
++              values_from = hours) |>
++  knitr::kable(digits = 1)
++```
++
++@tbl-years shows the hours per day.
+````
+
+::: {.callout-note collapse="true" title="Solution"}
+The line `hours = sum(hours) / 365` divides each year by 365 days. The data
+start in April 2014 and end in September 2026. So the first and the last
+year are not complete. Their values come out too small. For 2026 the
+table shows 1.5 hours of podcasts per day. The right value is 2.0.
+
+The table `spotify.csv` has the column `days` for this reason. The right
+line is `hours = sum(hours) / sum(days)`.
+:::
+
+## 7. Reply {#reply}
+
+Write to the agent in the same session, as you would write to a colleague:
+
+> The data do not cover the full years 2014 and 2026. Divide by the number
+> of days with data. Explain this below the table.
+
+The agent changes the code, renders again and sends the new version to the
+same branch.
+
+**Check.** The changed lines now divide by `sum(days)`. A sentence below
+the table explains it.
+
+## 8. Take the result over {#merge}
+
+1. In Claude Code, click *Create PR*. This makes a *pull request* on
+   GitHub: a proposal to merge the branch.
+2. Open the pull request on GitHub. Look at the changed files once more.
+3. Click *Merge pull request* and confirm.
+4. In RStudio, click *Pull*. The new version is now on your computer.
+
+**Check.** Your `paper.qmd` contains the new table. Render the paper
+yourself. Table 2 shows 2.0 hours of podcasts per day for 2026.
+
+## 9. Describe the project once {#notes}
+
+An agent starts every session without knowing your project. Write down what
+it has to know in a file named `AGENTS.md`, in the main folder of the
+repository. Codex reads this file at the start of every session. Claude
+Code reads it too, as long as the repository has no file `CLAUDE.md`.
+
+```{.markdown filename="AGENTS.md"}
+# Notes for the agent
+
+A short paper in Quarto, `paper.qmd`,
+on the data in `spotify.csv`.
+
+## Build and check
+- `quarto render paper.qmd` renders the
+  paper. Render after every change.
+- The rendered paper must not show
+  messages or warnings from R.
+
+## Rules
+- No number is typed into the text.
+  R computes it.
+- The first and the last year of the data
+  are not complete. Divide by the column
+  `days`, never by 365.
+
+## Ask me before you
+- change which data are used,
+- delete a file.
+```
+
+Keep the file short. When the agent makes the same mistake twice, add a
+line. My
+[thesis template](https://github.com/valentinklotzbuecher/ufr_thesis) has a
+[longer example](https://github.com/valentinklotzbuecher/ufr_thesis/blob/master/AGENTS.md).
+
+**Try it.** Add the file to your repository. Start a new session and ask:
+*What do you know about this project?*
+
+**Check.** The agent names the rules from the file.
+
+## 10. What stays with you {#judgement}
+
+- **The decisions.** The question, the data, the model and the
+  interpretation of the results. An agent will suggest all of them. You
+  decide. You are responsible for the results.
+- **The checking.** Read every change and rerun the analysis yourself. An
+  agent works fast. It also sounds certain when it is wrong.
+- **The data.** The agent can read the files of the project. What it reads
+  is sent to its provider. Keep patient data and other personal data out of
+  its reach.
+- **The rules.** Universities, journals and employers have rules on the use
+  of AI. Find out which apply to you. Say how you used AI.
+
+## 11. Ask for more {#more}
+
+When this works, you can ask for things that you would not program
+yourself. The [last part of the tour](../index.qmd#further) shows two: a
+figure in JavaScript and a map for which the agent matched 8,235 artists
+with a public catalogue.
+
+For a larger task:
+
+- Say what the result is for, which data it may use and what must not
+  happen. For the map this was: no name of an artist may be sent to another
+  service.
+- Ask for a plan first. Agree on it before the agent writes code.
+- Ask what is uncertain in the result. For the map, the agent reported that
+  a match by name is sometimes wrong.
+
+## If something does not work {#problems}
+
+- **The agent says that R or Quarto is not installed.** The setup script is
+  missing or has failed. Check step 3. A change to the script counts from
+  the next new session.
+- **The agent does not see the repository.** The connection with GitHub is
+  missing, or the Claude GitHub App is not installed for a private
+  repository. Check step 2.
+- **A package cannot be installed.** The computer in the cloud does not
+  reach the usual server for R packages. Many packages exist under an
+  Ubuntu name: `r-cran-` and the name of the package in small letters. Add
+  this name to the setup script. For other packages, ask the agent.
+- **The changes are not on GitHub.** Ask the agent to push its branch.
+
+The documentation of
+[Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)
+and of [Codex](https://learn.chatgpt.com/docs/cloud) has the current steps
+of each tool.
+
+::: {.ledger-links .course-next}
+Back to [the tour](../index.qmd) or to [the course](index.qmd)
+:::

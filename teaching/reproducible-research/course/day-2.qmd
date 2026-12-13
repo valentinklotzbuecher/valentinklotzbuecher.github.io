@@ -1,0 +1,275 @@
+---
+title: "Day 2: Other formats and GitHub"
+subtitle: "The course · made with AI, based on my seminar materials"
+# No hover anchors, as on the other pages
+anchor-sections: false
+# The page shows code as text: nothing on it is run
+engine: markdown
+open-graph:
+  description: "Day 2 of the course: render the same paper as a PDF, a Word file and slides, then put the project on GitHub and save your work there in versions."
+---
+
+::: {.ledger-links .course-nav}
+[The tour](../index.qmd) | [The course](index.qmd) | [Day 1](day-1.qmd) | Day 2 | [Day 3](day-3.qmd)
+:::
+
+This day is step 2 of the tour. It has two parts. First you render the
+paper of day 1 in other formats. Then you put the project on GitHub and
+save your work there in versions.
+
+## 1. A PDF {#pdf}
+
+In the settings of `paper.qmd`, write `typst` instead of `html`:
+
+```yaml
+format: typst
+```
+
+Render. Typst is a program that makes PDF files. It comes with Quarto, so
+you do not install anything.
+
+**Check.** The folder has a new file, `paper.pdf`. It has the same
+sentence, the same figure and the same table as the web page.
+
+Another way to a PDF is `format: pdf`. It uses LaTeX, which you would have
+to install first.
+
+## 2. A Word file {#word}
+
+Write `docx`:
+
+```yaml
+format: docx
+```
+
+Render.
+
+**Check.** The folder has a new file, `paper.docx`. It opens in Word.
+
+A Word file is useful for a co-author who works in Word. What they change
+in the Word file does not come back into `paper.qmd` by itself. You enter
+their changes there.
+
+## 3. Several formats at once {#several}
+
+The settings can list several formats:
+
+```yaml
+format:
+  html: default
+  typst: default
+  docx: default
+```
+
+Open the *Terminal* tab of RStudio and run:
+
+```bash
+quarto render paper.qmd
+```
+
+**Check.** The folder has `paper.html`, `paper.pdf` and `paper.docx`. All
+three are made from the same file.
+
+To make only one of them, name it: `quarto render paper.qmd --to docx`.
+
+## 4. Slides {#slides}
+
+Slides are a format too. Save a copy of `paper.qmd` as `slides.qmd`. Change
+two things in the copy.
+
+Write `revealjs` as the format:
+
+```yaml
+format: revealjs
+```
+
+Then put a heading before each part. Each heading with `##` starts a new
+slide:
+
+```{.markdown}
+## The data
+
+The data contain
+`r round(sum(spotify$hours))` hours.
+```
+
+Put `## Hours per day` before the chunk of the figure and `## Total hours`
+before the chunk of the table. Render.
+
+**Check.** `slides.html` opens as slides: a title slide and three more. The
+arrow keys move from slide to slide.
+
+These are the formats that you will need most often:
+
+| In the settings | What you get |
+|:----------------|:--------------------------|
+| `html` | a web page |
+| `typst` | a PDF |
+| `pdf` | a PDF, made with LaTeX |
+| `docx` | a Word file |
+| `pptx` | PowerPoint slides |
+| `revealjs` | slides in the browser |
+| `dashboard` | a dashboard |
+
+A thesis, a book or a website consists of several `.qmd` files. This
+website is made in this way.
+
+## 5. What Git and GitHub do {#git}
+
+Until now the paper exists once, on your computer. Git and GitHub change
+this.
+
+- **Git** is a program on your computer. It saves versions of the files in
+  a folder.
+- A **repository** is a project folder in which Git saves the versions.
+- A **commit** is one saved version. It has a short message that says what
+  changed.
+- **GitHub** is a website that keeps a copy of the repository. *Push* sends
+  your commits to GitHub. *Pull* fetches commits from GitHub to your
+  computer.
+
+A paper in Quarto consists of text files. For text files Git shows exactly
+which lines have changed between two versions.
+
+## 6. An account and a repository {#repository}
+
+1. Create an account on [github.com](https://github.com/). The free plan is
+   enough.
+2. Click **+** at the top of the page, then *New repository*.
+3. Give the repository a name, for example `listening`. Choose *Private*.
+   Let GitHub add a README file.
+4. Click *Create repository*.
+
+**Check.** The page of the repository shows its name, the word *Private*
+and one file, `README.md`.
+
+## 7. The quick way: upload in the browser {#upload}
+
+1. On the page of the repository, click *Add file*, then *Upload files*.
+2. Drag `paper.qmd` and `spotify.csv` into the page.
+3. Write a short message that says what you added. Then commit.
+
+**Check.** The repository lists both files. Click `paper.qmd`: GitHub shows
+its text.
+
+This is enough to try day 3. For regular work, connect RStudio with the
+repository. This is what the next steps do.
+
+## 8. Connect RStudio with GitHub {#connect}
+
+You do this once on each computer.
+
+1. Install Git.
+   [Happy Git](https://happygitwithr.com/install-git.html) says how, for
+   Windows, macOS and Linux.
+2. Tell Git your name and the e-mail address of your GitHub account. Run
+   in the R console, with your own name and address:
+
+   ```r
+   install.packages(c("usethis", "gitcreds"))
+   usethis::use_git_config(
+     user.name = "Your Name",
+     user.email = "you@example.org"
+   )
+   ```
+
+3. Create a token. A token is a password that GitHub makes for a program,
+   here for RStudio.
+
+   ```r
+   usethis::create_github_token()
+   ```
+
+   This opens GitHub in the browser. Create the token there and copy it.
+   Then run:
+
+   ```r
+   gitcreds::gitcreds_set()
+   ```
+
+   Paste the token when R asks for it.
+
+Happy Git explains these steps in detail, in the chapters
+[Introduce yourself to Git](https://happygitwithr.com/hello-git.html) and
+[Personal access token for HTTPS](https://happygitwithr.com/https-pat.html).
+
+## 9. Get the repository onto your computer {#clone}
+
+1. On the page of the repository on GitHub, click the green *Code* button
+   and copy the HTTPS address.
+2. In RStudio choose *File / New Project / Version Control / Git*.
+3. Paste the address into *Repository URL* and click *Create Project*.
+
+**Check.** RStudio opens the project. The *Files* pane shows the files from
+GitHub. RStudio has a new tab, *Git*.
+
+If you did not upload the files in step 7, copy `paper.qmd` and
+`spotify.csv` into this folder now.
+
+## 10. The routine {#routine}
+
+From now on, every piece of work goes like this:
+
+1. **Pull.** Click the blue arrow in the *Git* tab. This fetches what is
+   new on GitHub.
+2. **Work.** Change the files and render the paper.
+3. **Commit.** The *Git* tab lists the files that have changed. Tick the
+   box *Staged* for each file that belongs to this version. Click *Commit*.
+   Write a short message that says what you changed. Click *Commit* again.
+4. **Push.** Click the green arrow. This sends the version to GitHub.
+
+**Try it.** Change one sentence in `paper.qmd`. Commit it with the message
+"Reword the first sentence". Push.
+
+**Check.** On GitHub, the repository shows your message next to
+`paper.qmd`. Click the message: GitHub shows the line that you removed and
+the line that you added.
+
+## 11. Look at earlier versions {#history}
+
+- In RStudio, the *Git* tab has a button with a clock. It opens the
+  history: all commits, with what each one changed.
+- The button *Diff* in the same tab shows what you have changed since the
+  last commit.
+- On GitHub, the page of the repository links to the list of commits. From
+  there you can open every earlier version of every file.
+
+**Try it.** Open the history. Find your commit from step 10.
+
+## 12. What does not go into the repository {#not}
+
+- **Patient data and other personal data.** Keep them where your
+  institution allows it. The paper can read them from there. This also
+  holds for a private repository.
+- **Passwords and tokens.**
+- **Large files.** GitHub accepts no file of more than 100 MB.
+
+A file named `.gitignore` in the project folder tells Git what to leave
+out. Each line names a file or a folder. RStudio enters its own working
+folder there. A folder with data that must stay on your computer gets a
+line too:
+
+```{.default filename=".gitignore"}
+.Rproj.user
+data/
+```
+
+## If something does not work {#problems}
+
+- **RStudio offers no Git.** *Version Control* is missing under *New
+  Project*, or the project has no *Git* tab. RStudio does not find Git.
+  Happy Git has a chapter for this:
+  [Detect Git from RStudio](https://happygitwithr.com/rstudio-see-git.html).
+- **Push asks for a password or is refused.** The token is missing or no
+  longer valid. Do step 8.3 again.
+- **Push is rejected.** GitHub has commits that your computer does not
+  have. Pull first, then push.
+
+[Happy Git and GitHub for the useR](https://happygitwithr.com/) is the
+reference for all of this. GitHub's own
+[Hello World](https://docs.github.com/en/get-started/using-github/hello-world)
+shows a first repository in the browser.
+
+::: {.ledger-links .course-next}
+Next: [Day 3: Work with a coding agent](day-3.qmd)
+:::
