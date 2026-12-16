@@ -1,0 +1,16 @@
+---
+# The part of an old link after "#" goes along, so that #research still lands
+# on Research. Without JavaScript the refresh tag sends the visitor to the
+# home page.
+include-in-header:
+  text: |
+    <link rel="canonical" href="https://valentinklotzbuecher.github.io/">
+    <script>location.replace("https://valentinklotzbuecher.github.io/" + location.hash);</script>
+    <meta http-equiv="refresh" content="0; url=https://valentinklotzbuecher.github.io/">
+    <style>
+      body { margin: 3rem 1.5rem; font: 1.1rem/1.6 system-ui, sans-serif; color: #2C3A2F; background: #FCFAF4; }
+      a { color: inherit; }
+    </style>
+---
+
+My website has moved to [valentinklotzbuecher.github.io](https://valentinklotzbuecher.github.io/).

@@ -4,6 +4,10 @@
 # the gh-pages branch; it is not kept on main.
 /_site/
 
+# The same for the last version of the old address on Quarto Pub
+/_quarto-pub/_site/
+/_quarto-pub/.quarto/
+
 # CV source, build files and PDF stay out of the repository. The site does
 # not publish the PDF either.
 /VK_CV_onlinelong.*

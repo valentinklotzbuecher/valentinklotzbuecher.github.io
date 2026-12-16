@@ -1,0 +1,21 @@
+# The last version of the site's old address on Quarto Pub,
+# https://valentink.quarto.pub/home: one page that sends the visitor on to
+# https://valentinklotzbuecher.github.io. Publish it from this folder before
+# Quarto Pub stops taking updates on 31 December 2026:
+#
+#   quarto publish quarto-pub
+#
+# _publish.yml names the old site, so the publish replaces what is there.
+project:
+  type: website
+  render:
+    - index.qmd
+
+website:
+  title: "Valentin Klotzbücher"
+  search: false
+
+format:
+  html:
+    minimal: true
+    pagetitle: "Valentin Klotzbücher"
