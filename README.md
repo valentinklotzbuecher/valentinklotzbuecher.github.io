@@ -19,6 +19,9 @@ Source of my website, <https://valentinklotzbuecher.github.io>, built with
   the site with it
 - `theme-light.scss`, `theme-dark.scss`: the design
 - `fonts/`: the two typefaces, served with the site
+- `_quarto-pub/`: the last version for the site's old address on Quarto Pub,
+  one page that sends the visitor here. `quarto publish quarto-pub` in that
+  folder publishes it there, until 31 December 2026
 
 `quarto render` builds the site into `_site/`; `quarto publish gh-pages`
 publishes it. The home page needs Python with pandas and plotly.
