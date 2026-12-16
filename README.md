@@ -1,14 +1,15 @@
 # valentinklotzbuecher.github.io
 
 Source of my website, <https://valentinklotzbuecher.github.io>, built with
-[Quarto](https://quarto.org). The site is under construction.
+[Quarto](https://quarto.org).
 
 - `index.qmd`: home page, with the interactive figures
 - `teaching/reproducible-research/`: the tour *Reproducible research with R,
   Quarto and coding agents*, with its example paper (`example/`), its figure
   (`tour/`), the course in three days that it leads to (`course/`) and the
   examples from the seminar *Reproducible Research Pipelines with R and
-  Quarto*. The home page links to it under Resources.
+  Quarto*. The home page does not link to it at present: the tour and the
+  course are under review. They are published at their addresses.
   Its data are my Spotify history as three small tables in `example/`: hours
   by quarter (`spotify.csv`), one row for each artist without the name
   (`artists.csv`) and hours by the artist's country (`countries.csv`). They
