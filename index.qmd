@@ -354,7 +354,7 @@ terror_map.update_layout(
 
 :::{#hero-heading}
 
-I'm an economist and work as a statistician at the University of Basel's [Department of Clinical Research](https://dkf.unibas.ch/en/scientific-services/data-analysis/statistics/). What interests me most is how we find out whether research results hold. In my free time I pursue that on the management team of [The Unjournal](https://www.unjournal.org/), which commissions public evaluations of research, and in replication projects.
+I'm an economist, now working as a statistician at the University of Basel's [Department of Clinical Research](https://dkf.unibas.ch/en/scientific-services/data-analysis/statistics/). Outside my job I support [The Unjournal](https://www.unjournal.org/), which commissions public evaluations of research. I also take part in replication projects.
 
 Always open to new connections – [feel free to reach out!](#contact)
 
