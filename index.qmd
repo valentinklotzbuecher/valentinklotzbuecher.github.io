@@ -727,7 +727,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 ## [<i class="bi bi-life-preserver"></i>]{.h-icon} Resources {#resources}
 
-Replication code, data and more are on [GitHub](https://github.com/valentinklotzbuecher).
+Replication code, data and more are on [GitHub](https://github.com/valentinklotzbuecher). More resources are coming soon.
 
 ## [<i class="bi bi-balloon-fill"></i>]{.h-icon} Get in touch {#contact}
 
