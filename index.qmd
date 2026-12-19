@@ -354,7 +354,7 @@ terror_map.update_layout(
 
 :::{#hero-heading}
 
-I'm an economist, now working as a statistician at the University of Basel's [Department of Clinical Research](https://dkf.unibas.ch/en/scientific-services/data-analysis/statistics/).
+I'm an economist and work as a statistician at the University of Basel's [Department of Clinical Research](https://dkf.unibas.ch/en/scientific-services/data-analysis/statistics/). What interests me most is how we find out whether research results hold. In my free time I pursue that on the management team of [The Unjournal](https://www.unjournal.org/), which commissions public evaluations of research, and in replication projects.
 
 Always open to new connections – [feel free to reach out!](#contact)
 
@@ -363,7 +363,7 @@ Always open to new connections – [feel free to reach out!](#contact)
 ## [<i class="bi bi-rocket-takeoff"></i>]{.h-icon} News {#news}
 
 ::: {.news}
-* [16 Dec 2026]{.news-date} The Unjournal is looking for a [Research Fellow in AI economics and governance](https://www.unjournal.org/research-fellow): part-time and remote, for twelve months from early 2027. Applications are reviewed from 5 January 2027.
+* [16 Dec 2026]{.news-date} At The Unjournal we are looking for a [Research Fellow in AI economics and governance](https://www.unjournal.org/research-fellow): part-time and remote, for twelve months from early 2027. Applications are reviewed from 5 January 2027.
 * [4 Dec 2026]{.news-date} ["The Sources of Researcher Variation in Economics"](https://www.aeaweb.org/articles?id=10.1257/jel.20261837), the paper of the Many-Economists project, is forthcoming in the *Journal of Economic Literature*. I took part as one of the many economists.
 * [19 Sep 2026]{.news-date} [Freiburg Replication Games](https://www.i4replication.org/games) at the University of Freiburg, organised with Tim Krieger and the Institute for Replication.
 :::
