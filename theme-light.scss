@@ -427,6 +427,18 @@ $tour-ring-b: #008C9E;
 /* The land of the map in the same part, as on the home page's map */
 $tour-land: #F1ECDE;
 
+// The stream of podcast topics: seven colours for its bands, the largest
+// band first. The first two are the rings' colours. Neighbours in this order
+// were tested on the plate for readers with and without colour vision
+// deficiency, here and in the other theme: keep the order when one changes.
+$tour-band-1: $tour-ring-a;   // mauve
+$tour-band-2: $tour-ring-b;   // teal
+$tour-band-3: #D09A2A;   // ochre
+$tour-band-4: #B8452F;   // brick
+$tour-band-5: #3B6FB6;   // blue
+$tour-band-6: #6B9A3E;   // moss
+$tour-band-7: #C2578F;   // rose
+
 /* Scrollytelling (closeread) - the three tours of the tour page. The
    section takes the paper's colour and the body's width, the steps sit closer
    together than closeread's default, and the pictures in the sticky column
@@ -1068,6 +1080,168 @@ main .cr-section.cr-column-screen {
 @media (max-width: 575.98px) {
   .ot-map {
     aspect-ratio: 1.45 / 1;
+  }
+}
+
+/* The stream after the map: what the podcasts are about. One band for each
+   topic, as thick as the hours of a quarter. A line of the plate's colour
+   keeps neighbours apart. The legend's keys are buttons: they pick a band as
+   a tap on it does. */
+.ot-stream {
+  margin: 1.1rem 0 0.7rem;
+}
+
+.ot-stream .ot-year {
+  font-size: clamp(1.25rem, 3.2vw, 1.9rem);
+  line-height: 1.15;
+}
+
+.ot-flow {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.1 / 1;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.ot-flow:focus {
+  outline: none;
+}
+
+.ot-flow:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+
+.ot-band {
+  stroke: $paper-raised;
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  transition: fill-opacity 0.2s linear;
+}
+
+path.ot-band {
+  cursor: pointer;
+}
+
+.ot-band-1 {
+  fill: $tour-band-1;
+  background: $tour-band-1;
+}
+
+.ot-band-2 {
+  fill: $tour-band-2;
+  background: $tour-band-2;
+}
+
+.ot-band-3 {
+  fill: $tour-band-3;
+  background: $tour-band-3;
+}
+
+.ot-band-4 {
+  fill: $tour-band-4;
+  background: $tour-band-4;
+}
+
+.ot-band-5 {
+  fill: $tour-band-5;
+  background: $tour-band-5;
+}
+
+.ot-band-6 {
+  fill: $tour-band-6;
+  background: $tour-band-6;
+}
+
+.ot-band-7 {
+  fill: $tour-band-7;
+  background: $tour-band-7;
+}
+
+.ot-band-rest {
+  fill: rgba($ink, 0.34);
+  background: rgba($ink, 0.34);
+}
+
+.ot-stream.has-pick path.ot-band:not(.is-picked) {
+  fill-opacity: 0.28;
+}
+
+.ot-axis line {
+  stroke: rgba($ink, 0.16);
+  stroke-width: 1px;
+}
+
+.ot-axis text,
+.ot-peak {
+  fill: $ink-soft;
+  font-family: $font-family-monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+}
+
+.ot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.85rem;
+  margin: 0 0 0.45rem;
+}
+
+.ot-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.6rem;
+  padding: 0.1rem 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  font-family: $font-family-monospace;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: $ink;
+  cursor: pointer;
+
+  span.ot-band {
+    width: 0.72rem;
+    height: 0.72rem;
+    flex: none;
+  }
+}
+
+.ot-key:hover,
+.ot-key:active,
+.ot-key[aria-pressed="true"] {
+  background: transparent;
+  color: $ink;
+}
+
+.ot-key[aria-pressed="true"] {
+  border-bottom-color: $ink;
+}
+
+.ot-key:focus-visible {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+
+.ot-stream .ot-read {
+  min-height: 2.2rem;
+}
+
+.ot-foot {
+  margin-top: 0.15rem;
+  font-family: $font-family-monospace;
+  font-size: 0.68rem;
+  color: $ink-soft;
+}
+
+@media (max-width: 575.98px) {
+  .ot-flow {
+    aspect-ratio: 1.25 / 1;
   }
 }
 
