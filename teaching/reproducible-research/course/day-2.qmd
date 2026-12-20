@@ -13,6 +13,10 @@ open-graph:
 [The tour](../index.qmd) | [The course](index.qmd) | [Day 1](day-1.qmd) | Day 2 | [Day 3](day-3.qmd)
 :::
 
+::: {.tour-note}
+This course is in development. Its pages are a first version and will change.
+:::
+
 This day is step 2 of the tour. It has two parts. First you render the
 paper of day 1 in other formats. Then you put the project on GitHub and
 save your work there in versions.

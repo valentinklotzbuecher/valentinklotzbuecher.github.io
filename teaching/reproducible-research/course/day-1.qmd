@@ -16,6 +16,10 @@ open-graph:
 [The tour](../index.qmd) | [The course](index.qmd) | Day 1 | [Day 2](day-2.qmd) | [Day 3](day-3.qmd)
 :::
 
+::: {.tour-note}
+This course is in development. Its pages are a first version and will change.
+:::
+
 This day is step 1 of the tour. At the end you have a paper that reads its
 data, computes its numbers and draws its figure and its table each time it
 is rendered. Then you start a paper of your own.

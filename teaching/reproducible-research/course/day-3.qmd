@@ -16,6 +16,10 @@ open-graph:
 [The tour](../index.qmd) | [The course](index.qmd) | [Day 1](day-1.qmd) | [Day 2](day-2.qmd) | Day 3
 :::
 
+::: {.tour-note}
+This course is in development. Its pages are a first version and will change.
+:::
+
 This day is step 3 of the tour. You connect a coding agent with the
 repository of day 2. You give it a task, check what it did and take the
 result over.
