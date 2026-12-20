@@ -467,8 +467,8 @@ Do it yourself: [Day 3 of the course](course/day-3.qmd)
 ## Extra: what you would not program yourself {#further}
 
 Once a project is set up in this way, you can ask the agent for more: for
-things that you would not program yourself. This part shows two examples.
-Both answer the second question: what did I listen to?
+things that you would not program yourself. This part shows three examples.
+All three answer the second question: what did I listen to?
 
 The first example is a figure that changes as you scroll. It is written in
 JavaScript, the programming language of web pages. I could not have
@@ -562,6 +562,29 @@ The agent pointed this out without being asked. It also reported how much is
 in doubt: a small part of the hours. For an analysis like this one I accept
 the uncertainty. In a study I would check the matches.
 
+The third example is about the podcasts. The Spotify data name the show of
+each episode but not its subject. I sorted the shows into seven topics by
+hand. In the figure, each band is one topic. The thicker the band, the more
+hours of podcasts I heard on this topic in a quarter. In 2021 and 2022 most
+hours were about science. In 2024 most were about ideas and rationality. In
+2025 artificial intelligence had as many hours. In 2026 it has the most.
+Point at a band or tap it to see the shows with the most hours.
+
+```{ojs}
+//| echo: false
+//| output: false
+// The podcast hours by quarter, topic and language, and the named shows.
+// Both tables are made by _build/podcasts.py
+podcasts = FileAttachment("example/podcasts.csv").text()
+shows = FileAttachment("example/podcast_shows.csv").text()
+```
+
+```{ojs}
+//| echo: false
+// The stream of topics, with its two switches
+streamFigure(podcasts, shows)
+```
+
 ::: {.tour-note}
 Data: my Spotify history. The first figure uses the table
 [artists.csv](example/artists.csv). It has one row for each artist and no
@@ -572,8 +595,12 @@ with at least three artists and one row for the 39 other countries together.
 The country is the one that MusicBrainz lists for an artist of this name.
 The data of MusicBrainz are in the public domain. If several artists have
 the same name, the one with the most information in the catalogue is used.
-This is sometimes the wrong artist. A script computes every number in this
-part of the page. It stops if a number is no longer correct.
+This is sometimes the wrong artist. The third figure uses
+[podcasts.csv](example/podcasts.csv), the hours of podcasts by quarter, topic
+and language, and [podcast_shows.csv](example/podcast_shows.csv). That table
+names the 25 shows with the most hours. No other show is named, and no
+episode. A script computes every number in this part of the page. It stops
+if a number is no longer correct.
 :::
 
 ## How this website is made {#made}

@@ -128,4 +128,45 @@ stopifnot(
   map$share_of_music == 94,      # "a country for 94% of the hours of music"
   map$us_and_uk == 73            # "The United States and the United Kingdom together have 73%"
 )
+
+# --- example/podcasts.csv and podcast_shows.csv: what the podcasts are about ---
+# Hours of podcasts by quarter, topic and language, and the names of the 25
+# shows with the most hours. No other show is named, and no episode.
+podcasts <- read.csv(file.path(tour, "example/podcasts.csv"), stringsAsFactors = FALSE)
+shows <- read.csv(file.path(tour, "example/podcast_shows.csv"), stringsAsFactors = FALSE)
+stopifnot(
+  identical(names(podcasts), c("quarter", "topic", "language", "hours")),
+  identical(names(shows), c("show", "topic", "language", "hours")),
+  !anyNA(podcasts), !anyNA(shows), all(podcasts$hours > 0),
+  nrow(shows) == 25,             # "names the 25 shows with the most hours"
+  !anyDuplicated(shows$show), !is.unsorted(rev(shows$hours)),
+  all(shows$topic %in% podcasts$topic), all(shows$language %in% podcasts$language),
+  all(podcasts$quarter %in% spotify$quarter)
+)
+# The same hours as the paper's table, quarter by quarter. Both tables round
+# to one decimal, so a quarter may differ by a tenth for each of its rows.
+by_quarter <- tapply(podcasts$hours, podcasts$quarter, sum)
+paper <- spotify[spotify$kind == "podcast", ]
+gap <- abs(by_quarter[paper$quarter[paper$hours > 0]] - paper$hours[paper$hours > 0])
+rows <- table(podcasts$quarter)[names(gap)]
+stopifnot(!anyNA(gap), all(gap <= 0.05 * (rows + 1) + 1e-9),
+          all(shows$hours <= max(tapply(podcasts$hours, podcasts$topic, sum))))
+topic_year <- tapply(podcasts$hours, list(substr(podcasts$quarter, 1, 4), podcasts$topic), sum)
+topic_year[is.na(topic_year)] <- 0
+first <- function(year) colnames(topic_year)[which.max(topic_year[year, ])]
+stream <- list(
+  topics = length(setdiff(unique(podcasts$topic), "Other")),
+  first_2021 = first("2021"), first_2022 = first("2022"), first_2024 = first("2024"),
+  first_2026 = first("2026"),
+  ai_and_ideas_2025 = round(topic_year["2025", c("AI & tech", "Ideas & rationality")])
+)
+str(stream)
+stopifnot(
+  stream$topics == 7,                              # "I sorted the shows into seven topics"
+  stream$first_2021 == "Science",                  # "In 2021 and 2022 most hours were about science"
+  stream$first_2022 == "Science",
+  stream$first_2024 == "Ideas & rationality",      # "In 2024 most were about ideas and rationality"
+  abs(diff(stream$ai_and_ideas_2025)) <= 2,        # "In 2025 artificial intelligence had as many hours"
+  stream$first_2026 == "AI & tech"                 # "In 2026 it has the most"
+)
 cat("All statements hold.\n")

@@ -12,8 +12,10 @@ Source of my website, <https://valentinklotzbuecher.github.io>, built with
   course are under review. They are published at their addresses.
   Its data are my Spotify history as three small tables in `example/`: hours
   by quarter (`spotify.csv`), one row for each artist without the name
-  (`artists.csv`) and hours by the artist's country (`countries.csv`). They
-  are made from an export, which is not in this repository
+  (`artists.csv`) and hours by the artist's country (`countries.csv`). Two
+  more tables are about podcasts: hours by quarter, topic and language
+  (`podcasts.csv`) and the 25 shows with the most hours (`podcast_shows.csv`).
+  They are made from an export, which is not in this repository
 - `research/helplines/`: a draft that the site does not publish, the tour
   *Measuring distress with helplines*. `quarto render --profile draft` renders
   the site with it
