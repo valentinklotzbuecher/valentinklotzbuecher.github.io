@@ -1487,5 +1487,19 @@ html {
 @media (max-width: 991.98px) {
   div.quarto-about-solana .about-entity {
     text-align: left;
+    gap: 0.4rem;
+  }
+
+  /* A small portrait there, so that the name and the first lines are on the
+     first screen of a phone */
+  div.quarto-about-solana {
+    padding-top: 1.5em !important;
+  }
+
+  .quarto-about-solana img.about-image {
+    max-width: 112px !important;
+    width: 112px !important;
+    padding: 0.25rem;
+    margin-bottom: 1.1em;
   }
 }

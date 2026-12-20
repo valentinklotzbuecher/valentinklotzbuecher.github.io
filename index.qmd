@@ -356,7 +356,7 @@ terror_map.update_layout(
 
 I'm an economist, now working as a statistician at the University of Basel's [Department of Clinical Research](https://dkf.unibas.ch/en/scientific-services/data-analysis/statistics/). Outside my job I support [The Unjournal](https://www.unjournal.org/), which commissions public evaluations of research. I also take part in replication projects.
 
-Always open to new connections – [feel free to reach out!](#contact)
+[Get in touch](#contact).
 
 :::
 
@@ -373,17 +373,23 @@ Always open to new connections – [feel free to reach out!](#contact)
 A selection. My clinical work in Basel and the full list are on
 [Google Scholar](https://scholar.google.de/citations?user=QBEPqH8AAAAJ&hl=en).
 
-### Meta-science contributions
+### Checking research
 
-* "The Sources of Researcher Variation in Economics", by N. Huntington-Klein, C. P&ouml;rtner & The Many-Economists Collaborative on Researcher Variation. [*Journal of Economic Literature*](https://www.aeaweb.org/articles?id=10.1257/jel.20261837) (forthcoming).
-  [NBER Working Paper 33729](https://www.nber.org/papers/w33729)
+How do we know whether a research result holds? These projects look into that.
 
-* "AI-assisted teams outperform AI-led teams but not human-only teams in assessing research reproducibility in quantitative social science", with A. Brodeur, D. Valenta, A. Marcoci, et al. [*PNAS*](https://doi.org/10.1073/pnas.2524747123) 123(22) (2026).
-  Two further studies of the Institute for Replication (I4R Discussion Papers, 2026): on [generative AI and the productivity of researchers](https://ideas.repec.org/p/zbw/i4rdps/349.html) and on the [reproducibility and robustness of 274 articles](https://ideas.repec.org/p/zbw/i4rdps/364.html)
+* [The Unjournal](https://www.unjournal.org/) does not publish research. It has experts evaluate it in public. I help with its management and have managed evaluations of work on [scale-use heterogeneity in well-being reports](https://doi.org/10.21428/d28e8e57.680752e4) (2025), [StrongMinds and Friendship Bench](https://unjournal.pubpub.org/pub/evalsumstrongminds) (2025) and [choosing an effective nudge](https://unjournal.pubpub.org/pub/evalsumeffectivenudge) (2024)
 
-* Evaluations commissioned for [The Unjournal](https://www.unjournal.org/), on [scale-use heterogeneity in well-being reports](https://doi.org/10.21428/d28e8e57.680752e4) (2025), [StrongMinds and Friendship Bench](https://unjournal.pubpub.org/pub/evalsumstrongminds) (2025) and [choosing an effective nudge](https://unjournal.pubpub.org/pub/evalsumeffectivenudge) (2024)
+* [Freiburg Replication Games](https://www.i4replication.org/games) (2026), organised with Tim Krieger and the Institute for Replication
+
+* "AI-assisted teams outperform AI-led teams but not human-only teams in assessing research reproducibility in quantitative social science", with A. Brodeur, D. Valenta, A. Marcoci, et al. [*PNAS*](https://doi.org/10.1073/pnas.2524747123) 123(22) (2026)
+
+* Two further studies of the Institute for Replication (I4R Discussion Papers, 2026): on [generative AI and the productivity of researchers](https://ideas.repec.org/p/zbw/i4rdps/349.html) and on the [reproducibility and robustness of 274 articles](https://ideas.repec.org/p/zbw/i4rdps/364.html)
+
+* 146 research teams worked on the same question with the same data. Their answers differ: "The Sources of Researcher Variation in Economics", by N. Huntington-Klein, C. P&ouml;rtner & The Many-Economists Collaborative on Researcher Variation. [*Journal of Economic Literature*](https://www.aeaweb.org/articles?id=10.1257/jel.20261837) (forthcoming). [NBER Working Paper 33729](https://www.nber.org/papers/w33729)
 
 ### Measuring distress with helplines
+
+Helplines record what people call about, day by day. With Marius Brülhart, Rafael Lalive and Stephanie Reich I used these records to follow distress through the pandemic and after.
 
 * "Young people's mental and social distress in times of international crisis: evidence from helpline calls, 2019-2022", with M. Br&uuml;lhart and R. Lalive. [*Scientific Reports*](https://doi.org/10.1038/s41598-023-39064-y) 13, 11858 (2023).
   [Stata code](https://doi.org/10.5281/zenodo.7090520) | [PNAS News Feature](https://doi.org/10.1073/pnas.2214564119)
@@ -456,6 +462,8 @@ paper, covering January 2020 to March 2021.
 
 
 ### Political economy
+
+Work on terrorism: on its roots, and on what it does to tourism.
 
 * "Chapter 20: Tourism", with G. Schulze. In [*The Cambridge Handbook on the Economics of Terrorism*](https://www.cambridge.org/core/books/cambridge-handbook-on-the-economics-of-terrorism/15D5BA8B0089979A45B2D0196741E16A) (eds. Basuchoudary & Schulze): 442-456 (2026)
 
@@ -751,7 +759,7 @@ University of Basel | University Hospital Basel
 
 {{< ai google-scholar size=large >}} [Google Scholar](https://scholar.google.de/citations?user=QBEPqH8AAAAJ&hl=en)
 
-<i class="bi bi-twitter"></i> [Twitter](https://x.com/ValentinKlotzb)
+<i class="bi bi-twitter-x"></i> [X](https://x.com/ValentinKlotzb)
 
 <i class="bi bi-linkedin"></i> [LinkedIn](https://www.linkedin.com/in/valentinklotzbuecher)
 
