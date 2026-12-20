@@ -682,6 +682,318 @@
   }
   window.mapFigure = mapFigure;
 
+  // ------------------------------------------------------------------------
+  // 5. The stream of podcast topics
+  // ------------------------------------------------------------------------
+  // A table as text into rows, each an object by the names of the columns.
+  // A cell may stand in quotes, and then may hold a comma.
+  function rowsOf(text) {
+    var lines = String(text).split(/\r?\n/).filter(function (l) { return l.trim() !== ''; });
+    function cells(line) {
+      var out = [], cur = '', quoted = false;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        if (quoted) {
+          if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+          else if (ch === '"') quoted = false;
+          else cur += ch;
+        } else if (ch === '"') quoted = true;
+        else if (ch === ',') { out.push(cur); cur = ''; }
+        else cur += ch;
+      }
+      out.push(cur);
+      return out;
+    }
+    var names = cells(lines[0] || '').map(function (s) { return s.trim(); });
+    return lines.slice(1).map(function (l) {
+      var c = cells(l), row = {};
+      names.forEach(function (n, i) { row[n] = c[i]; });
+      return row;
+    });
+  }
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function quarterName(q) {                    // '2026-07-01' -> 'Jul-Sep 2026'
+    var m = +q.slice(5, 7) - 1;
+    return MONTHS[m] + '\u2013' + MONTHS[m + 2] + ' ' + q.slice(0, 4);
+  }
+  function hoursText(h) { return count(h) + (Math.round(h) === 1 ? ' hour' : ' hours'); }
+
+  // streamFigure(podcasts, shows) draws what the podcasts are about: one band
+  // for each topic, as thick as the hours in each quarter. The reader can
+  // change to shares and to languages and point at a band.
+  function streamFigure(podcastsText, showsText) {
+    var rows = rowsOf(podcastsText), named = rowsOf(showsText);
+    var all = 0;
+    rows.forEach(function (r) {
+      r.hours = +r.hours; all += r.hours;
+    });
+    named.forEach(function (s) { s.hours = +s.hours; });
+    named.sort(function (a, b) { return b.hours - a.hours; });
+    // Every quarter from the first to the last one in the table. The drawing
+    // starts after the last quarter with next to no listening (under 0.2% of
+    // all hours): the quarters before would be a line too thin to see.
+    var byQuarter = {};
+    rows.forEach(function (r) { byQuarter[r.quarter] = (byQuarter[r.quarter] || 0) + r.hours; });
+    var ends = Object.keys(byQuarter).sort();
+    var quarters = [];
+    for (var y = +ends[0].slice(0, 4), m = +ends[0].slice(5, 7); ; ) {
+      var q = y + '-' + (m < 10 ? '0' : '') + m + '-01';
+      quarters.push(q);
+      if (q >= ends[ends.length - 1]) break;
+      m += 3; if (m > 12) { m = 1; y++; }
+    }
+    var from = 0;
+    quarters.forEach(function (q, i) { if ((byQuarter[q] || 0) < all * 0.002) from = i + 1; });
+    quarters = quarters.slice(Math.min(from, quarters.length - 2));
+    var early = 0;
+    rows.forEach(function (r) { if (r.quarter < quarters[0]) early += r.hours; });
+    var firstYear = MONTHS[+quarters[0].slice(5, 7) - 1] + ' ' + quarters[0].slice(0, 4);
+    var at = {}; quarters.forEach(function (q, i) { at[q] = i; });
+    var small = 0;                             // hours of series too small to draw
+
+    // The series of one view, the largest first: the hours by quarter
+    function seriesBy(key) {
+      var map = {}, list = [];
+      rows.forEach(function (r) {
+        var s = map[r[key]];
+        if (!s) { s = map[r[key]] = { name: r[key], total: 0, v: quarters.map(function () { return 0; }) }; list.push(s); }
+        s.total += r.hours;
+        if (r.quarter in at) s.v[at[r.quarter]] += r.hours;
+      });
+      list.sort(function (a, b) { return b.total - a.total; });
+      // a series with less than half a percent of the hours is not drawn
+      list = list.filter(function (s) {
+        if (s.total >= all * 0.005) return true;
+        if (key === 'topic') small += s.total;
+        return false;
+      });
+      list.forEach(function (s, k) {
+        s.k = k;
+        s.shows = named.filter(function (n) { return n[key] === s.name; }).slice(0, 3)
+          .map(function (n) { return n.show; });
+      });
+      return list;
+    }
+    var views = { topic: seriesBy('topic'), language: seriesBy('language') };
+    // the hours of a quarter, as drawn (the two views draw the same hours
+    // but for the series left out)
+    function sumsOf(list) {
+      return quarters.map(function (q, i) { return list.reduce(function (a, s) { return a + s.v[i]; }, 0); });
+    }
+    var sums = sumsOf(views.topic);
+    var most = Math.max.apply(null, sums), mostAt = sums.indexOf(most);
+
+    var root = tag('div', 'ot-fig ot-stream');
+    var head = tag('div', 'ot-head', root);
+    var nameEl = tag('span', 'ot-year', head);
+    var countEl = tag('span', 'ot-count', head);
+    var controls = tag('div', 'ot-controls', root);
+    var legend = tag('div', 'ot-legend', root);
+    var pic = svg('svg', { 'class': 'ot-flow', role: 'img', tabindex: '0' }, root);
+    var read = tag('div', 'ot-read', root);
+    read.setAttribute('aria-live', 'polite');
+    var HINT = 'Point at a band or tap it.';
+
+    var view = 'topic', unit = 'hours', picked = -1, W = 0, H = 0;
+    var shown = null;                          // the stacked edges on the screen
+    var bands = [], keys = [];
+
+    // The edges of the bands: for each series the lower and the upper line,
+    // as shares of the height. Hours lie around the middle, shares fill it.
+    function edges() {
+      var list = views[view], sums = sumsOf(list);
+      return list.map(function (s, k) {
+        return quarters.map(function (q, i) {
+          var below = 0;
+          for (var j = 0; j < k; j++) below += list[j].v[i];
+          if (unit === 'hours') {
+            var base = 0.5 - sums[i] / most / 2;
+            return [base + below / most, base + (below + s.v[i]) / most];
+          }
+          return sums[i] ? [below / sums[i], (below + s.v[i]) / sums[i]] : [0.5, 0.5];
+        });
+      });
+    }
+    var PAD = { top: 22, bottom: 24, side: 4 };
+    function px(i) { return PAD.side + (W - 2 * PAD.side) * i / (quarters.length - 1); }
+    function py(v) { return H - PAD.bottom - v * (H - PAD.top - PAD.bottom); }
+    // one line through the quarters, level at each of them
+    function curve(pts, back) {
+      var d = '';
+      for (var i = 0; i < pts.length; i++) {
+        var j = back ? pts.length - 1 - i : i, p = pts[j];
+        if (!i) { d += (back ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); continue; }
+        var o = pts[back ? j + 1 : j - 1], mid = ((o[0] + p[0]) / 2).toFixed(1);
+        d += 'C' + mid + ' ' + o[1].toFixed(1) + ' ' + mid + ' ' + p[1].toFixed(1) + ' ' +
+             p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+      }
+      return d;
+    }
+    function paint(e) {
+      shown = e;
+      e.forEach(function (band, k) {
+        var lower = band.map(function (b, i) { return [px(i), py(b[0])]; });
+        var upper = band.map(function (b, i) { return [px(i), py(b[1])]; });
+        bands[k].setAttribute('d', curve(upper, false) + curve(lower, true) + 'Z');
+      });
+    }
+    function move(to) {
+      var from = shown, t0 = null;
+      if (calm || !from || from.length !== to.length) { paint(to); return; }
+      function step(ts) {
+        if (t0 == null) t0 = ts;
+        var t = Math.min(1, (ts - t0) / 600), e = ease(t);
+        paint(to.map(function (band, k) {
+          return band.map(function (b, i) {
+            var a = from[k][i];
+            return [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e];
+          });
+        }));
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // --- the fixed parts: the years, the note at the widest quarter
+    var back = svg('g', { 'class': 'ot-axis' }, pic);
+    var flow = svg('g', {}, pic);
+    var note = svg('text', { 'class': 'ot-peak' }, pic);
+    function frame() {
+      while (back.firstChild) back.removeChild(back.firstChild);
+      quarters.forEach(function (q, i) {
+        if (q.slice(5, 7) !== '01') return;
+        svg('line', { x1: px(i), x2: px(i), y1: PAD.top - 6, y2: H - PAD.bottom + 4 }, back);
+        var t = svg('text', { x: px(i) + 3, y: H - 7 }, back);
+        t.textContent = q.slice(0, 4);
+      });
+      if (unit === 'hours') {
+        var x = px(mostAt), end = x > W - 150;
+        note.setAttribute('x', end ? W - PAD.side : x);
+        note.setAttribute('y', 12);
+        note.setAttribute('text-anchor', end ? 'end' : 'middle');
+        note.textContent = hoursText(most) + ', ' + quarterName(quarters[mostAt]);
+        note.style.display = '';
+      } else note.style.display = 'none';
+    }
+
+    // --- one band, named
+    function name() {
+      var list = views[view];
+      read.textContent = '';
+      if (picked < 0) {
+        nameEl.textContent = view === 'topic' ? 'Podcasts by topic' : 'Podcasts by language';
+        countEl.textContent = hoursText(all);
+        read.textContent = HINT;
+        return;
+      }
+      var s = list[picked], share = s.total / all;
+      nameEl.textContent = s.name;
+      countEl.textContent = hoursText(s.total) + ' \u00b7 ' + (share >= 0.01 ? Math.round(share * 100) : '<1') + '%';
+      if (s.shows.length) {
+        read.appendChild(document.createTextNode('Most hours: '));
+        tag('strong', '', read, s.shows.join(', '));
+      }
+    }
+    function pick(k) {
+      if (k === picked) return;
+      picked = k;
+      root.classList.toggle('has-pick', k >= 0);
+      bands.forEach(function (b, i) { b.classList.toggle('is-picked', i === k); });
+      keys.forEach(function (b, i) { b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
+      name();
+    }
+
+    // --- the bands and the legend of the view
+    function build() {
+      while (flow.firstChild) flow.removeChild(flow.firstChild);
+      while (legend.firstChild) legend.removeChild(legend.firstChild);
+      bands = []; keys = []; shown = null; picked = -1;
+      root.classList.remove('has-pick');
+      views[view].forEach(function (s, k) {
+        var cls = 'ot-band ot-band-' + (k < 7 ? k + 1 : 'rest');
+        var b = svg('path', { 'class': cls }, flow);
+        b.addEventListener('pointermove', function (ev) { if (ev.pointerType === 'mouse') pick(k); });
+        b.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); pick(k); });
+        bands.push(b);
+        var key = tag('button', 'ot-key', legend);
+        key.type = 'button';
+        key.setAttribute('aria-pressed', 'false');
+        tag('span', cls, key);
+        tag('span', '', key, s.name);
+        key.addEventListener('click', function () { pick(picked === k ? -1 : k); });
+        keys.push(key);
+      });
+      pic.setAttribute('aria-label', 'Hours of podcasts by quarter from ' + firstYear + ', one band for each ' +
+        view + ': ' + views[view].map(function (s) { return s.name + ' ' + hoursText(s.total); }).join(', ') +
+        '. The arrow keys step through the bands.');
+      name();
+      if (W) { frame(); paint(edges()); }
+    }
+    pic.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') pick(-1); });
+    pic.addEventListener('pointerdown', function () { pick(-1); });
+    pic.addEventListener('keydown', function (ev) {
+      var n = views[view].length;
+      var step = ev.key === 'ArrowDown' || ev.key === 'ArrowRight' ? 1
+        : ev.key === 'ArrowUp' || ev.key === 'ArrowLeft' ? -1 : 0;
+      if (ev.key === 'Escape') { ev.stopPropagation(); pick(-1); return; }
+      if (!step) return;
+      ev.preventDefault(); ev.stopPropagation();
+      pick(clamp((picked < 0 ? (step > 0 ? -1 : n) : picked) + step, 0, n - 1));
+    });
+
+    // --- the two switches
+    function chips(label, items, set) {
+      var row = tag('div', 'ot-chips', controls);
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-label', label);
+      items.forEach(function (it, n) {
+        var b = tag('button', '', row, it[1]);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', n === 0 ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          each(row.children, function (c) { c.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true');
+          set(it[0]);
+        });
+      });
+    }
+    chips('Bands', [['topic', 'topics'], ['language', 'languages']], function (v) {
+      if (v === view) return;
+      view = v; build();
+    });
+    chips('Height', [['hours', 'hours'], ['shares', 'shares']], function (u) {
+      if (u === unit) return;
+      unit = u; frame(); move(edges());
+    });
+    var left = [];
+    if (early >= 0.5) left.push(hoursText(early) + ' before ' + firstYear);
+    if (small >= 0.5) left.push(hoursText(small) + ' of other topics');
+    if (left.length) tag('div', 'ot-foot', root, 'Not drawn: ' + left.join(' and ') + '.');
+
+    function size() {
+      if (!pic.clientWidth) return false;
+      W = pic.clientWidth; H = pic.clientHeight;
+      pic.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      frame(); paint(edges());
+      return true;
+    }
+    build();
+    if ('ResizeObserver' in window) {
+      var was = '';
+      new ResizeObserver(function () {
+        var is = pic.clientWidth + ' ' + pic.clientHeight;
+        if (is === was) return;
+        was = is;
+        size();
+      }).observe(root);
+    } else {
+      window.addEventListener('load', size);
+      window.addEventListener('resize', size);
+    }
+    return root;
+  }
+  window.streamFigure = streamFigure;
+
   function begin() { followLines(); pages(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin);
   else begin();

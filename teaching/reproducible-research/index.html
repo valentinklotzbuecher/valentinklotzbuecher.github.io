@@ -79,9 +79,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-929a5957382106242a87d5a76ad936bf.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-40a1edcb11da8bb6704c4d28274d5215.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-9aca684ad5bd13c460dab13ae7915a91.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-40a1edcb11da8bb6704c4d28274d5215.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-f4405dcf02a42c4eed16a0feda60a863.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e4a0600a65c80827062d71190c5557f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-f4405dcf02a42c4eed16a0feda60a863.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/intersection-observer-polyfill-1.0.0/intersection-observer.js"></script>
 <script src="../../site_libs/quarto-contrib/scrollama-3.2.0/scrollama.min.js"></script>
 <script src="../../site_libs/quarto-contrib/closeread-0.1.0/closeread.js"></script>
@@ -773,7 +773,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="further" class="level2">
 <h2 data-anchor-id="further">Extra: what you would not program yourself</h2>
-<p>Once a project is set up in this way, you can ask the agent for more: for things that you would not program yourself. This part shows two examples. Both answer the second question: what did I listen to?</p>
+<p>Once a project is set up in this way, you can ask the agent for more: for things that you would not program yourself. This part shows three examples. All three answer the second question: what did I listen to?</p>
 <p>The first example is a figure that changes as you scroll. It is written in JavaScript, the programming language of web pages. I could not have programmed it with reasonable effort. The agent wrote its script. A paper rendered to HTML is a web page, so it can contain everything that a browser can run. Quarto has <a href="https://quarto.org/docs/interactive/ojs/">code chunks for JavaScript</a>, as it has for R.</p>
 <p>In the figure, every dot is an artist. The larger the dot, the more hours I listened to this artist. All artists that I played for the first time in the same year form a ring. Each ring lies around the rings of the earlier years. Scroll to go through the years.</p>
 <div class="cr-section tour-figure cr-column-screen sidebar-left">
@@ -788,17 +788,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Each year adds a ring. At the end of 2016 there are 1,948 artists.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-year="2017" data-mark="2017" data-focus-on="cr-rings">
+<div class="trigger new-trigger" data-focus-on="cr-rings" data-year="2017" data-mark="2017">
 <div class="narrative">
 <p>2017 is the year with the most music. It adds 1,093 artists.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-year="2021" data-mark="2021" data-focus-on="cr-rings">
+<div class="trigger new-trigger" data-focus-on="cr-rings" data-year="2021" data-mark="2021">
 <div class="narrative">
 <p>After that the rings become thinner. 2021 adds 246 artists, the smallest number of a complete year.</p>
 </div>
 </div>
-<div class="trigger new-trigger" data-year="2026" data-mark="2014,2015,2016" data-focus-on="cr-rings">
+<div class="trigger new-trigger" data-focus-on="cr-rings" data-year="2026" data-mark="2014,2015,2016">
 <div class="narrative">
 <p>In September 2026 there are 8,235 artists. The large dots are near the centre. The first three rings have 59% of all hours.</p>
 </div>
@@ -874,8 +874,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>A match by name is not certain: different artists can have the same name. The agent pointed this out without being asked. It also reported how much is in doubt: a small part of the hours. For an analysis like this one I accept the uncertainty. In a study I would check the matches.</p>
+<p>The third example is about the podcasts. The Spotify data name the show of each episode but not its subject. I sorted the shows into seven topics by hand. In the figure, each band is one topic. The thicker the band, the more hours of podcasts I heard on this topic in a quarter. In 2021 and 2022 most hours were about science. In 2024 most were about ideas and rationality. In 2025 artificial intelligence had as many hours. In 2026 it has the most. Point at a band or tap it to see the shows with the most hours.</p>
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb12" data-startfrom="578" data-source-offset="-120"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 577;"><span id="cb12-578"><a href="#cb12-578" aria-hidden="true" tabindex="-1"></a>podcasts <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"example/podcasts.csv"</span>)<span class="op">.</span><span class="fu">text</span>()</span>
+<span id="cb12-579"><a href="#cb12-579" aria-hidden="true" tabindex="-1"></a>shows <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"example/podcast_shows.csv"</span>)<span class="op">.</span><span class="fu">text</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-6-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-6-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb13" data-startfrom="583" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 582;"><span id="cb13-583"><a href="#cb13-583" aria-hidden="true" tabindex="-1"></a><span class="co">// The stream of topics, with its two switches</span></span>
+<span id="cb13-584"><a href="#cb13-584" aria-hidden="true" tabindex="-1"></a><span class="fu">streamFigure</span>(podcasts<span class="op">,</span> shows)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
 <div class="tour-note">
-<p>Data: my Spotify history. The first figure uses the table <a href="example/artists.csv">artists.csv</a>. It has one row for each artist and no names: the year of the first play of at least 30 seconds and the total hours. Within a ring, the artists with the most hours come first. The map uses <a href="example/countries.csv">countries.csv</a>. It has one row for each country with at least three artists and one row for the 39 other countries together. The country is the one that MusicBrainz lists for an artist of this name. The data of MusicBrainz are in the public domain. If several artists have the same name, the one with the most information in the catalogue is used. This is sometimes the wrong artist. A script computes every number in this part of the page. It stops if a number is no longer correct.</p>
+<p>Data: my Spotify history. The first figure uses the table <a href="example/artists.csv">artists.csv</a>. It has one row for each artist and no names: the year of the first play of at least 30 seconds and the total hours. Within a ring, the artists with the most hours come first. The map uses <a href="example/countries.csv">countries.csv</a>. It has one row for each country with at least three artists and one row for the 39 other countries together. The country is the one that MusicBrainz lists for an artist of this name. The data of MusicBrainz are in the public domain. If several artists have the same name, the one with the most information in the catalogue is used. This is sometimes the wrong artist. The third figure uses <a href="example/podcasts.csv">podcasts.csv</a>, the hours of podcasts by quarter, topic and language, and <a href="example/podcast_shows.csv">podcast_shows.csv</a>. That table names the 25 shows with the most hours. No other show is named, and no episode. A script computes every number in this part of the page. It stops if a number is no longer correct.</p>
 </div>
 </section>
 <section id="made" class="level2">
@@ -904,7 +932,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </main> <!-- /main -->
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIFRoZSBmaWd1cmUgaW4gdGhlIHRvdXIuIHJpbmdzRmlndXJlKCkgaXMgaW4gdG91ci90b3VyLmpzXG5zdG9yeSA9IHJpbmdzRmlndXJlKGFydGlzdHMsIHtzdG9yeTogdHJ1ZX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBUaGUgdGFibGUsIG1hZGUgYnkgZXhhbXBsZS9zcG90aWZ5LlIuIEl0IGlzIHJlYWQgYXMgdGV4dDogdGhlIHNjcmlwdCBvZlxuLy8gdGhlIGZpZ3VyZSB0YWtlcyBpdCBhcGFydCBpdHNlbGZcbmFydGlzdHMgPSBGaWxlQXR0YWNobWVudChcImV4YW1wbGUvYXJ0aXN0cy5jc3ZcIikudGV4dCgpXG4vLyBjbG9zZXJlYWQgc2F5cyBob3cgZmFyIHRoZSByZWFkZXIgaGFzIHNjcm9sbGVkOiB0aGUgZmlndXJlIGZvbGxvd3NcbmZvbGxvd2luZyA9IHN0b3J5LmZvbGxvdyhjclRyaWdnZXJJbmRleCwgY3JUcmlnZ2VyUHJvZ3Jlc3MpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBUaGUgcmVhZGVyJ3MgY29weSwgd2l0aCBpdHMgY29udHJvbHNcbnJpbmdzRmlndXJlKGFydGlzdHMpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBUaGUgbWFwJ3Mgc2hhcGVzIGFuZCBpdHMgY291bnRyaWVzLCBtYWRlIGJ5IF9idWlsZC9tYWtlLW1hcC5SXG53b3JsZCA9IEZpbGVBdHRhY2htZW50KFwidG91ci93b3JsZC5qc29uXCIpLmpzb24oKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gVGhlIG1hcCwgd2l0aCBpdHMgdHdvIHZpZXdzXG5tYXBGaWd1cmUod29ybGQpXG4ifV19
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIFRoZSBmaWd1cmUgaW4gdGhlIHRvdXIuIHJpbmdzRmlndXJlKCkgaXMgaW4gdG91ci90b3VyLmpzXG5zdG9yeSA9IHJpbmdzRmlndXJlKGFydGlzdHMsIHtzdG9yeTogdHJ1ZX0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBUaGUgdGFibGUsIG1hZGUgYnkgZXhhbXBsZS9zcG90aWZ5LlIuIEl0IGlzIHJlYWQgYXMgdGV4dDogdGhlIHNjcmlwdCBvZlxuLy8gdGhlIGZpZ3VyZSB0YWtlcyBpdCBhcGFydCBpdHNlbGZcbmFydGlzdHMgPSBGaWxlQXR0YWNobWVudChcImV4YW1wbGUvYXJ0aXN0cy5jc3ZcIikudGV4dCgpXG4vLyBjbG9zZXJlYWQgc2F5cyBob3cgZmFyIHRoZSByZWFkZXIgaGFzIHNjcm9sbGVkOiB0aGUgZmlndXJlIGZvbGxvd3NcbmZvbGxvd2luZyA9IHN0b3J5LmZvbGxvdyhjclRyaWdnZXJJbmRleCwgY3JUcmlnZ2VyUHJvZ3Jlc3MpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBUaGUgcmVhZGVyJ3MgY29weSwgd2l0aCBpdHMgY29udHJvbHNcbnJpbmdzRmlndXJlKGFydGlzdHMpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBUaGUgbWFwJ3Mgc2hhcGVzIGFuZCBpdHMgY291bnRyaWVzLCBtYWRlIGJ5IF9idWlsZC9tYWtlLW1hcC5SXG53b3JsZCA9IEZpbGVBdHRhY2htZW50KFwidG91ci93b3JsZC5qc29uXCIpLmpzb24oKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gVGhlIG1hcCwgd2l0aCBpdHMgdHdvIHZpZXdzXG5tYXBGaWd1cmUod29ybGQpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiIvLyBUaGUgcG9kY2FzdCBob3VycyBieSBxdWFydGVyLCB0b3BpYyBhbmQgbGFuZ3VhZ2UsIGFuZCB0aGUgbmFtZWQgc2hvd3MuXG4vLyBCb3RoIHRhYmxlcyBhcmUgbWFkZSBieSBfYnVpbGQvcG9kY2FzdHMucHlcbnBvZGNhc3RzID0gRmlsZUF0dGFjaG1lbnQoXCJleGFtcGxlL3BvZGNhc3RzLmNzdlwiKS50ZXh0KClcbnNob3dzID0gRmlsZUF0dGFjaG1lbnQoXCJleGFtcGxlL3BvZGNhc3Rfc2hvd3MuY3N2XCIpLnRleHQoKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC03IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gVGhlIHN0cmVhbSBvZiB0b3BpY3MsIHdpdGggaXRzIHR3byBzd2l0Y2hlc1xuc3RyZWFtRmlndXJlKHBvZGNhc3RzLCBzaG93cylcbiJ9XX0=
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
