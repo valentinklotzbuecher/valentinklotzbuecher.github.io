@@ -354,7 +354,7 @@ terror_map.update_layout(
 
 :::{#hero-heading}
 
-I'm an economist, now working as a statistician at the University of Basel's [Department of Clinical Research](https://dkf.unibas.ch/en/scientific-services/data-analysis/statistics/). Outside my job I support [The Unjournal](https://www.unjournal.org/), which commissions public evaluations of research. I also take part in replication projects and organised the [Freiburg Replication Games](https://www.i4replication.org/games) in 2026.
+I'm an economist, now working as a statistician at the University of Basel's [Department of Clinical Research](https://dkf.unibas.ch/en/scientific-services/data-analysis/statistics/). Outside my job I support [The Unjournal](https://www.unjournal.org/), which commissions public evaluations of research. I also take part in replication projects.
 
 [Get in touch](#contact).
 
