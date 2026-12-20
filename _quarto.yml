@@ -57,10 +57,12 @@ website:
       - text: "Resources"
         icon: life-preserver
         href: index.qmd#resources
-     # Two items, each a section of the home page (News went on 20 December
-     # 2026). No Contact item and no
-     # profile links: the first lines of the home page link to "Get in touch",
-     # the section that closes it
+      - text: "Contact"
+        icon: balloon-fill
+        href: index.qmd#contact
+     # Three items, each a section of the home page (News went on 20 December
+     # 2026, Contact came back that day: two items looked bad). No profile
+     # links: they are in "Get in touch", the section that closes the page
      # left:
       # - text: "Research"
       #   icon: hypnotize

@@ -13,6 +13,10 @@ open-graph:
 [The tour](../index.qmd) | The course | [Day 1](day-1.qmd) | [Day 2](day-2.qmd) | [Day 3](day-3.qmd)
 :::
 
+::: {.tour-note}
+This course is in development. Its pages are a first version and will change.
+:::
+
 The [tour](../index.qmd) shows what is possible. This course explains how to
 do it, step by step. Each day covers one step of the tour.
 
