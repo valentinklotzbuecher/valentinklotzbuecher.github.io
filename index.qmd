@@ -479,6 +479,10 @@ Interactions* 45(5): 933&ndash;948 (2019), as used in the paper.
 
 :::
 
+### Work in progress
+
+* "Just Ask the Model: One-Shot LLM Research Evaluation and Structured Expert Review", with D. Reinstein, L. Pacchiardi and T. M. Zhang. [Working paper](https://llm-uj-research-eval.netlify.app) (preliminary, results may still change)
+
 ```{=html}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
