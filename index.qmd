@@ -365,6 +365,10 @@ I'm an economist, now working as a statistician at the University of Basel's [De
 A selection. My clinical work in Basel and the full list are on
 [Google Scholar](https://scholar.google.de/citations?user=QBEPqH8AAAAJ&hl=en).
 
+### Work in progress
+
+* "Just Ask the Model: One-Shot LLM Research Evaluation and Structured Expert Review", with D. Reinstein, L. Pacchiardi and T. M. Zhang. [Working paper](https://llm-uj-research-eval.netlify.app) (preliminary, results may still change)
+
 ### Meta-science contributions
 
 * [The Unjournal](https://www.unjournal.org/) does not publish research. It has experts evaluate it in public. I help with its management and have managed evaluations of work on [scale-use heterogeneity in well-being reports](https://doi.org/10.21428/d28e8e57.680752e4) (2025), [StrongMinds and Friendship Bench](https://unjournal.pubpub.org/pub/evalsumstrongminds) (2025) and [choosing an effective nudge](https://unjournal.pubpub.org/pub/evalsumeffectivenudge) (2024). [Reach out](#contact) if you would like to know more or get involved
@@ -478,10 +482,6 @@ Group data are from J. Tschantret, ["The old terrorism: a dataset,
 Interactions* 45(5): 933&ndash;948 (2019), as used in the paper.
 
 :::
-
-### Work in progress
-
-* "Just Ask the Model: One-Shot LLM Research Evaluation and Structured Expert Review", with D. Reinstein, L. Pacchiardi and T. M. Zhang. [Working paper](https://llm-uj-research-eval.netlify.app) (preliminary, results may still change)
 
 ```{=html}
 <script>
