@@ -424,7 +424,7 @@ data for Fig. 2 of the paper.
 :::
 
 * "Mental health concerns during the COVID-19 pandemic as revealed by helpline calls", with M. Br&uuml;lhart, R. Lalive and S. Reich. [*Nature*](https://doi.org/10.1038/s41586-021-04099-6) 600: 121-126 (2021).
-  [PDF](https://rdcu.be/cEdwR) | [Stata code](https://doi.org/10.5281/zenodo.5495829) | [Behind the paper](https://communities.springernature.com/posts/mental-health-concerns-during-the-pandemic-as-revealed-by-helpline-calls) | [Coronapod](https://www.nature.com/articles/d41586-021-03649-2) | [Nature News&Views](https://www.nature.com/articles/d41586-021-03038-9)
+  [PDF](https://rdcu.be/cEdwR) | [Stata code](https://doi.org/10.5281/zenodo.5495829) | [Behind the paper](https://communities.springernature.com/posts/mental-health-concerns-during-the-pandemic-as-revealed-by-helpline-calls) | [Coronapod](https://www.nature.com/articles/d41586-021-03649-2)
 
 ::: {#us-states-figure .callout-note .paper-figure collapse="true" title="Interactive figure: US helpline calls by state"}
 
@@ -443,8 +443,6 @@ name it above the plot. Source data for Fig. 4 and Extended Data Fig. 6 of the
 paper, covering January 2020 to March 2021.
 
 :::
-
-* "Lost in Lockdown? COVID-19, Social Distancing, and Mental Health in Germany", with S. Reich. *Covid Economics* 22: 117-153 (2020)
 
 
 ### Political economy
